@@ -44,12 +44,13 @@ let arr=key==='goalkeepers'?goalkeeperMembers:['tackles','interceptions','aerial
 arr=arr.map(x=>profiles[x.name]||x).filter(x=>key!=='cards'||num(x.red)+num(x.yellow)>0).filter(x=>key!=='rating'||num(x.appearances)>=5);
 arr.sort((a,b)=>num(b[f])-num(a[f])||(key==='cards'?num(b.yellow)-num(a.yellow):0)||num(b.appearances)-num(a.appearances)||String(a.name).localeCompare(String(b.name)));
 boards[key]={label,period,unit,badge,note,rows:arr.slice(0,10).map(x=>key==='cards'?[x.name,num(x.red),'🟨 '+num(x.yellow)+' · 🟥 '+num(x.red)]:[x.name,num(x[f])])}}
-let active='mvp';
+let active='goals';
 function detail(n,k){const p=profiles[n]||{},b=boards[k],r=b.rows.find(x=>x[0]===n);if(!r)return;
 $('profileCategory').textContent=b.badge;$('profileAvatar').textContent=n.slice(0,1).toUpperCase();$('profileName').textContent=n;$('profileRole').textContent=k==='goalkeepers'?'GK 출전 이력 · 최근 등록 '+(p.tag||'포지션 미확인'):(p.tag||'DFC 선수');$('profileMainLabel').textContent=b.label;$('profilePeriod').textContent=b.period;$('profileMainValue').textContent=k==='cards'?'카드':r[1]+b.unit;$('profileMainValue').style.fontSize=k==='cards'?'28px':'';
 const items=['tackles','interceptions','aerial'].includes(k)?[['DF 출전',p.dfMatches??0],['태클 성공',p.tackles??0],['인터셉트',p.interceptions??0],['수비 공중볼',p.aerial??0]]:k==='cards'?[['경고',p.yellow??0],['퇴장',p.red??0],['보관 경기',p.cardMatches??0],['대상','모든 포지션']]:k==='goalkeepers'?[['GK 경기(보관)',p.gkMatches??'—'],['클린시트',p.cleanSheets??0],['선방(보관)',p.saves??'—'],['평점',p.rating??'—']]:[['출전',p.appearances??'—'],['득점',p.goals??'—'],['도움',p.assists??'—'],['MVP',p.mvp??'—']];
 $('profileSecondary').innerHTML=items.map(([a,b])=>'<div class="profile-stat"><span>'+E(a)+'</span><strong>'+E(b)+'</strong></div>').join('');
 const playerId=p.id||p.playerId||null;
+axProfile(n,playerId);
 const recentGames=games.map((game,i)=>({game,i})).filter(x=>(x.game.raw.players||[]).some(q=>human(q)&&(playerId?String(q.playerId)===String(playerId):name(q)===n)));
 $('profileHistory').innerHTML='<div class="player-history-title"><span>실제 출전 경기</span><small>보관 기록 '+recentGames.length+'경기</small></div>'+
 (recentGames.length?'<div class="player-history-list">'+recentGames.slice(0,6).map(x=>matchItem(x.game,x.i)).join('')+'</div><p class="player-history-empty">경기를 누르면 상세 기록이 펼쳐집니다. 최근 6경기 표시 · 보관된 실제 선수 출전 정보 기준</p>':'<p class="player-history-empty">보관 경기에서 선수 출전 기록을 확인하지 못했습니다. 시즌 누적 출전 수와 보관 경기 수는 다를 수 있습니다.</p>');
@@ -74,6 +75,55 @@ $('rivalSelect').addEventListener('change',e=>h2h(e.target.value));
 function updateH2H(m){const key=String(m.opponentId||('name:'+String(m.opponentName).toLowerCase())),g=groups.get(key);if(!g)return;const a=g.fixtures,w=a.filter(x=>num(x.goals)>num(x.goalsAgainst)).length,d=a.filter(x=>num(x.goals)===num(x.goalsAgainst)).length;$('inlineH2H').textContent='🤝 '+g.name+' 상대전적 · 보관 '+a.length+'전 '+w+'승 '+d+'무 '+(a.length-w-d)+'패';h2h(key)}
 const G=m=>{const ps=(m.players||[]).filter(human),op=(m.opponentPlayers||[]).filter(human),p=[ps,op],pair=k=>p.map(a=>SUM(a,k));return {raw:m,opp:String(m.opponentName||'상대팀'),id:m.opponentId,time:date(m.timestamp),score:[num(m.goals),num(m.goalsAgainst)],dnf:missing(m)||!ps.length,counts:p.map(x=>x.length),shots:pair('shots'),onTarget:pair('shotsOnTarget'),tackles:pair('tacklesWon'),interceptions:pair('interceptions'),passes:pair('passesCompleted'),attempts:pair('passAttempts')}};
 const games=matches.map(G);
+/* Independent archived-match analysis. Never query another statistics site or EA here. */
+const ax=(ko,en)=>EN()?en:ko;
+const axNum=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v);
+const axSum=(rows,key)=>{const values=rows.map(p=>axNum(p[key]));return values.length&&values.every(v=>v!==null)?values.reduce((s,v)=>s+v,0):null};
+const axRate=(a,b)=>a!==null&&b!==null&&b>0?(100*a/b).toFixed(1)+'%':'—';
+const axShow=v=>v===null||v===undefined?'—':String(v);
+const axPlayers=rows=>{const seen=new Set();return (rows||[]).filter(p=>{const id=String(p.playerId);if(!human(p)||seen.has(id))return false;seen.add(id);return true})};
+const axPosition=p=>({forward:ax('공격수','FW'),midfielder:ax('미드필더','MF'),defender:ax('수비수','DF'),goalkeeper:ax('골키퍼','GK')}[String(p.position).toLowerCase()]||ax('미확인','Unknown'));
+const axUnique=rows=>{const seen=new Set();return rows.filter(m=>{const id=String(m.matchId);if(seen.has(id))return false;seen.add(id);return true})};
+const axArchive=axUnique(matches);
+const axValid=m=>!missing(m)&&axNum(m.goals)!==null&&axNum(m.goalsAgainst)!==null;
+const axWin=m=>Number(m.goals)>Number(m.goalsAgainst);
+const axRange=(rows,days,kind,anchor)=>rows.filter(m=>(kind==='all'||m.matchType===kind)&&(!days||(Number.isFinite(Date.parse(m.timestamp))&&Date.parse(m.timestamp)>=anchor-days*86400000&&Date.parse(m.timestamp)<=anchor)));
+const axPlayerRows=(rows,n,id)=>rows.filter(axValid).flatMap(m=>axPlayers(m.players).filter(p=>id?String(p.playerId)===String(id):name(p)===n).map(p=>({m,p})));
+const axPairRows=rows=>{const pairs=new Map();for(const m of rows.filter(axValid)){const ps=axPlayers(m.players).sort((a,b)=>String(a.playerId).localeCompare(String(b.playerId)));for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],k=String(a.playerId)+':'+String(b.playerId),x=pairs.get(k)||{names:[name(a),name(b)],n:0,w:0};x.n++;x.w+=Number(axWin(m));pairs.set(k,x)}}return [...pairs.values()].filter(x=>x.n>=5).sort((a,b)=>b.w/b.n-a.w/a.n||b.n-a.n||a.names.join().localeCompare(b.names.join()))};
+const axAwards=rows=>{const map=new Map();for(const m of rows.filter(axValid))for(const p of axPlayers(m.players)){const id=String(p.playerId),x=map.get(id)||{name:name(p),n:0,g:0,a:0,r:0,rn:0};x.n++;x.g+=axNum(p.goals)??0;x.a+=axNum(p.assists)??0;const r=axNum(p.rating);if(r!==null&&r>0){x.r+=r;x.rn++}map.set(id,x)}return [...map.values()]};
+const axTable=(headers,rows)=>'<div class="ax-scroll"><table class="ax-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<'+(i?'td':'th scope="row"')+'>'+E(axShow(v))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const axGrid=items=>'<div class="ax-grid">'+items.map(([k,v])=>'<div><small>'+E(k)+'</small><b>'+E(axShow(v))+'</b></div>').join('')+'</div>';
+const axFields=()=>[[ax('득점','Goals'),'goals'],[ax('도움','Assists'),'assists'],[ax('평점','Rating'),'rating'],[ax('슈팅','Shots'),'shots'],[ax('유효슈팅','On target'),'shotsOnTarget'],[ax('패스 성공','Passes completed'),'passesMade'],[ax('패스 시도','Pass attempts'),'passAttempts'],[ax('전진 패스','Forward passes'),'passesCompletedForward'],[ax('롱패스 성공','Long passes'),'passesCompletedLong'],[ax('스루패스','Through passes'),'throughPasses'],[ax('드리블 성공','Dribbles completed'),'dribblesCompleted'],[ax('상대 제치기','Dribbles beat'),'dribblesBeat'],[ax('태클 성공','Tackles made'),'tacklesMade'],[ax('가로채기','Interceptions'),'interceptions'],[ax('수비 공중볼','Defensive aerial wins'),'aerialDuelsWonDefending'],[ax('선방','Saves'),'saves'],[ax('경고','Yellow cards'),'yellowCards'],[ax('퇴장','Red cards'),'redCards']];
+function axProfile(n,id){
+ const target=$('axProfile');if(!target)return;
+ const rows=axPlayerRows(axArchive,n,id),league=rows.filter(x=>x.m.matchType==='leagueMatch'),playoff=rows.filter(x=>x.m.matchType==='playoffMatch'),p=profiles[n]||{};
+ const posRows=['forward','midfielder','defender','goalkeeper'].map(k=>{const r=rows.filter(x=>String(x.p.position).toLowerCase()===k).map(x=>x.p),ratings=r.map(x=>axNum(x.rating)).filter(v=>v!==null&&v>0);return [axPosition({position:k}),r.length,axSum(r,'goals'),axSum(r,'assists'),ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(2):null]}).filter(r=>r[1]);
+ const obs=rows.map(x=>x.p),g=axNum(p.goals),ap=axNum(p.appearances),a=axNum(p.assists);
+ target.innerHTML='<h4>'+ax('EA 누적 효율','EA cumulative efficiency')+'</h4>'+axGrid([[ax('경기당 득점','Goals / match'),ap>0&&g!==null?(g/ap).toFixed(2):'—'],[ax('경기당 도움','Assists / match'),ap>0&&a!==null?(a/ap).toFixed(2):'—']])+'<h4>'+ax('보관 경기 분석','Archived match analysis')+'</h4>'+axGrid([[ax('리그 출전','League appearances'),league.length],[ax('플레이오프 출전','Playoff appearances'),playoff.length],[ax('보관 리그 득점','Archived league goals'),axSum(league.map(x=>x.p),'goals')],[ax('패스 성공률','Pass completion'),axRate(axSum(obs,'passesMade'),axSum(obs,'passAttempts'))]])+axTable([ax('실제 포지션','Position'),ax('경기','Apps'),ax('골','G'),ax('도움','A'),ax('평점','Rating')],posRows)+'<p class="ax-note">'+ax('보관된 경기만 분석하며 EA 누적 수치에 합산하지 않습니다.','Archive-only analysis; not added to EA cumulative totals.')+'</p>';
+}
+function axMatch(m){
+ const t=$('axMatch');if(!t)return;
+ const sides=[axPlayers(m.raw.players),axPlayers(m.raw.opponentPlayers)];
+ if(m.dnf){t.innerHTML='<p class="ax-note">'+ax('세부 기록 미집계','Detailed records unavailable')+'</p>';return}
+ const comparisons=axFields().filter(([,k])=>!['goals','assists','rating','yellowCards','redCards'].includes(k)).map(([label,k])=>[label,axSum(sides[0],k),axSum(sides[1],k)]);
+ t.innerHTML='<h4>'+ax('수집 선수 상세 비교','Collected player comparison')+'</h4>'+axTable([ax('항목','Metric'),'DOKDO FC',m.opp],comparisons)+'<h4>'+ax('양 팀 선수 상세 기록','Both teams · player details')+'</h4>'+sides.map((rows,i)=>'<details class="ax-side"><summary>'+E(i?m.opp:'DOKDO FC')+' · '+rows.length+'</summary>'+(rows.length?rows.map(p=>'<details class="ax-player"><summary><strong>'+E(name(p))+'</strong> · '+E(axPosition(p))+' · '+E(axShow(axNum(p.rating)))+'</summary>'+axGrid(axFields().map(([label,k])=>[label,axNum(p[k])]).concat([[ax('패스 성공률','Pass completion'),axRate(axNum(p.passesMade),axNum(p.passAttempts))]]))+'</details>').join(''):'<p class="ax-note">'+ax('미수집','Unavailable')+'</p>')+'</details>').join('')+'<p class="ax-note">'+ax('AI 선수 제외 · 미수집은 — 표시 · 점유율과 시작 포메이션은 원본 미확인으로 제외합니다.','Human players only · missing values shown as — · possession and starting formations unavailable.')+'</p>';
+}
+function axTeam(){
+ const root=$('axTeam');if(!root)return;
+ const days=Number($('axDays').value),kind=$('axKind').value,anchor=Math.max(...axArchive.map(m=>Date.parse(m.timestamp)).filter(Number.isFinite));
+ const rows=axRange(axArchive,days,kind,anchor).filter(m=>axNum(m.goals)!==null&&axNum(m.goalsAgainst)!==null),w=rows.filter(axWin).length,d=rows.filter(m=>Number(m.goals)===Number(m.goalsAgainst)).length,pairs=axPairRows(rows),aw=axAwards(rows);
+ const winner=(key,min=1)=>aw.filter(x=>x.n>=min&&(key!=='rating'||x.rn>=min)).sort((a,b)=>(key==='rating'?b.r/b.rn-a.r/a.rn:b[key]-a[key])||b.n-a.n||a.name.localeCompare(b.name))[0];
+ const labelWinner=(key,min)=>{const x=winner(key,min);return x?x.name+' · '+(key==='rating'?(x.r/x.rn).toFixed(2):x[key]):'—'};
+ $('axTeamBody').innerHTML='<p class="ax-note">'+ax('마지막 보관 경기 기준','As of latest archived match')+' '+E(fullDate(anchor))+'</p>'+axGrid([[ax('경기','Matches'),rows.length],[ax('승/무/패','W/D/L'),w+'/'+d+'/'+(rows.length-w-d)],[ax('승률','Win rate'),axRate(w,rows.length)],[ax('득점 / 실점','GF / GA'),SUM(rows,'goals')+' / '+SUM(rows,'goalsAgainst')]])+'<h4>'+ax('기간별 개인 리더','Period leaders')+'</h4>'+axGrid([[ax('득점왕','Top scorer'),labelWinner('g',1)],[ax('도움왕','Top assists'),labelWinner('a',1)],[ax('평점 1위 (최소 5경기)','Top rating (min. 5 apps)'),labelWinner('rating',5)]])+'<h4>'+ax('선수 2인 조합 승률 (최소 5경기)','Player pair win rate (min. 5 games)')+'</h4>'+(pairs.length?axTable([ax('동반 출전 선수','Pair'),ax('경기','Games'),ax('승','W'),ax('승률','Win rate')],pairs.slice(0,10).map(x=>[x.names.join(' + '),x.n,x.w,axRate(x.w,x.n)])):'<p class="ax-note">'+ax('표본이 부족합니다.','Insufficient samples.')+'</p>')+'<p class="ax-note">'+ax('동반 출전과 승률의 관계만 표시하며 인과관계는 아닙니다. 선수 기록 미집계 경기는 개인 분석에서 제외합니다.','Co-appearance is not causal. Matches without detailed records are excluded from player analysis.')+'</p>';
+}
+function axInstall(){
+ const css=document.createElement('style');css.textContent='.ax-block{margin:16px 0;padding:14px;border:1px solid var(--line,#314554);border-radius:10px;background:var(--panel,#111d2a);min-width:0}.ax-block h4{margin:15px 0 9px;color:var(--lime,#c6f24d);font-size:13px}.ax-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ax-grid>div{padding:9px;background:#1a2b39;border-radius:7px;min-width:0}.ax-grid small{display:block;color:#a5bac6;font-size:10px}.ax-grid b{display:block;margin-top:4px;overflow-wrap:anywhere}.ax-scroll{overflow-x:auto;max-width:100%}.ax-table{width:100%;border-collapse:collapse;font-size:11px;text-align:right}.ax-table th,.ax-table td{padding:7px 5px;border-bottom:1px solid #304454}.ax-table th:first-child{text-align:left;overflow-wrap:anywhere}.ax-table thead th{color:#9eb7c4}.ax-note{font-size:11px;color:#a6b9c5;line-height:1.65}.ax-side,.ax-player{border:1px solid #304454;border-radius:7px;padding:9px;margin:7px 0;overflow-wrap:anywhere}.ax-side summary,.ax-player summary{cursor:pointer}.ax-toolbar{display:flex;gap:8px;flex-wrap:wrap}.ax-toolbar label{flex:1;min-width:100px;font-size:11px;color:#b5c8d0}.ax-toolbar select{display:block;width:100%;background:#172b39;color:#e6f2f5;padding:8px;border:1px solid #45636a;border-radius:6px}.ax-block summary{cursor:pointer;font-weight:800;color:var(--lime,#c6f24d)}';document.head.append(css);
+ const profile=document.createElement('div');profile.id='axProfile';profile.className='ax-block';$('profileHistory').before(profile);
+ const match=document.createElement('div');match.id='axMatch';match.className='ax-block';$('coverage').after(match);
+ const team=document.createElement('details');team.id='axTeam';team.className='ax-block';team.innerHTML='<summary>'+ax('기간별 팀 분석 · 선수 조합','Period analysis · player pairs')+'</summary><div class="ax-toolbar" style="margin-top:12px"><label>'+ax('기간','Period')+'<select id="axDays"><option value="0">'+ax('전체 보관 기간','All archived')+'</option><option value="7">'+ax('최근 보관 7일','Last archived 7 days')+'</option><option value="30">'+ax('최근 보관 30일','Last archived 30 days')+'</option></select></label><label>'+ax('경기 유형','Match type')+'<select id="axKind"><option value="leagueMatch">'+ax('리그','League')+'</option><option value="playoffMatch">'+ax('플레이오프','Playoffs')+'</option><option value="all">'+ax('전체','All')+'</option><option value="friendlyMatch">'+ax('친선','Friendly')+'</option></select></label></div><div id="axTeamBody"></div>';$('moreDetails').after(team);team.addEventListener('change',axTeam);axTeam();
+}
+
+axInstall();
 
 const matchReview=$('matchReviewPanel'),reviewDock=$('reviewDock');
 let selectedMatchButton=null;
@@ -130,7 +180,7 @@ function opponentRoster(m){
   return '<details class="opponent-player"><summary><span class="opponent-avatar" aria-hidden="true">'+E(name(p).slice(0,1).toUpperCase())+'</span><span class="opponent-identity"><strong>'+E(name(p))+'</strong><small>'+E(role(p))+'</small></span><span class="opponent-player-goals">⚽ '+stat(p,'goals')+'</span><span class="opponent-chevron" aria-hidden="true">⌄</span></summary><div class="opponent-player-stats">'+fields.map(([icon,label,key])=>'<span><small>'+icon+' '+label+'</small><b>'+stat(p,key)+'</b></span>').join('')+'</div></details>';
  }).join('');
 }
-function game(i){const m=games[i];if(!m)return;opponentRoster(m);$('gameDate').textContent=m.time;$('gameTeamDisplay').innerHTML=dfc('detail-crest')+'<span class="team-name-pair">DOKDO FC <span>VS</span> '+E(m.opp)+'</span>'+crest(m.id,m.opp,'small');$('scoreUs').textContent=m.score[0];$('scoreThem').textContent=m.score[1];$('matchContributors').innerHTML=matchContributors(m);updateH2H(m.raw);
+function game(i){const m=games[i];if(!m)return;axMatch(m);opponentRoster(m);$('gameDate').textContent=m.time;$('gameTeamDisplay').innerHTML=dfc('detail-crest')+'<span class="team-name-pair">DOKDO FC <span>VS</span> '+E(m.opp)+'</span>'+crest(m.id,m.opp,'small');$('scoreUs').textContent=m.score[0];$('scoreThem').textContent=m.score[1];$('matchContributors').innerHTML=matchContributors(m);updateH2H(m.raw);
 if(m.dnf){$('compareRows').innerHTML='<div class="coverage">이 경기의 선수별 세부 기록이 미집계되었습니다.</div>';$('coverage').textContent='세부 통계가 제공되지 않아 0으로 표시하지 않습니다.';$('ourPass').textContent='—';$('theirPass').textContent='—';return}
 $('compareRows').innerHTML=[['슈팅','shots'],['유효슈팅','onTarget'],['태클 성공','tackles'],['인터셉트','interceptions']].map(([label,k])=>{const a=m[k][0],b=m[k][1],mx=Math.max(a,b,1);return '<div class="dual"><strong>'+a+'</strong><div class="lane"><i style="width:'+Math.round(a/mx*100)+'%"></i></div><span class="label">'+label+'</span><div class="lane r"><i style="width:'+Math.round(b/mx*100)+'%"></i></div><strong>'+b+'</strong></div>'}).join('');
 $('coverage').innerHTML=EN()?('Collected human-player stats · DOKDO FC <b>'+m.counts[0]+'</b> players / Opponent <b>'+m.counts[1]+'</b> players. AI and unavailable opponent stats are excluded.'):('수집된 사람 선수 기록 · DOKDO FC <b>'+m.counts[0]+'</b>명 / 상대 <b>'+m.counts[1]+'</b>명. AI 및 누락된 상대팀 기록은 제외합니다.');$('ourPass').textContent=m.attempts[0]?Math.round(m.passes[0]/m.attempts[0]*100)+'%':'—';$('theirPass').textContent=m.attempts[1]?Math.round(m.passes[1]/m.attempts[1]*100)+'%':'—'}
@@ -322,7 +372,7 @@ function formatSource(v){
 function renderHealth(status){
  const sources=status?.sources||{};
  const league=formatSource(sources.league),match=formatSource(sources.leagueMatch),members=formatSource(sources.members);
- const checked=status?.checkedAt||status?.lastSuccess||data.sync?.lastSuccess;
+ const checked=status?.lastSuccess||data.sync?.lastSuccess;
  const stamped=checked?date(checked):'시각 미확인';
  const minutes=checked&&!Number.isNaN(new Date(checked).getTime())?Math.max(0,Math.floor((Date.now()-new Date(checked).getTime())/60000)):null;
  const delayed=minutes===null||minutes>=12;
@@ -330,7 +380,7 @@ function renderHealth(status){
  const warn=delayed||[league,match,members].some(x=>x!=='정상');
  healthDot.className='sync-health-dot '+(warn?'is-warn':'is-ok');
  if([league,match,members].includes('조회 실패'))healthDot.className='sync-health-dot is-error';
- healthText.title='GitHub Actions 예약 수집은 약 5분 간격으로 시도하지만 GitHub 환경이나 EA 응답에 따라 지연되거나 누락될 수 있습니다. 버튼은 이미 저장된 기록만 확인합니다.';
+ const denied=Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));if(denied)healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;healthText.title=ax('버튼은 저장된 기록만 확인합니다. EA 접근 권한이 확인되기 전까지 수집은 중단됩니다.','This button checks the archive only. Collection is paused pending approved EA access.');
 }
 function showCheckFeedback(message,state){
  syncFeedback.hidden=false;
