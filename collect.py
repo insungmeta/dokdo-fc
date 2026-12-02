@@ -404,15 +404,14 @@ def retry_deadline(issue, at, streak):
 
 
 def needs_match_details(recent, kind, archived, source, at):
-    """Avoid redundant detail calls; refresh complete cached details at most hourly."""
+    """Refresh unchanged match IDs at most hourly, including incomplete rosters."""
     if not recent:
         return False
     by_key = {key(m): m for m in archived}
     for item in recent:
         row = match(item, kind)
         old = by_key.get(key(row))
-        if (not old or not old.get("players") or not old.get("opponentPlayers")
-                or any(old.get(k) != row.get(k) for k in ("goals", "goalsAgainst", "dnf"))):
+        if (not old or any(old.get(k) != row.get(k) for k in ("goals", "goalsAgainst", "dnf"))):
             return True
     last = parse_instant((source or {}).get("lastDetailAttempt"))
     return last is None or at - last >= timedelta(hours=1)
