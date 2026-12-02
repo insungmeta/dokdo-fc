@@ -170,11 +170,13 @@ class CollectorTests(unittest.TestCase):
                         now_at=at + timedelta(minutes=minutes-1))
                 self.assertEqual(calls, ["club"])
                 self.assertEqual(path.read_bytes(), before)
+                # Club info has its own 60-minute minimum interval as well.
+                retry_at = at + timedelta(minutes=max(60, minutes))
                 repeated = collect(Busy, path, scheduled=True, approved=True,
-                                   now_at=at + timedelta(minutes=minutes))
+                                   now_at=retry_at)
                 self.assertEqual(calls, ["club", "club"])
                 self.assertEqual(repeated["sync"]["retryNotBefore"],
-                                 (at + timedelta(minutes=minutes*3)).isoformat())
+                                 (retry_at + timedelta(minutes=minutes*2)).isoformat())
 
     def test_cached_complete_details_skip_duplicate_and_refresh_hourly(self):
         at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
