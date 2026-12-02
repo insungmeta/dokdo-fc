@@ -18,6 +18,7 @@ from pathlib import Path
 CLUB_ID = 331042
 PLATFORM = "common-gen5"
 MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
+MATCH_WINDOW = 10
 SOURCE_INTERVAL_MINUTES = {"club": 60, "overall": 60, "members": 30, "career": 30,
                            "league": 60, "leagueAllTime": 60,
                            **{kind: 15 for kind in MATCH_TYPES}}
@@ -417,6 +418,15 @@ def needs_match_details(recent, kind, archived, source, at):
     return last is None or at - last >= timedelta(hours=1)
 
 
+def possible_match_gap(recent, kind, archived):
+    """A full response with no overlap may conceal older missed fixtures."""
+    previous = [m for m in archived if m.get("matchType") == kind]
+    if len(recent) < MATCH_WINDOW or not previous:
+        return False
+    old_keys = {key(m) for m in previous}
+    return not any(key(match(m, kind)) in old_keys for m in recent)
+
+
 def source_due(source, sources, at):
     """Minimum elapsed time between attempts, even if GitHub schedules late."""
     stamp = (sources.get(source) or {}).get("lastAttempt")
@@ -431,6 +441,8 @@ def source_due(source, sources, at):
 
 def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
             authorized_resume=False, now_at=None):
+    if scheduled and approved and not path.exists():
+        raise FileNotFoundError("Production dashboard archive missing; refusing to create a replacement.")
     d = load(path)
     original = copy.deepcopy(d)
     at = now_at or datetime.now(timezone.utc)
@@ -463,6 +475,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     errors = []
     successes = 0
     incoming = []
+    gap_warnings = dict(previous_sync.get("possibleMatchGaps") or {})
     blocked = False
     transient = None
 
@@ -550,9 +563,12 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
             if blocked or transient is not None or kind not in due:
                 continue
             try:
-                recent = api.get_club_matches(CLUB_ID, match_type=kind, count=10)
+                recent = api.get_club_matches(CLUB_ID, match_type=kind, count=MATCH_WINDOW)
                 if recent is None:
                     raise RuntimeError("EA returned no match response")
+                if possible_match_gap(recent, kind, d.get("matches") or []):
+                    gap_warnings.setdefault(kind, now)
+                    log.warning("Possible missing %s fixtures: full response without prior overlap", kind)
                 our_roster, opponents_roster = {}, {}
                 details_issue = None
                 detail_due = needs_match_details(recent, kind, d.get("matches") or [],
@@ -564,7 +580,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
                     if detail_due:
                         sources.setdefault(kind, {})["lastDetailAttempt"] = now
                         players = api.get_match_players(
-                            CLUB_ID, match_type=kind, count=10,
+                            CLUB_ID, match_type=kind, count=MATCH_WINDOW,
                             both_teams=True, include_events=True,
                         ) or []
                     for item in players:
@@ -609,8 +625,12 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
         sync["transientStreak"] = 0
         sync["retryNotBefore"] = None
         sync["retryReason"] = None
+    # Failed/partial authorized resumes must not clear the prior denial lock.
+    outstanding_denial = any(access_denied(row.get("error") or "") for row in sources.values())
+    blocked = blocked or outstanding_denial or (was_blocked and (bool(errors) or not successes))
     sync["collectionPaused"] = blocked
     sync["pauseReason"] = "HTTP 403 Forbidden" if blocked else None
+    sync["possibleMatchGaps"] = gap_warnings
     d["matches"] = merge(d.get("matches") or [], incoming)
     if successes:
         sync["lastSuccess"] = now
@@ -644,6 +664,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
         "pauseReason": sync["pauseReason"],
         "retryNotBefore": sync.get("retryNotBefore"), "retryReason": sync.get("retryReason"),
         "transientStreak": sync.get("transientStreak", 0),
+        "possibleMatchGaps": gap_warnings,
         "partial": bool(errors) or any(
             item.get("state") != "ok" for item in sources.values()
         ),
