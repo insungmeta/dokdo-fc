@@ -380,14 +380,25 @@ function renderHealth(status){
  const warn=delayed||[league,match,members].some(x=>x!=='정상');
  healthDot.className='sync-health-dot '+(warn?'is-warn':'is-ok');
  if([league,match,members].includes('조회 실패'))healthDot.className='sync-health-dot is-error';
- const denied=!!status?.collectionPaused||Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));if(denied)healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;healthText.title=ax('버튼은 저장된 기록만 확인합니다. EA 접근 권한이 확인되기 전까지 수집은 중단됩니다.','This button checks the archive only. Collection is paused pending approved EA access.');
+ const denied=!!status?.collectionPaused||Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));
+ const retryAt=Date.parse(status?.retryNotBefore||'');
+ const cooling=Number.isFinite(retryAt)&&Date.now()<retryAt;
+ if(denied){
+  healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;
+  healthDot.className='sync-health-dot is-error';
+ }else if(cooling){
+  healthText.textContent=ax('EA 요청 대기 중','EA request cooldown')+' · '+String(status.retryReason||'')+' · '+ax('다음 요청 가능 시각 ','Earliest retry ')+fullDate(retryAt)+' · '+ax('마지막 성공 ','Last success ')+stamped;
+  healthDot.className='sync-health-dot is-warn';
+ }
+ healthText.title=ax('버튼은 GitHub에 저장된 기록만 확인합니다. EA 서버에 직접 요청하지 않습니다.','This button checks the published GitHub archive only, not EA.');
+ return {denied,cooling,delayed:warn||denied||cooling};
 }
 function showCheckFeedback(message,state){
  syncFeedback.hidden=false;
  syncFeedback.textContent=message;
  syncFeedback.dataset.state=state||'info';
 }
-renderHealth({lastSuccess:data.sync?.lastSuccess,sources:data.sync?.sources,collectionPaused:data.sync?.collectionPaused});
+renderHealth(data.sync||{});
 async function checkFreshness({manual=false}={}){
  if(checking){
   if(manual)showCheckFeedback('이미 확인 중입니다. 저장된 기록을 조회하고 있습니다.','info');
@@ -404,11 +415,10 @@ async function checkFreshness({manual=false}={}){
   if(!response.ok)throw Error('HTTP '+response.status);
   const status=await response.json();
   if(!status||Number(status.clubId)!==331042||!status.revision)throw Error('status invalid');
-  renderHealth(status);
-  const latest=status.checkedAt||status.lastSuccess,stamp=latest?date(latest):'시각 미확인';
-  const stateSummary=[status.sources?.league,status.sources?.leagueMatch,status.sources?.members]
-    .map(formatSource);
-  const collectorDelayed=stateSummary.some(x=>x!=='정상');
+  const health=renderHealth(status);
+  const latest=status.lastSuccess||data.sync?.lastSuccess,stamp=latest?date(latest):'시각 미확인';
+  const collectorDelayed=health.delayed;
+  const healthFeedback=health.denied?'EA 접근 제한으로 수집 중단 중입니다. 마지막 성공 '+stamp:health.cooling?'EA 서버 요청 대기 중입니다. 마지막 성공 '+stamp:'자동 수집이 지연되거나 일부 실패했습니다. 마지막 성공 '+stamp;
   if(!knownRevision){
    knownRevision=status.revision;
    if(manual)showCheckFeedback('확인 완료 · 저장된 기록을 읽었습니다. 마지막 자동 수집 '+stamp+' (EA 즉시 수집은 아닙니다).',collectorDelayed?'warn':'ok');
@@ -422,12 +432,12 @@ async function checkFreshness({manual=false}={}){
    if(manual)showCheckFeedback('새 저장 기록이 있습니다. 아래의 ‘새 기록 적용’을 누르면 반영됩니다.','ok');
   }else if(manual){
    showCheckFeedback(collectorDelayed
-     ?'확인 완료 · 저장된 기록은 동일하지만 자동 수집이 지연되거나 일부 실패했습니다. 마지막 확인 '+stamp
+     ?'확인 완료 · 저장된 기록은 동일합니다. '+healthFeedback
      :'확인 완료 · 새로 저장된 기록은 없습니다. 마지막 자동 수집 '+stamp,
      collectorDelayed?'warn':'ok');
   }
  }catch(err){
-  if(!data.sync?.sources)healthText.textContent='자동 수집 상태 확인 실패 · 마지막 기록 '+(data.sync?.lastSuccess?date(data.sync.lastSuccess):'미확인');
+  healthText.textContent=ax('저장소 상태 확인 실패 · 화면의 마지막 수집 성공 ','Archive status unavailable · displayed last success ')+(data.sync?.lastSuccess?date(data.sync.lastSuccess):'—');
   healthDot.className='sync-health-dot is-warn';
   if(manual)showCheckFeedback('확인 실패 · 저장된 데이터에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.','error');
   console.warn('DOKDO FC archive status check failed:',err);
