@@ -9,12 +9,17 @@ import copy
 import hashlib
 import json
 import logging
+import os
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 CLUB_ID = 331042
 PLATFORM = "common-gen5"
 MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
+SOURCE_INTERVAL_MINUTES = {"club": 60, "overall": 60, "members": 30, "career": 30,
+                           "league": 60, "leagueAllTime": 60,
+                           **{kind: 15 for kind in MATCH_TYPES}}
 OUT = Path(__file__).resolve().parent / "data" / "dashboard.json"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
@@ -347,10 +352,48 @@ def get_verified_league(api, club_name, club_id, scope="current_season"):
     return None
 
 
-def collect(api_factory=None, path=OUT):
+def access_denied(issue):
+    """Recognize an explicit HTTP 403, including HTTP client exceptions."""
+    response = getattr(issue, "response", None)
+    return (getattr(issue, "status_code", None) == 403
+            or getattr(issue, "code", None) == 403
+            or getattr(response, "status_code", None) == 403
+            or bool(re.search(r"\b403\b", str(issue))))
+
+
+def source_due(source, sources, at):
+    """Minimum elapsed time between attempts, even if GitHub schedules late."""
+    stamp = (sources.get(source) or {}).get("lastAttempt")
+    if not stamp:
+        return True
+    try:
+        previous = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        return at - previous >= timedelta(minutes=SOURCE_INTERVAL_MINUTES[source])
+    except (TypeError, ValueError, AttributeError):
+        return True
+
+
+def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
+            authorized_resume=False, now_at=None):
     d = load(path)
     original = copy.deepcopy(d)
-    now = datetime.now(timezone.utc).isoformat()
+    at = now_at or datetime.now(timezone.utc)
+    now = at.isoformat()
+    previous_sync = d.get("sync") or {}
+    previous_sources = previous_sync.get("sources") or {}
+    was_blocked = bool(previous_sync.get("collectionPaused")) or any(
+        access_denied(row.get("error") or "") for row in previous_sources.values()
+    )
+    # Production CLI must have explicit approval, and an existing denial needs
+    # an explicit authorized resume. Tests may use injected fake clients.
+    if scheduled and (not approved or (was_blocked and not authorized_resume)):
+        log.warning("EA collection suspended; existing archive left untouched")
+        return d
+    due = {source for source in SOURCE_INTERVAL_MINUTES
+           if not scheduled or authorized_resume or source_due(source, previous_sources, at)}
+    if not due:
+        log.info("No EA sources due; existing archive left untouched")
+        return d
     history_path, history = load_history(path, original, now)
     sync = dict(d.get("sync") or {})
     sync["lastAttempt"] = now
@@ -360,9 +403,14 @@ def collect(api_factory=None, path=OUT):
     errors = []
     successes = 0
     incoming = []
+    blocked = False
 
     def mark_source(source, state, issue=None):
         """Keep each endpoint's last successful observation distinct from a fresh attempt."""
+        nonlocal blocked
+        if issue and access_denied(issue):
+            blocked = True
+            issue = "HTTP 403 Forbidden: " + str(issue)
         row = dict(sources.get(source) or {})
         row["lastAttempt"] = now
         if state in ("ok", "partial"):
@@ -379,6 +427,7 @@ def collect(api_factory=None, path=OUT):
         api = api_factory(platform=PLATFORM, timeout=18, timezone="Asia/Seoul", output="records")
     except Exception as exc:
         errors.append(f"API initialization: {exc}")
+        blocked = access_denied(exc)
         api = None
 
     if api is not None:
@@ -389,6 +438,8 @@ def collect(api_factory=None, path=OUT):
             ("career", lambda: [player(x) for x in (api.get_member_career_stats(CLUB_ID) or [])]),
         ]
         for field, query in fields:
+            if blocked or field not in due:
+                continue
             try:
                 response = query()
                 if response is not None:
@@ -413,6 +464,8 @@ def collect(api_factory=None, path=OUT):
                      or (d.get("club") or {}).get("clubName"))
         for field, scope in (("league", "current_season"),
                              ("leagueAllTime", "all_time")):
+            if blocked or field not in due:
+                continue
             try:
                 league = get_verified_league(api, club_name, CLUB_ID, scope=scope)
                 if league is not None:
@@ -429,6 +482,8 @@ def collect(api_factory=None, path=OUT):
                 log.warning("Division lookup (%s) failed: %s", scope, exc)
 
         for kind in MATCH_TYPES:
+            if blocked or kind not in due:
+                continue
             try:
                 recent = api.get_club_matches(CLUB_ID, match_type=kind, count=10)
                 if recent is None:
@@ -456,7 +511,7 @@ def collect(api_factory=None, path=OUT):
                         else:
                             opponents_roster.setdefault((str(mid), str(club)), []).append(p)
                 except Exception as exc:
-                    details_issue = str(exc)
+                    details_issue = "HTTP 403 Forbidden: " + str(exc) if access_denied(exc) else str(exc)
                     errors.append(f"{kind} player details: {exc}")
                 for item in recent:
                     row = match(item, kind)
@@ -473,9 +528,10 @@ def collect(api_factory=None, path=OUT):
                 log.warning("%s failed: %s", kind, exc)
 
     if api is None:
-        for field in ("club", "overall", "members", "career",
-                      "league", "leagueAllTime", *MATCH_TYPES):
-            mark_source(field, "error", "EA API 연결 실패")
+        for field in due:
+            mark_source(field, "error", "HTTP 403 Forbidden: EA API initialization" if blocked else "EA API 연결 실패")
+    sync["collectionPaused"] = blocked
+    sync["pauseReason"] = "HTTP 403 Forbidden" if blocked else None
     d["matches"] = merge(d.get("matches") or [], incoming)
     if successes:
         sync["lastSuccess"] = now
@@ -505,7 +561,8 @@ def collect(api_factory=None, path=OUT):
     status = {
         "schemaVersion": 1, "clubId": CLUB_ID, "checkedAt": now,
         "lastSuccess": sync.get("lastSuccess"), "revision": sync["revision"],
-        "sources": sources, "partial": bool(errors) or any(
+        "sources": sources, "collectionPaused": blocked,
+        "pauseReason": sync["pauseReason"], "partial": bool(errors) or any(
             item.get("state") != "ok" for item in sources.values()
         ),
     }
@@ -520,4 +577,6 @@ def collect(api_factory=None, path=OUT):
 
 
 if __name__ == "__main__":
-    collect()
+    collect(scheduled=True,
+            approved=os.environ.get("DFC_EA_AUTHORIZED", "").lower() == "true",
+            authorized_resume=os.environ.get("AUTHORIZED_RESUME", "").lower() == "true")
