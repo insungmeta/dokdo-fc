@@ -51,6 +51,16 @@ class DashboardUIContract(unittest.TestCase):
             self.assertIn(token, self.js)
         self.assertIn('num(x.appearances)>=5', self.js)
 
+    def test_visible_health_controls_and_cooldown(self):
+        self.assertIn("['syncHealth','syncCheckFeedback','syncBanner']", self.mobile)
+        self.assertIn("board.after(healthControls)", self.mobile)
+        self.assertIn("formatSource(sources.league,60)", self.js)
+        self.assertIn("formatSource(sources.members,30)", self.js)
+        self.assertIn("status?.retryNotBefore", self.js)
+        self.assertIn("EA request cooldown", self.js)
+        self.assertNotIn(".map(formatSource)", self.js)
+        self.assertIn("status.lastSuccess||data.sync?.lastSuccess", self.js)
+
     def test_manual_refresh_gives_explicit_feedback(self):
         self.assertIn('id="syncCheckFeedback"', self.html)
         self.assertIn('role="status"', self.html)
