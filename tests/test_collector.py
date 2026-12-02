@@ -2,11 +2,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from collect import (
     CLUB_ID, PLATFORM, base, collect, key, merge, merge_members, _same,
-    rating_trend,
+    rating_trend, SOURCE_INTERVAL_MINUTES, source_due,
 )
 
 
@@ -66,6 +66,71 @@ class FakeApi:
 class CollectorTests(unittest.TestCase):
     def test_config(self):
         self.assertEqual(base()["clubId"], CLUB_ID)
+
+    def test_prepared_source_intervals(self):
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        self.assertEqual(set(SOURCE_INTERVAL_MINUTES.values()), {15, 30, 60})
+        self.assertEqual(SOURCE_INTERVAL_MINUTES["leagueMatch"], 15)
+        self.assertEqual(SOURCE_INTERVAL_MINUTES["members"], 30)
+        self.assertEqual(SOURCE_INTERVAL_MINUTES["league"], 60)
+        sources = {k: {"lastAttempt": at.isoformat()} for k in SOURCE_INTERVAL_MINUTES}
+        for minutes, expected in [(14, set()), (15, {"leagueMatch", "friendlyMatch", "playoffMatch"}),
+                                  (30, {"leagueMatch", "friendlyMatch", "playoffMatch", "members", "career"}),
+                                  (60, set(SOURCE_INTERVAL_MINUTES))]:
+            self.assertEqual({k for k in sources if source_due(k, sources, at + timedelta(minutes=minutes))}, expected)
+
+    def test_scheduled_collection_only_queries_due_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dashboard.json"
+            at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+            first = collect(FakeApi, path, scheduled=True, approved=True, now_at=at)
+            second = collect(FakeApi, path, scheduled=True, approved=True,
+                             now_at=at + timedelta(minutes=15))
+            for key, interval in SOURCE_INTERVAL_MINUTES.items():
+                self.assertEqual(second["sync"]["sources"][key]["lastAttempt"],
+                    (at + timedelta(minutes=15)).isoformat() if interval == 15
+                    else first["sync"]["sources"][key]["lastAttempt"])
+            self.assertEqual(first["matches"], second["matches"])
+
+    def test_403_stops_remaining_calls_and_requires_explicit_resume(self):
+        calls = []
+        class Denied(FakeApi):
+            def get_club_details(self, *args):
+                calls.append("club")
+                raise RuntimeError("HTTP 403 Forbidden")
+            def get_club_overall_stats(self, *args):
+                calls.append("overall")
+                return super().get_club_overall_stats(*args)
+            def get_member_stats(self, *args):
+                calls.append("members")
+                return super().get_member_stats(*args)
+            def get_club_matches(self, *args, **kwargs):
+                calls.append("matches")
+                return super().get_club_matches(*args, **kwargs)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dashboard.json"
+            initial = collect(FakeApi, path)
+            result = collect(Denied, path, scheduled=True, approved=True, authorized_resume=True)
+            self.assertEqual(calls, ["club"])
+            self.assertTrue(result["sync"]["collectionPaused"])
+            self.assertEqual(initial["matches"], result["matches"])
+            status = json.loads((path.parent / "status.json").read_text())
+            self.assertTrue(status["collectionPaused"])
+            before = path.read_bytes()
+            collect(Denied, path, scheduled=True, approved=True)
+            self.assertEqual(calls, ["club"])
+            self.assertEqual(path.read_bytes(), before)
+            resumed = collect(FakeApi, path, scheduled=True, approved=True, authorized_resume=True)
+            self.assertFalse(resumed["sync"]["collectionPaused"])
+            self.assertEqual(resumed["matches"], initial["matches"])
+
+    def test_no_approval_means_no_api_call(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dashboard.json"
+            def should_not_run(**kwargs):
+                raise AssertionError("API called without approval")
+            collect(should_not_run, path, scheduled=True)
+            self.assertFalse(path.exists())
 
     def test_dedupe_and_keep_detailed_players(self):
         old = {
