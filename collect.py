@@ -11,6 +11,7 @@ import json
 import logging
 import os
 import re
+from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -361,6 +362,62 @@ def access_denied(issue):
             or bool(re.search(r"\b403\b", str(issue))))
 
 
+def transient_code(issue):
+    response = getattr(issue, "response", None)
+    for candidate in (getattr(issue, "status_code", None), getattr(issue, "code", None),
+                      getattr(response, "status_code", None)):
+        if str(candidate) in ("429", "503"):
+            return int(candidate)
+    found = re.search(r"\b(?:HTTP\s*)?(429|503)\b", str(issue))
+    return int(found.group(1)) if found else None
+
+
+def parse_instant(value):
+    try:
+        at = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return at if at.tzinfo is not None else None
+    except (ValueError, TypeError):
+        return None
+
+
+def retry_deadline(issue, at, streak):
+    """Use a conservative backoff; a longer server Retry-After always wins."""
+    code = transient_code(issue)
+    base = 60 if code == 429 else 30
+    delay = min(24 * 60, base * (2 ** min(max(streak - 1, 0), 10)))
+    until = at + timedelta(minutes=delay)
+    response = getattr(issue, "response", None)
+    headers = getattr(response, "headers", None) or getattr(issue, "headers", None) or {}
+    retry = next((v for k, v in headers.items() if str(k).lower() == "retry-after"), None)
+    if retry is not None:
+        try:
+            candidate = at + timedelta(seconds=max(0, int(retry)))
+        except (ValueError, TypeError, OverflowError):
+            try:
+                candidate = parsedate_to_datetime(str(retry))
+                if candidate.tzinfo is None:
+                    candidate = candidate.replace(tzinfo=timezone.utc)
+            except (ValueError, TypeError, OverflowError):
+                candidate = until
+        until = max(until, candidate)
+    return until
+
+
+def needs_match_details(recent, kind, archived, source, at):
+    """Avoid redundant detail calls; refresh complete cached details at most hourly."""
+    if not recent:
+        return False
+    by_key = {key(m): m for m in archived}
+    for item in recent:
+        row = match(item, kind)
+        old = by_key.get(key(row))
+        if (not old or not old.get("players") or not old.get("opponentPlayers")
+                or any(old.get(k) != row.get(k) for k in ("goals", "goalsAgainst", "dnf"))):
+            return True
+    last = parse_instant((source or {}).get("lastDetailAttempt"))
+    return last is None or at - last >= timedelta(hours=1)
+
+
 def source_due(source, sources, at):
     """Minimum elapsed time between attempts, even if GitHub schedules late."""
     stamp = (sources.get(source) or {}).get("lastAttempt")
@@ -389,6 +446,10 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     if scheduled and (not approved or (was_blocked and not authorized_resume)):
         log.warning("EA collection suspended; existing archive left untouched")
         return d
+    cooldown = parse_instant(previous_sync.get("retryNotBefore"))
+    if scheduled and cooldown is not None and at < cooldown:
+        log.warning("EA cooldown active until %s; no requests sent", cooldown.isoformat())
+        return d
     due = {source for source in SOURCE_INTERVAL_MINUTES
            if not scheduled or authorized_resume or source_due(source, previous_sources, at)}
     if not due:
@@ -404,10 +465,13 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     successes = 0
     incoming = []
     blocked = False
+    transient = None
 
     def mark_source(source, state, issue=None):
         """Keep each endpoint's last successful observation distinct from a fresh attempt."""
-        nonlocal blocked
+        nonlocal blocked, transient
+        if issue and transient_code(issue):
+            transient = issue
         if issue and access_denied(issue):
             blocked = True
             issue = "HTTP 403 Forbidden: " + str(issue)
@@ -428,6 +492,8 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     except Exception as exc:
         errors.append(f"API initialization: {exc}")
         blocked = access_denied(exc)
+        if transient_code(exc):
+            transient = exc
         api = None
 
     if api is not None:
@@ -438,7 +504,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
             ("career", lambda: [player(x) for x in (api.get_member_career_stats(CLUB_ID) or [])]),
         ]
         for field, query in fields:
-            if blocked or field not in due:
+            if blocked or transient is not None or field not in due:
                 continue
             try:
                 response = query()
@@ -464,7 +530,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
                      or (d.get("club") or {}).get("clubName"))
         for field, scope in (("league", "current_season"),
                              ("leagueAllTime", "all_time")):
-            if blocked or field not in due:
+            if blocked or transient is not None or field not in due:
                 continue
             try:
                 league = get_verified_league(api, club_name, CLUB_ID, scope=scope)
@@ -482,7 +548,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
                 log.warning("Division lookup (%s) failed: %s", scope, exc)
 
         for kind in MATCH_TYPES:
-            if blocked or kind not in due:
+            if blocked or transient is not None or kind not in due:
                 continue
             try:
                 recent = api.get_club_matches(CLUB_ID, match_type=kind, count=10)
@@ -490,13 +556,18 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
                     raise RuntimeError("EA returned no match response")
                 our_roster, opponents_roster = {}, {}
                 details_issue = None
+                detail_due = needs_match_details(recent, kind, d.get("matches") or [],
+                                                 sources.get(kind), at)
                 try:
                     # EA already returns both club IDs in this match payload.
                     # Calling with both_teams avoids extra queries per opponent.
-                    players = api.get_match_players(
-                        CLUB_ID, match_type=kind, count=10,
-                        both_teams=True, include_events=True,
-                    ) or []
+                    players = []
+                    if detail_due:
+                        sources.setdefault(kind, {})["lastDetailAttempt"] = now
+                        players = api.get_match_players(
+                            CLUB_ID, match_type=kind, count=10,
+                            both_teams=True, include_events=True,
+                        ) or []
                     for item in players:
                         mid = item.get("matchId")
                         pid = item.get("playerId")
@@ -511,7 +582,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
                         else:
                             opponents_roster.setdefault((str(mid), str(club)), []).append(p)
                 except Exception as exc:
-                    details_issue = "HTTP 403 Forbidden: " + str(exc) if access_denied(exc) else str(exc)
+                    details_issue = exc
                     errors.append(f"{kind} player details: {exc}")
                 for item in recent:
                     row = match(item, kind)
@@ -530,6 +601,15 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     if api is None:
         for field in due:
             mark_source(field, "error", "HTTP 403 Forbidden: EA API initialization" if blocked else "EA API 연결 실패")
+    if transient is not None:
+        streak = int(previous_sync.get("transientStreak") or 0) + 1
+        sync["transientStreak"] = streak
+        sync["retryNotBefore"] = retry_deadline(transient, at, streak).isoformat()
+        sync["retryReason"] = "HTTP " + str(transient_code(transient))
+    elif successes and not errors:
+        sync["transientStreak"] = 0
+        sync["retryNotBefore"] = None
+        sync["retryReason"] = None
     sync["collectionPaused"] = blocked
     sync["pauseReason"] = "HTTP 403 Forbidden" if blocked else None
     d["matches"] = merge(d.get("matches") or [], incoming)
@@ -562,7 +642,10 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
         "schemaVersion": 1, "clubId": CLUB_ID, "checkedAt": now,
         "lastSuccess": sync.get("lastSuccess"), "revision": sync["revision"],
         "sources": sources, "collectionPaused": blocked,
-        "pauseReason": sync["pauseReason"], "partial": bool(errors) or any(
+        "pauseReason": sync["pauseReason"],
+        "retryNotBefore": sync.get("retryNotBefore"), "retryReason": sync.get("retryReason"),
+        "transientStreak": sync.get("transientStreak", 0),
+        "partial": bool(errors) or any(
             item.get("state") != "ok" for item in sources.values()
         ),
     }
