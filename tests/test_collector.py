@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 from collect import (
     CLUB_ID, PLATFORM, base, collect, key, merge, merge_members, _same,
-    rating_trend, SOURCE_INTERVAL_MINUTES, source_due, retry_deadline,
+    rating_trend, SOURCE_INTERVAL_MINUTES, source_due, retry_deadline, possible_match_gap,
 )
 
 
@@ -196,6 +196,21 @@ class CollectorTests(unittest.TestCase):
                             now_at=at + timedelta(hours=1))
             self.assertEqual(calls, ["leagueMatch", "leagueMatch"])
             self.assertEqual(first["matches"], third["matches"])
+
+    def test_possible_match_gap_full_window_without_overlap(self):
+        kind = "leagueMatch"
+        saved = [{"matchId": "1", "matchType": kind}]
+        new = [{"matchId": str(i)} for i in range(2, 12)]
+        self.assertTrue(possible_match_gap(new, kind, saved))
+        self.assertFalse(possible_match_gap(new[:9], kind, saved))
+        self.assertFalse(possible_match_gap(new[:9] + [{"matchId": "1"}], kind, saved))
+        self.assertFalse(possible_match_gap(new, kind, []))
+
+    def test_production_missing_dashboard_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dashboard.json"
+            with self.assertRaises(FileNotFoundError):
+                collect(path=path, scheduled=True, approved=True)
 
     def test_dedupe_and_keep_detailed_players(self):
         old = {
