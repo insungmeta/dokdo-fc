@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 
 from collect import (
     CLUB_ID, PLATFORM, base, collect, key, merge, merge_members, _same,
-    rating_trend, SOURCE_INTERVAL_MINUTES, source_due,
+    rating_trend, SOURCE_INTERVAL_MINUTES, source_due, retry_deadline,
 )
 
 
@@ -131,6 +131,69 @@ class CollectorTests(unittest.TestCase):
                 raise AssertionError("API called without approval")
             collect(should_not_run, path, scheduled=True)
             self.assertFalse(path.exists())
+
+    def test_retry_after_and_exponential_backoff(self):
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        class Limited(RuntimeError):
+            status_code = 429
+            headers = {"Retry-After": "10800"}
+        self.assertEqual(retry_deadline(Limited("limited"), at, 1), at + timedelta(hours=3))
+        self.assertEqual(retry_deadline(RuntimeError("HTTP 429"), at, 1), at + timedelta(hours=1))
+        self.assertEqual(retry_deadline(RuntimeError("HTTP 503"), at, 1), at + timedelta(minutes=30))
+        self.assertEqual(retry_deadline(RuntimeError("HTTP 503"), at, 2), at + timedelta(hours=1))
+
+    def test_transient_failure_stops_remaining_calls_and_cools_down(self):
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        for code, minutes in [(429, 60), (503, 30)]:
+            calls = []
+            class Busy(FakeApi):
+                def get_club_details(self, *args):
+                    calls.append("club")
+                    raise RuntimeError("HTTP " + str(code))
+                def get_club_overall_stats(self, *args):
+                    calls.append("overall")
+                    return super().get_club_overall_stats(*args)
+                def get_club_matches(self, *args, **kwargs):
+                    calls.append("match")
+                    return super().get_club_matches(*args, **kwargs)
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "dashboard.json"
+                initial = collect(FakeApi, path)
+                result = collect(Busy, path, scheduled=True, approved=True,
+                                 authorized_resume=True, now_at=at)
+                self.assertEqual(calls, ["club"])
+                self.assertEqual(initial["matches"], result["matches"])
+                self.assertEqual(result["sync"]["retryNotBefore"],
+                                 (at + timedelta(minutes=minutes)).isoformat())
+                before = path.read_bytes()
+                collect(Busy, path, scheduled=True, approved=True,
+                        now_at=at + timedelta(minutes=minutes-1))
+                self.assertEqual(calls, ["club"])
+                self.assertEqual(path.read_bytes(), before)
+                repeated = collect(Busy, path, scheduled=True, approved=True,
+                                   now_at=at + timedelta(minutes=minutes))
+                self.assertEqual(calls, ["club", "club"])
+                self.assertEqual(repeated["sync"]["retryNotBefore"],
+                                 (at + timedelta(minutes=minutes*3)).isoformat())
+
+    def test_cached_complete_details_skip_duplicate_and_refresh_hourly(self):
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        calls = []
+        class Counting(FakeApi):
+            def get_match_players(self, *args, **kwargs):
+                calls.append(kwargs["match_type"])
+                return super().get_match_players(*args, **kwargs)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "dashboard.json"
+            first = collect(Counting, path, scheduled=True, approved=True, now_at=at)
+            second = collect(Counting, path, scheduled=True, approved=True,
+                             now_at=at + timedelta(minutes=15))
+            self.assertEqual(calls, ["leagueMatch"])
+            self.assertEqual(first["matches"], second["matches"])
+            third = collect(Counting, path, scheduled=True, approved=True,
+                            now_at=at + timedelta(hours=1))
+            self.assertEqual(calls, ["leagueMatch", "leagueMatch"])
+            self.assertEqual(first["matches"], third["matches"])
 
     def test_dedupe_and_keep_detailed_players(self):
         old = {
