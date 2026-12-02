@@ -64,7 +64,16 @@ class I18nTests(unittest.TestCase):
         self.assertIn("minutes>=12", script)
         self.assertIn("age<20*60*1000", script)
         workflow = (ROOT / ".github/workflows/update-and-publish.yml").read_text(encoding="utf-8")
-        self.assertIn("3-58/5 * * * *", workflow)
+        # During an access restriction, a daily archive-only publication is expected.
+        if "Check EA access suspension" in workflow:
+            self.assertIn("13 0 * * *", workflow)
+            self.assertIn("HTTP 403", workflow)
+            self.assertIn("authorized_resume", workflow)
+            self.assertIn("steps.ea_access.outputs.collect", workflow)
+        else:
+            self.assertIn("3-58/5 * * * *", workflow)
+        self.assertIn("status?.lastSuccess||data.sync?.lastSuccess", script)
+        self.assertIn("EA 접근 제한 · 수집 중단", script)
         self.assertIn("예약 실행 지연", script)
         self.assertIn("분 전", script)
 
