@@ -24,9 +24,11 @@ on:
       - 'requirements.txt'
       - 'tests/**'
   schedule:
-    # Temporary daily maintenance while EA access is refused.
-    # Restore the five-minute schedule only after authorized access is confirmed.
+    # Daily archive-only maintenance remains available during suspension.
     - cron: '13 0 * * *'
+    # Collection ticks require DFC_EA_AUTHORIZED=true and no persisted HTTP 403.
+    # Source intervals are enforced by collect.py: matches 15, members 30, club 60.
+    - cron: '7,22,37,52 * * * *'
 permissions:
   actions: read
   contents: write
@@ -41,7 +43,7 @@ jobs:
     # EA has returned HTTP 403; scheduled collection is suspended on that signal.
     # This does not imply permission. Set DFC_PAUSE_COLLECTION=true to halt collection.
     # Previously archived files remain accessible if paused.
-    if: ${{ vars.DFC_PAUSE_COLLECTION != 'true' }}
+    if: ${{ vars.DFC_PAUSE_COLLECTION != 'true' && (github.event_name != 'schedule' || github.event.schedule == '13 0 * * *' || vars.DFC_EA_AUTHORIZED == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:
@@ -68,14 +70,16 @@ jobs:
         id: ea_access
         env:
           AUTHORIZED_RESUME: ${{ github.event_name == 'workflow_dispatch' && inputs.authorized_resume }}
+          DFC_EA_AUTHORIZED: ${{ vars.DFC_EA_AUTHORIZED }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           status = json.loads(Path("data/status.json").read_text(encoding="utf-8"))
-          blocked = any("HTTP 403" in str(row.get("error") or "") for row in status.get("sources", {}).values())
-          authorized = os.environ.get("AUTHORIZED_RESUME", "").lower() == "true"
-          allowed = not blocked or authorized
+          blocked = bool(status.get("collectionPaused")) or any("HTTP 403" in str(row.get("error") or "") for row in status.get("sources", {}).values())
+          approved = os.environ.get("DFC_EA_AUTHORIZED", "").lower() == "true"
+          resume = os.environ.get("AUTHORIZED_RESUME", "").lower() == "true"
+          allowed = approved and (not blocked or resume)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               print("collect=" + str(allowed).lower(), file=out)
           if not allowed:
@@ -83,6 +87,9 @@ jobs:
           PY
       - name: Collect live FC27 records
         if: steps.ea_access.outputs.collect == 'true'
+        env:
+          DFC_EA_AUTHORIZED: ${{ vars.DFC_EA_AUTHORIZED }}
+          AUTHORIZED_RESUME: ${{ github.event_name == 'workflow_dispatch' && inputs.authorized_resume }}
         run: python collect.py
       - name: Check both permanent archives
         run: |
