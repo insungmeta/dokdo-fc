@@ -360,34 +360,34 @@ const bannerText=$('syncBannerText'),applyButton=$('syncApplyUpdate');
 let lastActivity=Date.now(),knownRevision=data.sync?.revision||null,checking=false;
 for(const event of ['pointerdown','keydown'])
  document.addEventListener(event,()=>{lastActivity=Date.now()},{passive:true});
-function formatSource(v){
+function formatSource(v, cadence=15){
  if(!v)return '미확인';
  const at=v.lastSuccess,valid=at&&!Number.isNaN(new Date(at).getTime()),age=valid?Date.now()-new Date(at).getTime():Infinity;
- if(v.state==='ok'&&age<20*60*1000)return '정상';
+ if(v.state==='ok'&&age<(cadence+15)*60*1000)return '정상';
  if(v.state==='partial')return '일부 누락';
  if(v.state==='error'||v.state==='unavailable')return '조회 실패';
- if(age>=20*60*1000)return '갱신 지연';
+ if(age>=(cadence+15)*60*1000)return '갱신 지연';
  return '확인 중';
 }
 function renderHealth(status){
  const sources=status?.sources||{};
- const league=formatSource(sources.league),match=formatSource(sources.leagueMatch),members=formatSource(sources.members);
+ const league=formatSource(sources.league,60),match=formatSource(sources.leagueMatch,15),members=formatSource(sources.members,30);
  const checked=status?.lastSuccess||data.sync?.lastSuccess;
  const stamped=checked?date(checked):'시각 미확인';
  const minutes=checked&&!Number.isNaN(new Date(checked).getTime())?Math.max(0,Math.floor((Date.now()-new Date(checked).getTime())/60000)):null;
- const delayed=minutes===null||minutes>=12;
+ const delayed=minutes===null||minutes>=30;
  healthText.textContent=(delayed?'예약 실행 지연 · ':'')+'마지막 성공 '+stamped+(minutes===null?'':' · '+minutes+'분 전')+' · 리그 '+league+' · 경기 '+match+' · 선수 '+members;
  const warn=delayed||[league,match,members].some(x=>x!=='정상');
  healthDot.className='sync-health-dot '+(warn?'is-warn':'is-ok');
  if([league,match,members].includes('조회 실패'))healthDot.className='sync-health-dot is-error';
- const denied=Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));if(denied)healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;healthText.title=ax('버튼은 저장된 기록만 확인합니다. EA 접근 권한이 확인되기 전까지 수집은 중단됩니다.','This button checks the archive only. Collection is paused pending approved EA access.');
+ const denied=!!status?.collectionPaused||Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));if(denied)healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;healthText.title=ax('버튼은 저장된 기록만 확인합니다. EA 접근 권한이 확인되기 전까지 수집은 중단됩니다.','This button checks the archive only. Collection is paused pending approved EA access.');
 }
 function showCheckFeedback(message,state){
  syncFeedback.hidden=false;
  syncFeedback.textContent=message;
  syncFeedback.dataset.state=state||'info';
 }
-renderHealth({lastSuccess:data.sync?.lastSuccess,sources:data.sync?.sources});
+renderHealth({lastSuccess:data.sync?.lastSuccess,sources:data.sync?.sources,collectionPaused:data.sync?.collectionPaused});
 async function checkFreshness({manual=false}={}){
  if(checking){
   if(manual)showCheckFeedback('이미 확인 중입니다. 저장된 기록을 조회하고 있습니다.','info');
