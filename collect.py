@@ -441,7 +441,7 @@ def source_due(source, sources, at):
 
 def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
             authorized_resume=False, now_at=None):
-    if scheduled and approved and not path.exists():
+    if scheduled and approved and api_factory is None and not path.exists():
         raise FileNotFoundError("Production dashboard archive missing; refusing to create a replacement.")
     d = load(path)
     original = copy.deepcopy(d)
