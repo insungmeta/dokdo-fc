@@ -1,6 +1,12 @@
 name: Refresh DOKDO FC and publish
 on:
   workflow_dispatch:
+    inputs:
+      authorized_resume:
+        description: 'Resume EA collection only after EA confirms approved access'
+        required: false
+        default: false
+        type: boolean
   # A collector/config change starts a refresh immediately, in addition to the scheduled runs.
   push:
     branches:
@@ -12,8 +18,9 @@ on:
       - 'requirements.txt'
       - 'tests/**'
   schedule:
-    # Best-effort 5-minute intervals (03, 08, ..., 58 UTC); scheduling may be delayed.
-    - cron: '3-58/5 * * * *'
+    # Temporary daily maintenance while EA access is refused.
+    # Restore the five-minute schedule only after authorized access is confirmed.
+    - cron: '13 0 * * *'
 permissions:
   actions: read
   contents: write
@@ -25,7 +32,7 @@ concurrency:
 jobs:
   refresh-and-publish:
     # This is an UNOFFICIAL collector: EA data-access permission is NOT confirmed.
-    # Owner requested 5-minute tracking while EA replies; no approval is implied.
+    # EA has returned HTTP 403; scheduled collection is suspended on that signal.
     # This does not imply permission. Set DFC_PAUSE_COLLECTION=true to halt collection.
     # Previously archived files remain accessible if paused.
     if: ${{ vars.DFC_PAUSE_COLLECTION != 'true' }}
@@ -51,7 +58,25 @@ jobs:
           python -m unittest discover -s tests -p 'test_i18n.py' -v
           python -m unittest discover -s tests -p 'test_push.py' -v
           python -m unittest discover -s tests -p 'test_discord.py' -v
+      - name: Check EA access suspension
+        id: ea_access
+        env:
+          AUTHORIZED_RESUME: ${{ github.event_name == 'workflow_dispatch' && inputs.authorized_resume }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          status = json.loads(Path("data/status.json").read_text(encoding="utf-8"))
+          blocked = any("HTTP 403" in str(row.get("error") or "") for row in status.get("sources", {}).values())
+          authorized = os.environ.get("AUTHORIZED_RESUME", "").lower() == "true"
+          allowed = not blocked or authorized
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              print("collect=" + str(allowed).lower(), file=out)
+          if not allowed:
+              print("::notice::EA returned HTTP 403. Collection remains suspended until approved access is confirmed. Existing archives will be published without changes.")
+          PY
       - name: Collect live FC27 records
+        if: steps.ea_access.outputs.collect == 'true'
         run: python collect.py
       - name: Check both permanent archives
         run: |
