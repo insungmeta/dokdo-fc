@@ -74,16 +74,24 @@ jobs:
         run: |
           python - <<'PY'
           import json, os
+          from datetime import datetime, timezone
           from pathlib import Path
           status = json.loads(Path("data/status.json").read_text(encoding="utf-8"))
           blocked = bool(status.get("collectionPaused")) or any("HTTP 403" in str(row.get("error") or "") for row in status.get("sources", {}).values())
           approved = os.environ.get("DFC_EA_AUTHORIZED", "").lower() == "true"
           resume = os.environ.get("AUTHORIZED_RESUME", "").lower() == "true"
-          allowed = approved and (not blocked or resume)
+          retry_at = status.get("retryNotBefore")
+          cooldown = False
+          if retry_at:
+              try:
+                  cooldown = datetime.now(timezone.utc) < datetime.fromisoformat(retry_at.replace("Z", "+00:00"))
+              except (ValueError, TypeError):
+                  cooldown = True
+          allowed = approved and (not blocked or resume) and not cooldown
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               print("collect=" + str(allowed).lower(), file=out)
           if not allowed:
-              print("::notice::EA returned HTTP 403. Collection remains suspended until approved access is confirmed. Existing archives will be published without changes.")
+              print("::notice::EA collection paused or cooling down. Existing archives will be published without new EA requests.")
           PY
       - name: Collect live FC27 records
         if: steps.ea_access.outputs.collect == 'true'
