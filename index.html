@@ -407,6 +407,17 @@ html:lang(ko) #ea-manual-player .ea-en,html:lang(en) #ea-manual-player .ea-ko{di
 #ea-manual-home a small{color:var(--muted,#a8bfc3)}
 #ea-manual-player,#ea-manual-results{scroll-margin-top:100px}
 html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{display:none}
+#eaRecentMatches[hidden],#eaRecentDetails[hidden],#eaRecentBadge[hidden],#heroRecentMatches[hidden],#heroRecentCount[hidden],#ea-rival-snapshot[hidden]{display:none!important}
+#eaRecentMatches .match-item{grid-template-columns:26px minmax(0,1fr) auto;padding-inline:8px}
+#eaRecentBadge{color:var(--lime,#c5ff6c);text-align:right}
+.ea-rival-snapshot{margin:0 14px 14px;padding:12px;border:1px solid rgba(142,183,194,.32);border-radius:10px}
+.ea-rival-snapshot h4{margin:0 0 8px}
+.ea-rival-snapshot select{margin-inline:8px;max-width:100%}
+.ea-rival-snapshot ul{list-style:none;padding:0;margin:8px 0 0}
+.ea-rival-snapshot li{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.hero-recent-card .ea-en,#ea-rival-snapshot .ea-en,.h2h-foot .ea-en{display:none}
+html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-ko{display:none}
+html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display:inline}
 </style>
 <link rel="stylesheet" href="./mobile-app-v8.css?v=20261112-quick-view-v2" media="all">
 <link rel="stylesheet" href="./tactical-lab-v1.css?v=20261112-quick-view-v2">
@@ -421,7 +432,7 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="dfc-crest" viewBox="0 0 256 294"><path d="M128 7L247 49V198Q243 227 128 286Q13 227 9 198V49Z" fill="#d0f45b"/><path d="M128 19L236 57V192Q233 219 128 274Q23 219 20 192V57Z" fill="#0e2535"/><path d="M42 98L62 88L77 69L93 81L109 59L130 91L144 73L166 97L180 83L204 101" fill="none" stroke="#effaff" stroke-width="3"/><path d="M39 109Q129 126 213 109" stroke="#5ed9e5" stroke-width="3" fill="none"/><text x="128" y="171" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="86" font-weight="900" font-style="italic" textLength="198" lengthAdjust="spacingAndGlyphs" fill="#fff">DFC</text><path d="M45 184H210" stroke="#c6f13c" stroke-width="6"/><text x="128" y="210" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="900" letter-spacing="1.2" fill="#f5fff8">DOKDO FC</text><circle cx="128" cy="242" r="10" fill="#d5f5fb"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0V4ZM7 6H4v2c0 3 2 5 5 5m8-7h3v2c0 3-2 5-5 5M12 15v4m-4 2h8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-football" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m12 8 4 3-1.5 5h-5L8 11l4-3Zm0 0V3m4 8 4.5-1m-6 6 3 3.3M9.5 16 6 19m2-8-4.5-1" stroke="currentColor" stroke-width="1.3" fill="none"/></symbol><symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 20V8m5 12V4m6 16v-9m5 9V6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 21 6v7c0 5-4 8-9 10-5-2-9-5-9-10V6l9-4Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol></defs></svg>
 <div class="microtop"><div class="shell"><span>THE ISLAND. THE PRIDE. THE CLUB.</span><span>UNOFFICIAL FAN COMMUNITY</span></div></div>
 <header class="header"><div class="shell"><a href="#overview" class="brand"><svg class="mini-logo"><use href="#dfc-crest"/></svg><div><h1>DOKDO FC</h1><p>PRO CLUBS · TEAM DASHBOARD</p></div></a><nav class="nav" aria-label="섹션 이동"><a href="#overview" class="selected">클럽 홈</a><a href="#players">선수 랭킹</a><a href="#matches">경기 기록</a><a href="#rivalry">상대전적</a><a href="#more">팀 흐름</a><a href="#tactics">전술판</a></nav><div class="live"><span class="demo">UNOFFICIAL STATS</span> 기록 갱신 중</div></div></header>
-<div class="rights-hold" role="status"><span><b>비공식 팀 기록</b> · 약 5분 간격으로 자동 갱신을 시도합니다. EA 데이터 이용 허가는 확인되지 않았으며 공식 문의 중입니다.</span><a href="./legal.html">안내 보기</a></div>
+<div class="rights-hold" role="status"><span><b>비공식 팀 기록</b> · EA 자동 수집은 중단 중입니다. 직접 확인한 결과와 기존 보관 기록은 구분해서 표시합니다.</span><a href="./legal.html">안내 보기</a></div>
 <main class="shell" id="overview">
 <aside class="panel" id="ea-manual-home" aria-label="EA 수동 확인 기록 / Manually verified EA records">
   <a href="#ea-manual-player"><strong><span class="ea-ko">dududada3472 · 클럽 누적 206골</span><span class="ea-en" lang="en">dududada3472 · 206 club goals</span></strong><small><span class="ea-ko">EA 수동 확인 · 384경기 · 61도움 ↗</span><span class="ea-en" lang="en">EA snapshot · 384 appearances · 61 assists ↗</span></small></a>
@@ -447,9 +458,9 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
 <div class="sync-banner" id="syncBanner" hidden><span id="syncBannerText">새로운 경기 기록이 확인됐습니다.</span><button id="syncApplyUpdate" type="button">새 기록 적용</button></div>
 </div>
 <div class="hero-right hero-recent-card" aria-label="최근 경기 목록">
- <div class="hero-right-top"><span>RECENT MATCHES / 최근 경기</span><span id="heroRecentCount" class="win">기록 조회 중</span></div>
+ <div class="hero-right-top"><span>RECENT MATCHES / 최근 경기</span><span id="eaRecentBadge" hidden></span><span id="heroRecentCount" class="win">기록 조회 중</span></div>
  <div class="hero-recent-list" id="heroRecentMatches"><p class="hero-loading">최근 경기 불러오는 중</p></div>
- <a href="#matches" class="hero-recent-all">전체 경기 기록 보기 <span aria-hidden="true">↗</span></a></div>
+ <div class="hero-recent-list" id="eaRecentMatches" hidden></div><a href="#ea-manual-results" class="hero-recent-all" id="eaRecentDetails" hidden><span class="ea-ko">수동 확인 경기 보기 ↗</span><span class="ea-en" lang="en">View verified matches ↗</span></a><a href="#matches" class="hero-recent-all">전체 경기 기록 보기 <span aria-hidden="true">↗</span></a></div>
 </section>
 <div class="metric-strip" aria-label="전체 팀 성적">
 <div class="metric"><div class="metric-icon"><svg><use href="#i-football"/></svg></div><div><h3>시즌 전체 경기</h3><b>171<span class="accent" style="font-size:14px"> G</span></b><small>누적 경기 수</small></div></div>
@@ -499,14 +510,14 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
 </div></details></section>
 <section id="matches"><div class="section-title"><div><span class="no">02 / MATCH CENTER</span><h2>경기 기록 · 전체 아카이브</h2></div><p>최근 결과 · 상대전적 · 주요 통계<br>상대팀 데이터 수집 범위 안내</p></div>
 <div class="match-section">
-<section class="panel" id="ea-manual-results" aria-labelledby="ea-manual-results-title">
+<section class="panel" id="ea-manual-results" data-archive-cutoff="2026-12-02T00:00:00+09:00" aria-labelledby="ea-manual-results-title">
   <div class="panel-head"><div><small>EA MATCH HISTORY · 2026-12-03 KST</small><h3 id="ea-manual-results-title"><span class="ea-ko">최근 리그 5경기 · 수동 확인</span><span class="ea-en" lang="en">Latest 5 league matches · manual check</span></h3></div></div>
   <p class="ea-snapshot-note"><span class="ea-ko">12월 3일 EA 공식 화면에서 확인한 결과입니다. 스코어는 독도FC 기준이며, 아래 누적 기록과 선수 통계에는 아직 합산하지 않았습니다.</span><span class="ea-en" lang="en">Checked on EA on December 3. Scores are DOKDO FC first. These results are not included in the archive or player totals.</span></p>
-  <ul><li><span>Establish</span><strong>1 : 1</strong></li>
-  <li><span>Tuna Mania</span><strong>1 : 2</strong></li>
-  <li><span>RAFRA</span><strong>0 : 3</strong></li>
-  <li><span>KasugaZooPark</span><strong>3 : 0</strong></li>
-  <li><span>Sone20</span><strong>2 : 2</strong></li></ul>
+  <ul><li data-us="1" data-them="1"><span>Establish</span><strong>1 : 1</strong></li>
+  <li data-us="1" data-them="2"><span>Tuna Mania</span><strong>1 : 2</strong></li>
+  <li data-us="0" data-them="3"><span>RAFRA</span><strong>0 : 3</strong></li>
+  <li data-us="3" data-them="0"><span>KasugaZooPark</span><strong>3 : 0</strong></li>
+  <li data-us="2" data-them="2"><span>Sone20</span><strong>2 : 2</strong></li></ul>
   <p class="ea-snapshot-source"><a href="https://www.ea.com/games/ea-sports-fc/clubs/match-history?clubId=331042&amp;platform=common-gen5"><span class="ea-ko">EA 공식 경기 내역 보기 ↗</span><span class="ea-en" lang="en">View official EA match history ↗</span></a></p>
 </section>
 <section class="panel match-archive"><div class="panel-head"><div><small>MATCH ARCHIVE / 전체 기록</small><h3>보관된 모든 경기 <span id="archiveTotal" class="archive-total"></span></h3></div><a href="./legacy.html#matches" class="archive-original" title="기존 경기 아카이브 열기">기존 기록 화면 ↗</a></div><div class="archive-filter" id="archiveFilters" role="group" aria-label="경기 종류 선택"><button type="button" class="active" data-archive-kind="all">전체</button><button type="button" data-archive-kind="leagueMatch">리그</button><button type="button" data-archive-kind="friendlyMatch">친선</button><button type="button" data-archive-kind="playoffMatch">플레이오프</button></div><div class="archive-searchbar" role="search" aria-label="보관 경기 검색 및 필터">
@@ -530,7 +541,13 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
     </div>
     <div class="h2h-history"><div class="h2h-history-title"><b>최근 맞대결</b><span>DFC 기준 결과</span></div><div id="h2hFixtures" class="h2h-fixtures"></div></div>
   </div>
-  <div class="h2h-foot">※ 상대팀 ID를 우선 기준으로 묶으며 동일 경기 ID 중복은 제외합니다. 현재 시안은 <b>2026.11.11 기준 21경기</b>만 사용합니다. 이전에 저장되지 않은 경기는 통산 전적에 포함되지 않습니다.</div>
+  <div class="h2h-foot"><span class="ea-ko">보관 전적은 같은 경기 ID를 중복 집계하지 않습니다. 아래 수동 확인 결과는 보관 전적 합계에 포함되지 않습니다.</span><span class="ea-en" lang="en">Archived totals count each match ID once. Manually verified results below are not included in those totals.</span></div>
+  <section class="ea-rival-snapshot" id="ea-rival-snapshot" hidden aria-labelledby="ea-rival-title">
+   <h4 id="ea-rival-title"><span class="ea-ko">최근 맞대결 · EA 수동 확인</span><span class="ea-en" lang="en">Recent meetings · EA snapshot</span></h4>
+   <label for="eaRivalFilter"><span class="ea-ko">수동 확인 상대팀</span><span class="ea-en" lang="en">Verified opponent</span></label>
+   <select id="eaRivalFilter"><option value="">전체 / All</option></select>
+   <ul id="eaRivalResults" aria-live="polite"></ul>
+  </section>
 </details>
 </section>
 <section id="more"><details class="fold-section" id="moreDetails"><summary class="fold-summary"><span>📈 팀 흐름 · 카드 기록</span><small>최근 10경기와 선수 경고·퇴장</small><em>⌄</em></summary>
@@ -626,6 +643,49 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
   <nav aria-label="법적 안내"><a href="./privacy.html">개인정보 처리 안내</a><a href="./legal.html">저작권·비제휴 안내</a></nav>
 </footer>
 <dialog id="methodModal" class="modal"><h3>통계 표시 기준 및 한계</h3><p>선수 누적 득점·도움 및 골키퍼 클린시트는 EA 선수 누적 통계로 표시합니다. 수비수 태클·인터셉트·공중볼과 옐로·레드카드는 홈페이지에 보관된 경기별 이벤트만 활용합니다.</p><ul><li>수비 랭킹은 해당 경기에 DF로 등록된 사람 선수 이벤트만 합산합니다. FW/MF/GK 기록은 제외합니다.</li><li>경기 분석은 EA가 반환한 사람 선수 기록의 합계이며, AI 선수 기록이 빠질 수 있습니다. 상대팀 사람 선수 기록은 불완전한 경우가 있습니다.</li><li>패스 성공률은 수집된 선수의 패스 성공 합계 ÷ 시도 합계입니다. 볼 점유율, xG, 정확한 슈팅 좌표는 원본에 없어 생성하지 않습니다.</li><li>DNF에서 선수 기록이 미집계된 경기는 0으로 표시해 잘못된 비교를 만들지 않습니다.</li><li>상대전적은 보관된 경기에서 상대팀 ID가 같은 대상을 묶고, 같은 경기 ID의 중복을 제외하여 승·무·패를 계산합니다. 저장 이전 경기는 포함되지 않습니다.</li><li>EA division 코드 5는 사이트 기준 4부, 최고 코드 3은 2부로 표시합니다. 기준이 바뀌거나 데이터 수집에 실패하면 마지막 확인 시각을 함께 보여야 합니다.</li><li>실제 서비스 적용 전 최근 갱신 시각, 경기 중복 여부, 집계 구간을 추가 검증해야 합니다.</li></ul><button type="button" id="methodClose">닫기</button></dialog>
+<script>
+(()=>{
+'use strict';
+const id=x=>document.getElementById(x), source=id('ea-manual-results'), home=id('eaRecentMatches'), badge=id('eaRecentBadge'), link=id('eaRecentDetails');
+const archived=id('heroRecentMatches'), archiveBadge=id('heroRecentCount');
+const rivals=id('ea-rival-snapshot'), filter=id('eaRivalFilter'), results=id('eaRivalResults');
+if(!source||!home||!badge||!link||!archived||!archiveBadge||!rivals||!filter||!results)return;
+const rows=Array.from(source.querySelectorAll('li[data-us][data-them]'),el=>({
+ name:el.querySelector('span')?.textContent.trim(),
+ us:Number(el.dataset.us),them:Number(el.dataset.them)
+})).filter(x=>x.name&&Number.isSafeInteger(x.us)&&x.us>=0&&Number.isSafeInteger(x.them)&&x.them>=0);
+const cutoff=Date.parse(source.dataset.archiveCutoff);
+if(!rows.length||!Number.isFinite(cutoff))return;
+const build=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el};
+const wdl=x=>x.us>x.them?'W':x.us<x.them?'L':'D';
+const score=x=>x.us+' : '+x.them;
+const summary=(en)=>{
+ const total={W:0,D:0,L:0};for(const x of rows)total[wdl(x)]++;
+ return en?'EA manual · '+total.W+'W '+total.D+'D '+total.L+'L':'EA 수동 · '+total.W+'승 '+total.D+'무 '+total.L+'패';
+};
+badge.append(build('span','ea-ko',summary(false)),build('span','ea-en',summary(true)));
+home.replaceChildren(...rows.map(x=>{
+ const result=wdl(x),row=build('div','match-item '+({W:'win',D:'draw',L:'loss'}[result]));
+ row.append(build('span','wl',result),build('span','title',x.name),build('strong','score',score(x)));
+ return row;
+}));
+for(const name of new Set(rows.map(x=>x.name))){const option=build('option','',name);option.value=name;filter.add(option)}
+function renderRivals(){
+ results.replaceChildren(...rows.filter(x=>!filter.value||x.name===filter.value).map(x=>{
+  const row=build('li');row.append(build('span','',x.name),build('strong','',score(x)));return row;
+ }));
+}
+filter.addEventListener('change',renderRivals);renderRivals();rivals.hidden=false;
+function refreshHome(){
+ const games=window.__dokdoData?.matches;
+ if(!Array.isArray(games))return;
+ const newer=games.some(m=>Date.parse(m?.timestamp)>=cutoff);
+ home.hidden=badge.hidden=link.hidden=newer;
+ archived.hidden=archiveBadge.hidden=!newer;
+}
+document.addEventListener('dokdo:ready',refreshHome);refreshHome();
+})();
+</script>
 <script src="./live-dashboard-v7.js?v=20261202-health-v2" defer></script>
 <script src="./mobile-app-v8.js?v=20261203-ea-links" defer></script>
 <!-- DOKDO FC language switch: retains the same live EA data for both languages. -->
