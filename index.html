@@ -384,6 +384,14 @@ details[open]>.fold-summary em{transform:rotate(180deg)}
 
 .rights-hold{margin:0 auto;max-width:1460px;padding:8px 38px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;color:#e5eacb;background:#193126;border-bottom:1px solid #536b4d;font-size:11px;line-height:1.5;text-align:center}
 .rights-hold b{color:#ddfa9f}.rights-hold a{color:#d6f79c;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}@media(max-width:800px){.rights-hold{padding:8px 15px;font-size:10px}}
+/* One-time match snapshot; independent of automated archive and player totals. */
+#ea-manual-results{margin-bottom:14px}
+#ea-manual-results .ea-snapshot-note,#ea-manual-results .ea-snapshot-source{margin:0;padding:8px 16px;color:var(--muted,#a8bfc3);font-size:.83rem;line-height:1.55}
+#ea-manual-results .ea-snapshot-source a{color:var(--lime,#c5ff6c);text-decoration:underline}
+#ea-manual-results ul{list-style:none;margin:0;padding:0 16px}
+#ea-manual-results li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(142,183,194,.24)}
+#ea-manual-results li strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+html:lang(ko) #ea-manual-results .ea-en,html:lang(en) #ea-manual-results .ea-ko{display:none}
 </style>
 <link rel="stylesheet" href="./mobile-app-v8.css?v=20261112-quick-view-v2" media="all">
 <link rel="stylesheet" href="./tactical-lab-v1.css?v=20261112-quick-view-v2">
@@ -456,6 +464,16 @@ details[open]>.fold-summary em{transform:rotate(180deg)}
 </div></details></section>
 <section id="matches"><div class="section-title"><div><span class="no">02 / MATCH CENTER</span><h2>경기 기록 · 전체 아카이브</h2></div><p>최근 결과 · 상대전적 · 주요 통계<br>상대팀 데이터 수집 범위 안내</p></div>
 <div class="match-section">
+<section class="panel" id="ea-manual-results" aria-labelledby="ea-manual-results-title">
+  <div class="panel-head"><div><small>EA MATCH HISTORY · 2026-12-03 KST</small><h3 id="ea-manual-results-title"><span class="ea-ko">최근 리그 5경기 · 수동 확인</span><span class="ea-en" lang="en">Latest 5 league matches · manual check</span></h3></div></div>
+  <p class="ea-snapshot-note"><span class="ea-ko">12월 3일 EA 공식 화면에서 확인한 결과입니다. 스코어는 독도FC 기준이며, 아래 누적 기록과 선수 통계에는 아직 합산하지 않았습니다.</span><span class="ea-en" lang="en">Checked on EA on December 3. Scores are DOKDO FC first. These results are not included in the archive or player totals.</span></p>
+  <ul><li><span>Establish</span><strong>1 : 1</strong></li>
+  <li><span>Tuna Mania</span><strong>1 : 2</strong></li>
+  <li><span>RAFRA</span><strong>0 : 3</strong></li>
+  <li><span>KasugaZooPark</span><strong>3 : 0</strong></li>
+  <li><span>Sone20</span><strong>2 : 2</strong></li></ul>
+  <p class="ea-snapshot-source"><a href="https://www.ea.com/games/ea-sports-fc/clubs/match-history?clubId=331042&amp;platform=common-gen5"><span class="ea-ko">EA 공식 경기 내역 보기 ↗</span><span class="ea-en" lang="en">View official EA match history ↗</span></a></p>
+</section>
 <section class="panel match-archive"><div class="panel-head"><div><small>MATCH ARCHIVE / 전체 기록</small><h3>보관된 모든 경기 <span id="archiveTotal" class="archive-total"></span></h3></div><a href="./legacy.html#matches" class="archive-original" title="기존 경기 아카이브 열기">기존 기록 화면 ↗</a></div><div class="archive-filter" id="archiveFilters" role="group" aria-label="경기 종류 선택"><button type="button" class="active" data-archive-kind="all">전체</button><button type="button" data-archive-kind="leagueMatch">리그</button><button type="button" data-archive-kind="friendlyMatch">친선</button><button type="button" data-archive-kind="playoffMatch">플레이오프</button></div><div class="archive-searchbar" role="search" aria-label="보관 경기 검색 및 필터">
 <label>상대팀 검색<input type="search" id="archiveSearch" placeholder="상대팀 이름 입력" autocomplete="off"></label>
 <label>결과<select id="archiveResult" aria-label="경기 결과 필터"><option value="all">전체 결과</option><option value="w">승리</option><option value="d">무승부</option><option value="l">패배</option></select></label>
