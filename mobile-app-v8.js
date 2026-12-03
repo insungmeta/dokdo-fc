@@ -225,7 +225,7 @@ function openSnapshot(fragment){
  return true;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const fragment=a.getAttribute('href').slice(1);if(openSnapshot(fragment)){e.preventDefault();try{history.pushState(null,'',location.pathname+location.search+'#'+fragment)}catch(_){}return}const key=alias[fragment];if(!key)return;e.preventDefault();show(key,{scroll:true,expandMore:key==='more'})},true);
-window.addEventListener('hashchange',()=>{const fragment=location.hash.slice(1);if(openSnapshot(fragment))return;const k=alias[fragment];if(k)show(k,{hash:false,scroll:true})});
+window.addEventListener('hashchange',()=>{const fragment=location.hash.slice(1);if(openSnapshot(fragment))return;const k=alias[fragment]||(!fragment?'home':null);if(k)show(k,{hash:false,scroll:true})});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function update(data){
 if(!data||!Array.isArray(data.members))return;
