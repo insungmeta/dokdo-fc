@@ -392,20 +392,12 @@ details[open]>.fold-summary em{transform:rotate(180deg)}
 #ea-manual-results li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(142,183,194,.24)}
 #ea-manual-results li strong{white-space:nowrap;font-variant-numeric:tabular-nums}
 html:lang(ko) #ea-manual-results .ea-en,html:lang(en) #ea-manual-results .ea-ko{display:none}
-#ea-manual-player{margin-bottom:14px}
-#ea-manual-player .ea-player-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px;margin:0;padding:8px 16px}
-#ea-manual-player .ea-player-stats>div{padding:8px;border:1px solid rgba(142,183,194,.24);border-radius:8px}
-#ea-manual-player dt,#ea-manual-player .ea-player-note{color:var(--muted,#a8bfc3);font-size:.83rem;line-height:1.55}
-#ea-manual-player dd{margin:0;font-weight:850;font-size:1.2rem;font-variant-numeric:tabular-nums}
-#ea-manual-player .ea-player-note{margin:0;padding:3px 16px 8px}
-#ea-manual-player a{color:var(--lime,#c5ff6c);text-decoration:underline}
-html:lang(ko) #ea-manual-player .ea-en,html:lang(en) #ea-manual-player .ea-ko{display:none}
 #ea-manual-home{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:10px 0;padding:10px}
 #ea-manual-home a{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border:1px solid rgba(142,183,194,.32);border-radius:8px;color:inherit;line-height:1.4}
 #ea-manual-home a:hover,#ea-manual-home a:focus-visible{border-color:var(--lime,#c5ff6c)}
 #ea-manual-home a strong{color:var(--lime,#c5ff6c)}
 #ea-manual-home a small{color:var(--muted,#a8bfc3)}
-#ea-manual-player,#ea-manual-results{scroll-margin-top:100px}
+#ea-manual-results{scroll-margin-top:100px}
 html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{display:none}
 #eaRecentMatches[hidden],#eaRecentDetails[hidden],#eaRecentBadge[hidden],#heroRecentMatches[hidden],#heroRecentCount[hidden],#ea-rival-snapshot[hidden]{display:none!important}
 #eaRecentMatches .match-item{grid-template-columns:26px minmax(0,1fr) auto;padding-inline:8px}
@@ -435,7 +427,6 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 <div class="rights-hold" role="status"><span><b>비공식 팀 기록</b> · EA 자동 수집은 중단 중입니다. 직접 확인한 결과와 기존 보관 기록은 구분해서 표시합니다.</span><a href="./legal.html">안내 보기</a></div>
 <main class="shell" id="overview">
 <aside class="panel" id="ea-manual-home" aria-label="EA 수동 확인 기록 / Manually verified EA records">
-  <a href="#ea-manual-player"><strong><span class="ea-ko">dududada3472 · 클럽 누적 206골</span><span class="ea-en" lang="en">dududada3472 · 206 club goals</span></strong><small><span class="ea-ko">EA 수동 확인 · 384경기 · 61도움 ↗</span><span class="ea-en" lang="en">EA snapshot · 384 appearances · 61 assists ↗</span></small></a>
   <a href="#ea-manual-results"><strong><span class="ea-ko">최근 리그 5경기 · EA 수동 확인</span><span class="ea-en" lang="en">Latest 5 league matches · EA snapshot</span></strong><small><span class="ea-ko">최신 확인: Establish전 1 : 1 ↗</span><span class="ea-en" lang="en">Latest checked: 1 : 1 vs Establish ↗</span></small></a>
 </aside>
 <section class="hero" aria-label="클럽 개요와 최신 경기">
@@ -474,21 +465,6 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 </div></div>
 </div>
 <section id="players"><div class="section-title"><div><span class="no">01 / SQUAD PERFORMANCE</span><h2>선수 랭킹</h2></div><p>득점 · 도움 · 평점 · MVP · 출전 · 수비 · GK<br>분야별 기록과 개인 성적</p></div>
-<section class="panel" id="ea-manual-player" aria-labelledby="ea-manual-player-title">
-  <div class="panel-head"><div><small>EA CLUB MEMBER STATS · 2026-12-03 KST</small><h3 id="ea-manual-player-title"><span class="ea-ko">dududada3472 · 클럽 누적 기록</span><span class="ea-en" lang="en">dududada3472 · Club totals</span></h3></div></div>
-  <dl class="ea-player-stats">
-    <div><dt><span class="ea-ko">출전</span><span class="ea-en" lang="en">Appearances</span></dt><dd>384</dd></div>
-    <div><dt><span class="ea-ko">득점</span><span class="ea-en" lang="en">Goals</span></dt><dd>206</dd></div>
-    <div><dt><span class="ea-ko">도움</span><span class="ea-en" lang="en">Assists</span></dt><dd>61</dd></div>
-    <div><dt><span class="ea-ko">패스 성공</span><span class="ea-en" lang="en">Passes made</span></dt><dd>3,786</dd></div>
-    <div><dt><span class="ea-ko">패스 성공률</span><span class="ea-en" lang="en">Pass success</span></dt><dd>76%</dd></div>
-    <div><dt><span class="ea-ko">태클 성공</span><span class="ea-en" lang="en">Tackles made</span></dt><dd>245</dd></div>
-    <div><dt><span class="ea-ko">태클 성공률</span><span class="ea-en" lang="en">Tackle success</span></dt><dd>26%</dd></div>
-    <div><dt><span class="ea-ko">승률</span><span class="ea-en" lang="en">Win rate</span></dt><dd>37%</dd></div>
-  </dl>
-  <p class="ea-player-note"><span class="ea-ko">12월 3일 EA 공식 클럽 선수 화면에서 수동 확인했습니다. 아래 시즌 랭킹과는 별개입니다.</span><span class="ea-en" lang="en">Manually verified in the official EA club members list on December 3. Separate from the season rankings below.</span></p>
-  <p class="ea-player-note"><a href="https://www.ea.com/games/ea-sports-fc/clubs/member-list?clubId=331042&amp;platform=common-gen5"><span class="ea-ko">EA 공식 팀원 전체 기록 보기 ↗</span><span class="ea-en" lang="en">View the full squad on EA ↗</span></a></p>
-</section>
 
 <div class="star-grid">
 <article class="star"><div class="star-top"><span>GOLDEN BOOT / 득점왕</span><span class="emblem">⚽</span></div><div class="hero-number">97</div><div class="person">dududada3472</div><div class="detail">시즌 누적 골 · 공격수</div></article>
