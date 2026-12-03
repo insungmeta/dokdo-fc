@@ -11,6 +11,7 @@ const lead=document.createElement('div');lead.className='home-leaders';lead.inne
 const banner=document.createElement('div');banner.className='dfc-photo-banner';
 banner.innerHTML='<div class="dfc-banner-title"><span>OFFICIAL CLUB DASHBOARD</span><strong>DOKDO FC</strong><small>PRO CLUBS <i></i> TEAM / RECORD / ANALYSIS</small></div>';
 home.insertBefore(banner,hero);
+const snapshots=$('#ea-manual-home');if(snapshots)home.insertBefore(snapshots,hero);
 const board=document.createElement('div');board.className='dfc-match-board';
 const summary=document.createElement('div');summary.className='dfc-summary-grid';
 const lower=document.createElement('div');lower.className='dfc-lower-grid';
@@ -201,7 +202,7 @@ if(squadHeading&&squadStars&&squadStats&&squadNotes){
  rosterList.addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS'||!e.target.open)return;rosterList.querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
 }
 
-const paths={home,players,matches,rivals,more,tactics},alias={overview:'home',players:'players',matches:'matches',rivalry:'rivals',more:'more',tactics:'tactics',tacticalLab:'tactics','app-home':'home','app-rivals':'rivals'};
+const paths={home,players,matches,rivals,more,tactics},alias={overview:'home',players:'players',matches:'matches',rivalry:'rivals',more:'more',tactics:'tactics',tacticalLab:'tactics','app-home':'home','app-rivals':'rivals'},snapshotTargets={'ea-manual-player':'players','ea-manual-results':'matches'};
 let current='';
 function show(id,opt={}){
 id=paths[id]?id:'home';
@@ -216,8 +217,15 @@ current=id;
 if(opt.hash!==false&&location.hash!=='#'+fragment){try{history.replaceState(null,'',location.pathname+location.search+'#'+fragment)}catch(_){}}
 }
 bottom.addEventListener('click',e=>{const b=e.target.closest('[data-screen]');if(b)show(b.dataset.screen,{scroll:true})});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const key=alias[a.getAttribute('href').slice(1)];if(!key)return;e.preventDefault();show(key,{scroll:true,expandMore:key==='more'})},true);
-window.addEventListener('hashchange',()=>{const k=alias[location.hash.slice(1)];if(k)show(k,{hash:false,scroll:true})});
+function openSnapshot(fragment){
+ const id=snapshotTargets[fragment],target=id&&document.getElementById(fragment);
+ if(!target)return false;
+ show(id,{hash:false});if(id==='players')selectSquad('ranking');
+ requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ return true;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const fragment=a.getAttribute('href').slice(1);if(openSnapshot(fragment)){e.preventDefault();try{history.pushState(null,'',location.pathname+location.search+'#'+fragment)}catch(_){}return}const key=alias[fragment];if(!key)return;e.preventDefault();show(key,{scroll:true,expandMore:key==='more'})},true);
+window.addEventListener('hashchange',()=>{const fragment=location.hash.slice(1);if(openSnapshot(fragment))return;const k=alias[fragment];if(k)show(k,{hash:false,scroll:true})});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function update(data){
 if(!data||!Array.isArray(data.members))return;
@@ -229,7 +237,7 @@ const n=Number(data.league?.currentDivision),division=Number.isInteger(n)&&n>=1&
 document.addEventListener('dokdo:ready',()=>update(window.__dokdoData));
 if(window.__dokdoData)update(window.__dokdoData);
 $('#homeLeaderGrid').addEventListener('click',e=>{const x=e.target.closest('[data-lead]');if(!x)return;show('players',{scroll:true});selectSquad('ranking');const tab=document.querySelector('[data-leader="'+x.dataset.lead+'"]');if(tab)tab.click()});
-show(alias[location.hash.slice(1)]||'home',{hash:false});
+if(!openSnapshot(location.hash.slice(1)))show(alias[location.hash.slice(1)]||'home',{hash:false});
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
