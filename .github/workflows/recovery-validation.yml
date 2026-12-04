@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test offline provider review
-        run: node --test tests/test_provider_merge.mjs tests/test_provider_aggregate.mjs
+        run: node --test tests/test_provider_merge.mjs tests/test_provider_aggregate.mjs tests/test_provider_stage.mjs
       - name: Validate existing archives
         run: |
           python -m json.tool data/dashboard.json > /dev/null
