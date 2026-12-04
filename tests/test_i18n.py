@@ -67,7 +67,8 @@ class I18nTests(unittest.TestCase):
         # During an access restriction, a daily archive-only publication is expected.
         if "Check EA access suspension" in workflow:
             self.assertIn("13 0 * * *", workflow)
-            self.assertIn("7,22,37,52 * * * *", workflow)
+            self.assertIn("7 * * * *", workflow)
+        self.assertNotIn("7,22,37,52 * * * *", workflow)
             self.assertIn("DFC_EA_AUTHORIZED", workflow)
             self.assertIn("HTTP 403", workflow)
             self.assertIn("authorized_resume", workflow)
