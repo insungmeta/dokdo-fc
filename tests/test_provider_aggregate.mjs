@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareAggregateReview} from '../tools/provider_aggregate.mjs';
+const base=()=>({clubId:331042,platform:'common-gen5',overall:{gamesPlayed:10,wins:5,ties:2,losses:3,goals:20,goalsAgainst:15,skillRating:1500},league:{currentDivision:4},members:[{name:'Example',playerId:123,gamesPlayed:8,goals:5,assists:3,ratingAve:7,averageRating:7}],matches:[{matchId:'1'}]});
+const row=(group,baseline,values,extra={})=>({group,scopeVerified:true,baselineVerified:true,baselineAsOf:'2026-11-01T00:00:00Z',asOf:'2026-11-02T00:00:00Z',baseline,values,...extra});
+const input=()=>({clubId:331042,platform:'common-gen5',source:'OurProClub',acquisition:'club-manager-submitted',approvedForPublication:true,statDefinitionsVerified:true,permissionReference:'synthetic-test',observedAt:'2026-11-03T00:00:00Z',snapshots:[
+row('overall',{gamesPlayed:10,wins:5,ties:2,losses:3,goals:20,goalsAgainst:15},{gamesPlayed:11,wins:6,ties:2,losses:3,goals:22,goalsAgainst:15}),
+row('rating',{skillRating:1500},{skillRating:1490}),
+row('division',{currentDivision:4},{currentDivision:3},{divisionEncoding:'EA-raw-1-6'}),
+row('memberTotals',{gamesPlayed:8,goals:5,assists:3},{gamesPlayed:9,goals:6,assists:3},{name:'Example',playerId:123,identityVerified:true}),
+row('memberRating',{ratingAve:7,averageRating:7},{ratingAve:7.1,averageRating:7.1},{name:'Example',playerId:123,identityVerified:true})]});
+test('apply independently verified snapshots without changing match archive',()=>{const d=base(),x=input(),{candidate,report}=prepareAggregateReview(d,x);assert.equal(candidate.overall.gamesPlayed,11);assert.equal(candidate.overall.skillRating,1490);assert.equal(candidate.league.currentDivision,3);assert.equal(candidate.members[0].goals,6);assert.equal(candidate.members[0].ratingAve,7.1);assert.deepEqual(candidate.matches,d.matches);assert.equal(d.overall.gamesPlayed,10);assert.equal(report.snapshots.length,5);assert.deepEqual(prepareAggregateReview(candidate,x).candidate,candidate)});
+for(const [label,edit] of [
+['permission',x=>x.source='FCClub.gg'],['definitions',x=>x.statDefinitionsVerified=false],['scope',x=>x.snapshots[0].scopeVerified=false],['baseline',x=>x.snapshots[0].baseline.goals=19],['WDL',x=>x.snapshots[0].values.wins=7],['decrease',x=>x.snapshots[0].values.goals=19],['missing data date',x=>delete x.snapshots[0].asOf],['future data',x=>x.snapshots[0].asOf='2026-11-04T00:00:00Z'],['division mapping',x=>delete x.snapshots[2].divisionEncoding],['wrong identity',x=>x.snapshots[3].playerId=999],['rating alias conflict',x=>x.snapshots[4].values.ratingAve=8],['duplicate',x=>x.snapshots.push(x.snapshots[0])]])test('reject '+label,()=>{const x=input();edit(x);assert.throws(()=>prepareAggregateReview(base(),x))});
+test('reject stale rating despite newer observation',()=>{const d=prepareAggregateReview(base(),input()).candidate,x=input();x.snapshots=[row('rating',{skillRating:1490},{skillRating:1550},{asOf:'2026-11-01T12:00:00Z'})];assert.throws(()=>prepareAggregateReview(d,x),/Stale/);});
+test('reject conflicting equal timestamp',()=>{const d=prepareAggregateReview(base(),input()).candidate,x=input();x.snapshots=[row('rating',{skillRating:1490},{skillRating:1550})];assert.throws(()=>prepareAggregateReview(d,x),/Conflicting/);});
+test('leave missing members intact',()=>{const d=base();d.members.push({name:'Other',goals:99});const x=input();x.snapshots=[x.snapshots[3]];assert.deepEqual(prepareAggregateReview(d,x).candidate.members[1],d.members[1]);});
