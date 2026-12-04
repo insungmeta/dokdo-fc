@@ -32,3 +32,12 @@ jobs:
         run: |
           python -m json.tool data/dashboard.json > /dev/null
           python -m json.tool data/history.json > /dev/null
+      - name: Test archive audit and inspect real saved records
+        run: |
+          python -m unittest discover -s tests -p 'test_archive_audit.py' -v
+          python tools/audit_archive.py --strict > "$RUNNER_TEMP/archive-audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-audit
+          path: ${{ runner.temp }}/archive-audit.json
+          retention-days: 7
