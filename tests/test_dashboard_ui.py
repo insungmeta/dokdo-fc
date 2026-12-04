@@ -30,7 +30,7 @@ class DashboardUIContract(unittest.TestCase):
         for token in ('id="divisionTrendChart"', 'id="divisionTrendDelta"',
                       'id="heroFormLine"', '과거 경기 → 최신 경기'):
             self.assertIn(token, self.html)
-        self.assertIn('displayRecent=[...recent].reverse()', self.js)
+        self.assertIn('displayRecent=[...formMatches].reverse()', self.js)
         self.assertIn('average:(wins*3+draws)/5', self.js)
         self.assertIn('renderDivisionTrend();', self.js)
 
@@ -45,21 +45,21 @@ class DashboardUIContract(unittest.TestCase):
         for name in ('syncHealthText', 'syncRefreshNow', 'syncBanner',
                      'syncApplyUpdate', 'profileHistory', 'teamPeriodBody'):
             self.assertIn('id="' + name + '"', self.html)
-        for token in ('data/status.json', 'checkFreshness()', 'renderHealth(status)',
+        for token in ('data/status.json', 'checkFreshness()', 'status.revision',
                       "window.setInterval", "renderPeriodComparison()",
                       "'profileHistory').addEventListener"):
             self.assertIn(token, self.js)
         self.assertIn('num(x.appearances)>=5', self.js)
 
-    def test_visible_health_controls_and_cooldown(self):
+    def test_visible_health_controls_and_archive_only_refresh(self):
         self.assertIn("['syncHealth','syncCheckFeedback','syncBanner']", self.mobile)
         self.assertIn("board.after(healthControls)", self.mobile)
-        self.assertIn("formatSource(sources.league,60)", self.js)
-        self.assertIn("formatSource(sources.members,30)", self.js)
-        self.assertIn("status?.retryNotBefore", self.js)
-        self.assertIn("EA request cooldown", self.js)
-        self.assertNotIn(".map(formatSource)", self.js)
-        self.assertIn("status.lastSuccess||data.sync?.lastSuccess", self.js)
+        # The current UI checks published archives, not the EA API.
+        self.assertIn("data/status.json", self.js)
+        self.assertIn("knownRevision!==status.revision", self.js)
+        self.assertIn("GitHub에 저장된 새 기록을 확인하고 있습니다.", self.js)
+        self.assertIn("data.sync?.lastSuccess", self.js)
+        self.assertNotIn("proclubs.ea.com/api/", self.js)
 
     def test_manual_refresh_gives_explicit_feedback(self):
         self.assertIn('id="syncCheckFeedback"', self.html)
@@ -68,7 +68,7 @@ class DashboardUIContract(unittest.TestCase):
         self.assertIn("checkFreshness({manual:true})", self.js)
         self.assertIn("refreshButton.textContent='확인 중…'", self.js)
         self.assertIn("showCheckFeedback(", self.js)
-        self.assertIn("새로 저장된 기록은 없습니다", self.js)
+        self.assertIn("새로 저장된 기록이 없습니다", self.js)
         self.assertIn("확인 실패", self.js)
         self.assertIn("#app-home .sync-check-feedback", self.css)
         self.assertIn("min-height:44px", self.css)
