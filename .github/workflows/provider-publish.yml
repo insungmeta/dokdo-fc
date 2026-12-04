@@ -1,0 +1,121 @@
+name: Publish reviewed provider records
+on:
+  workflow_dispatch:
+    inputs:
+      submission_json:
+        description: 'Normalized PUBLIC factual JSON only; no credentials, raw chat or private permission evidence'
+        required: true
+        type: string
+      publish:
+        description: 'Publish only after inspecting preview and verifying provider permission'
+        required: true
+        type: boolean
+        default: false
+      baseline_hash:
+        description: 'Baseline SHA256 from preview'
+        required: false
+        type: string
+      candidate_hash:
+        description: 'Candidate SHA256 from preview'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: dokdo-fc-pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && !inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage candidate without modifying repository
+        env:
+          SUBMISSION: ${{ inputs.submission_json }}
+        run: |
+          umask 077
+          printf '%s' "$SUBMISSION" > "$RUNNER_TEMP/submission.json"
+          node tools/provider_stage_cli.mjs "$RUNNER_TEMP/submission.json" "$RUNNER_TEMP/provider-preview"
+          rm -f "$RUNNER_TEMP/submission.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provider-preview
+          path: ${{ runner.temp }}/provider-preview/
+          retention-days: 1
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify approval hashes and regenerate reviewed archive
+        env:
+          SUBMISSION: ${{ inputs.submission_json }}
+          BASELINE: ${{ inputs.baseline_hash }}
+          CANDIDATE: ${{ inputs.candidate_hash }}
+        run: |
+          set -euo pipefail
+          [[ "$BASELINE" =~ ^[a-f0-9]{64}$ && "$CANDIDATE" =~ ^[a-f0-9]{64}$ ]]
+          umask 077
+          printf '%s' "$SUBMISSION" > "$RUNNER_TEMP/submission.json"
+          node --test tests/test_provider_merge.mjs tests/test_provider_aggregate.mjs tests/test_provider_stage.mjs
+          node tools/provider_stage_cli.mjs "$RUNNER_TEMP/submission.json" "$RUNNER_TEMP/provider-approved" "$BASELINE" "$CANDIDATE"
+          rm -f "$RUNNER_TEMP/submission.json"
+          cp "$RUNNER_TEMP/provider-approved/dashboard.json" data/dashboard.json
+          cp "$RUNNER_TEMP/provider-approved/history.json" data/history.json
+      - name: Commit only reviewed archives; reject a concurrent main change
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git add data/dashboard.json data/history.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish explicitly reviewed provider records"
+            git push origin HEAD:main
+          fi
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          mkdir "$RUNNER_TEMP/provider-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/provider-site"
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/provider-site
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name=github-pages --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -qE '^[0-9]+$'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -296,12 +296,14 @@ def rating_trend(overall, history, now):
         reference = reference.replace(tzinfo=timezone.utc)
     points = []
     for change in history.get("changes", []):
+        if change.get("kind") == "provider-data-change" and not change.get("ratingAsOf"):
+            continue
         rating = (change.get("overall") or {}).get("skillRating")
         if rating is None or rating == "" or isinstance(rating, bool):
             continue
         try:
             number = int(rating)
-            stamp = datetime.fromisoformat(str(change["at"]).replace("Z", "+00:00"))
+            stamp = datetime.fromisoformat(str(change.get("ratingAsOf") or change["at"]).replace("Z", "+00:00"))
             if stamp.tzinfo is None:
                 stamp = stamp.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError, OverflowError, KeyError):
