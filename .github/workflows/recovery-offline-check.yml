@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: recovery/hourly-collection
+          ref: cdd0933e93ee0057eb3e680a9998c5c8049c59af
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -19,6 +19,21 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pip show fc-clubs-api
+      - name: Verify installed client signatures without EA requests
+        run: |
+          python - <<'PY'
+          from inspect import signature
+          from importlib.metadata import version
+          from fc_clubs_api import FC27API
+          assert version("fc-clubs-api") == "0.3.0"
+          signature(FC27API).bind(platform="common-gen5", timeout=18, timezone="Asia/Seoul", output="records")
+          for name in ("get_club_details", "get_club_overall_stats", "get_member_stats", "get_member_career_stats"):
+              signature(getattr(FC27API, name)).bind(None, 331042)
+          signature(FC27API.search_club_by_name).bind(None, "DOKDO FC", scope="current_season", max_result_count=100)
+          signature(FC27API.get_club_matches).bind(None, 331042, match_type="leagueMatch", count=10)
+          signature(FC27API.get_match_players).bind(None, 331042, match_type="leagueMatch", count=10, both_teams=True, include_events=True)
+          print("Installed API signatures match collector calls; no network calls to EA.")
+          PY
       - name: Test collector offline with fake API
         run: python -m unittest discover -s tests -p 'test_collector.py' -v
       - name: Validate existing archives
