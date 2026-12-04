@@ -1,6 +1,8 @@
 import json
 import tempfile
 import unittest
+from urllib.error import HTTPError
+from email.message import Message
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -8,6 +10,7 @@ from collect import (
     CLUB_ID, PLATFORM, base, collect, key, merge, merge_members, _same,
     rating_trend, SOURCE_INTERVAL_MINUTES, source_due, retry_deadline, possible_match_gap,
     needs_match_details, PacedApi, API_TIMEOUT_SECONDS, MIN_CALL_GAP_SECONDS,
+    MatchResponseCache, error_diagnostics,
 )
 
 
@@ -225,6 +228,54 @@ class CollectorTests(unittest.TestCase):
         now[0] += 2
         api.get_member_stats(CLUB_ID)
         self.assertEqual(waits, [5.0, 3.0])
+
+    def test_match_response_cache_reuses_and_isolates_successful_payloads(self):
+        class RawClient:
+            platform = PLATFORM
+            def __init__(self):
+                self.calls = []
+            def get_json(self, endpoint, params=None):
+                self.calls.append((endpoint, params))
+                if params and params.get("fail"):
+                    raise RuntimeError("HTTP 403")
+                return [{"players": {"1": {"2": {"goals": 1}}}}]
+        class Cached(MatchResponseCache, RawClient):
+            pass
+        api = Cached()
+        params = {"clubIds": CLUB_ID, "matchType": "leagueMatch"}
+        first = api.get_json("clubs/matches", params)
+        first[0]["players"]["1"]["2"]["goals"] = 99
+        self.assertEqual(api.get_json("clubs/matches", dict(reversed(list(params.items()))))[0]["players"]["1"]["2"]["goals"], 1)
+        self.assertEqual(len(api.calls), 1)
+        api.get_json("clubs/matches", dict(params, matchType="friendlyMatch"))
+        self.assertEqual(len(api.calls), 2)
+        for _ in range(2):
+            with self.assertRaises(RuntimeError):
+                api.get_json("clubs/matches", dict(params, fail=True))
+        self.assertEqual(len(api.calls), 4)
+        for _ in range(2):
+            api.get_json("clubs/info", params)
+        self.assertEqual(len(api.calls), 6)
+        self.assertEqual(len(Cached().calls), 0)
+
+    def test_wrapped_http_headers_and_retry_after(self):
+        from fc_clubs_api.exceptions import FC27HTTPError
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        headers = Message()
+        headers["Retry-After"] = "10800"
+        headers["X-Request-ID"] = "test-id-123"
+        headers["Set-Cookie"] = "secret"
+        try:
+            try:
+                raise HTTPError("https://example.invalid", 429, "Too Many Requests", headers, None)
+            except HTTPError:
+                raise FC27HTTPError(429, "https://example.invalid") from None
+        except FC27HTTPError as exc:
+            self.assertEqual(retry_deadline(exc, at, 1), at + timedelta(hours=3))
+            self.assertEqual(error_diagnostics(exc), {
+                "type": "FC27HTTPError", "status": 429,
+                "responseHeaders": {"retry-after": "10800", "x-request-id": "test-id-123"},
+            })
 
     def test_possible_match_gap_full_window_without_overlap(self):
         kind = "leagueMatch"
