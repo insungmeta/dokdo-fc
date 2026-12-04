@@ -12,6 +12,15 @@ const date=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLo
 const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
 const missing=m=>{if(!m.dnf)return false;const players=[...(m.players||[]),...(m.opponentPlayers||[])];return !players.length||players.every(p=>['shots','goals','assists','passesMade','passAttempts','interceptions','tacklesMade'].every(k=>!num(p[k]))&&(!num(p.rating)||num(p.rating)===6))};
 let data;try{const response=await fetch('./data/dashboard.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
+// Club-authorized, manually submitted OurProClub observations. Never overwrite EA archive.
+let opcObservation=null;
+try{
+ const response=await fetch('./data/ourproclub-observation.json?v='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(3500)});
+ if(response.ok){
+  const x=await response.json(),at=Date.parse(x.observedAt);
+  if(x.clubId===331042&&x.platform==='common-gen5'&&x.source==='OurProClub'&&Number.isFinite(at)&&at<=Date.now()&&Array.isArray(x.recentLeagueMatches)&&x.recentLeagueMatches.length===10&&x.recentLeagueMatches.every(m=>typeof m.opponent==='string'&&['w','d','l'].includes(m.result)&&Number.isInteger(m.hoursAgo)&&m.hoursAgo>=0))opcObservation=x;
+ }
+}catch(error){console.warn('Optional OurProClub observation unavailable',error)}
 const members=data.members.filter(m=>m&&m.name),matches=[...data.matches].filter(m=>m.matchId).sort((a,b)=>String(b.timestamp||b.verifiedOn||'').localeCompare(String(a.timestamp||a.verifiedOn||'')) || (a.sourceOrder??0)-(b.sourceOrder??0));
 const leagues=matches.filter(m=>m.matchType==='leagueMatch');
 const SUM=(arr,key)=>arr.reduce((s,p)=>s+num(p[key]),0);
@@ -215,9 +224,25 @@ $('archiveShowAll').addEventListener('click',()=>{archiveVisibleCount+=20;render
 $('archiveSearch').addEventListener('input',e=>{archiveQuery=String(e.target.value||'').trim().toLocaleLowerCase();archiveVisibleCount=10;renderArchive()});
 $('archiveResult').addEventListener('change',e=>{archiveResult=e.target.value;archiveVisibleCount=10;renderArchive()});
 document.querySelector('.hero-recent-all').addEventListener('click',()=>{archiveKind='all';archiveQuery='';archiveResult='all';$('archiveSearch').value='';$('archiveResult').value='all';archiveVisibleCount=20;renderArchive()});
-const recent=leagues.slice(0,10),displayRecent=[...recent].reverse(),forms=recent.map(m=>num(m.goals)>num(m.goalsAgainst)?'w':num(m.goals)<num(m.goalsAgainst)?'l':'d');const w=forms.filter(x=>x==='w').length,d=forms.filter(x=>x==='d').length,l=forms.length-w-d,points=w*3+d;
-for(const id of ['formLine','heroFormLine'])$(id).innerHTML=displayRecent.map(m=>{const x=num(m.goals)>num(m.goalsAgainst)?'w':num(m.goals)<num(m.goalsAgainst)?'l':'d';return '<span class="'+x+'" title="'+E(date(m.timestamp))+' · '+num(m.goals)+':'+num(m.goalsAgainst)+'">'+x.toUpperCase()+'</span>'}).join('');
+const opcCurrent=opcObservation&&!leagues.some(m=>Date.parse(m.timestamp)>Date.parse(opcObservation.observedAt)||String(m.verifiedOn||'').slice(0,10)>opcObservation.observedAt.slice(0,10));
+const recent=leagues.slice(0,10),formMatches=opcCurrent?opcObservation.recentLeagueMatches:recent,formResult=m=>opcCurrent?m.result:num(m.goals)>num(m.goalsAgainst)?'w':num(m.goals)<num(m.goalsAgainst)?'l':'d',displayRecent=[...formMatches].reverse(),forms=formMatches.map(formResult);const w=forms.filter(x=>x==='w').length,d=forms.filter(x=>x==='d').length,l=forms.length-w-d,points=w*3+d;
+for(const id of ['formLine','heroFormLine'])$(id).innerHTML=displayRecent.map(m=>{const x=formResult(m);return '<span class="'+x+'" title="'+E(opcCurrent?m.opponent+' · OurProClub · '+m.hoursAgo+'h before observation':date(m.timestamp)+' · '+num(m.goals)+':'+num(m.goalsAgainst))+'">'+x.toUpperCase()+'</span>'}).join('');
 $('formSummary').textContent=w+'승 · '+d+'무 · '+l+'패 · 승점 '+points+'점';$('heroFormRecord').textContent=w+'승 · '+d+'무 · '+l+'패';$('heroFormPoints').textContent='승점 '+points;$('formW').style.width=(forms.length?w/forms.length*100:0)+'%';$('formD').style.width=(forms.length?d/forms.length*100:0)+'%';$('formL').style.width=(forms.length?l/forms.length*100:0)+'%';
+
+if(opcCurrent){
+ const note=document.querySelector('.division-form>small');
+ if(note)note.innerHTML='과거 → 최신 · <a href="https://ourproclub.app/" target="_blank" rel="noopener noreferrer">OurProClub</a> · '+E(date(opcObservation.observedAt))+' 확인';
+ $('formSummary').textContent+=' · OurProClub '+date(opcObservation.observedAt);
+}
+if(opcObservation){
+ const section=$('players'),rows=opcObservation.topPlayers;
+ if(section&&rows&&Array.isArray(rows.passes)&&Array.isArray(rows.tackles)){
+  const details=document.createElement('details');details.className='panel';details.style.cssText='margin:10px 0;padding:12px 16px;font-size:13px';
+  const group=(title,list)=>'<p style="margin:8px 0"><strong>'+E(title)+'</strong><br>'+list.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&r.slice(1).every(Number.isFinite)).map(r=>E(r[0])+' · '+E(r[1].toLocaleString())+' / '+E(r[2].toLocaleString())+' ('+E(r[3])+'%)').join('<br>')+'</p>';
+  const render=()=>{details.innerHTML='<summary style="cursor:pointer">OurProClub · '+(EN()?'Supplementary player statistics':'선수 보조 통계')+' · '+E(date(opcObservation.observedAt))+'</summary><p style="margin:8px 0;opacity:.75">'+(EN()?'Top three only; definitions may differ from archived EA totals. Do not combine.':'항목별 상위 3명 · EA 누적 기록과 집계 기준이 다를 수 있어 별도 표시합니다.')+'</p>'+group(EN()?'Passes completed / attempted':'패스 성공 / 시도',rows.passes)+group(EN()?'Tackles / attempts':'태클 성공 / 시도',rows.tackles)+'<a href="https://ourproclub.app/" target="_blank" rel="noopener noreferrer">Source: OurProClub</a>'};
+  render();const title=section.querySelector('.section-title');if(title)title.after(details);
+ }
+}
 
 /* Rolling form: last ten five-league-match windows (oldest -> newest).
    Use real saved EA scores, not made-up rating or division history. */
