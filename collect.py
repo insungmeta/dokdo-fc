@@ -386,14 +386,49 @@ def parse_instant(value):
         return None
 
 
+def response_headers(issue):
+    """Recover server headers from wrapped urllib HTTPError, when available."""
+    seen = set()
+    pending = [issue]
+    while pending:
+        item = pending.pop(0)
+        if item is None or id(item) in seen:
+            continue
+        seen.add(id(item))
+        headers = getattr(item, "headers", None)
+        if headers:
+            return headers
+        pending.extend(getattr(item, name, None)
+                       for name in ("response", "__cause__", "__context__"))
+    return {}
+
+
+def error_diagnostics(issue):
+    """Only record safe response metadata, never bodies, cookies or credentials."""
+    if not isinstance(issue, BaseException):
+        return None
+    result = {"type": type(issue).__name__}
+    code = getattr(issue, "status_code", None) or getattr(issue, "code", None)
+    if isinstance(code, int) and 100 <= code <= 599:
+        result["status"] = code
+    allowed = {"retry-after", "date", "server", "x-request-id", "x-correlation-id"}
+    headers = {}
+    for key, value in response_headers(issue).items():
+        name = str(key).lower()
+        if name in allowed and re.fullmatch(r"[A-Za-z0-9 .,;:+/_=-]{1,160}", str(value)):
+            headers[name] = str(value)
+    if headers:
+        result["responseHeaders"] = headers
+    return result
+
+
 def retry_deadline(issue, at, streak):
     """Use a conservative backoff; a longer server Retry-After always wins."""
     code = transient_code(issue)
     base = 60 if code == 429 else 30
     delay = min(24 * 60, base * (2 ** min(max(streak - 1, 0), 10)))
     until = at + timedelta(minutes=delay)
-    response = getattr(issue, "response", None)
-    headers = getattr(response, "headers", None) or getattr(issue, "headers", None) or {}
+    headers = response_headers(issue)
     retry = next((v for k, v in headers.items() if str(k).lower() == "retry-after"), None)
     if retry is not None:
         try:
@@ -407,6 +442,29 @@ def retry_deadline(issue, at, streak):
                 candidate = until
         until = max(until, candidate)
     return until
+
+
+class MatchResponseCache:
+    """Reuse only successful identical match responses within a single client/run.
+
+    The pinned upstream client decodes both match views through get_json().
+    Copy on read/write so formatting cannot mutate the shared original.
+    """
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._match_responses = {}
+
+    def get_json(self, endpoint, params=None):
+        if endpoint != "clubs/matches":
+            return super().get_json(endpoint, params)
+        cache_key = (str(self.platform), tuple(sorted((str(k), str(v))
+                                                     for k, v in (params or {}).items())))
+        if cache_key not in self._match_responses:
+            data = super().get_json(endpoint, params)
+            if not isinstance(data, list):
+                return data
+            self._match_responses[cache_key] = copy.deepcopy(data)
+        return copy.deepcopy(self._match_responses[cache_key])
 
 
 class PacedApi:
@@ -518,6 +576,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
     def mark_source(source, state, issue=None):
         """Keep each endpoint's last successful observation distinct from a fresh attempt."""
         nonlocal blocked, transient
+        diagnostic = error_diagnostics(issue)
         if issue and transient_code(issue):
             transient = issue
         if issue and access_denied(issue):
@@ -529,6 +588,11 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
             row["lastSuccess"] = now
         row["state"] = state
         row["error"] = str(issue)[:180] if issue else None
+        if diagnostic:
+            row["errorDiagnostics"] = diagnostic
+            log.warning("%s response metadata: %s", source, json.dumps(diagnostic))
+        elif not issue:
+            row.pop("errorDiagnostics", None)
         sources[source] = row
 
 
@@ -536,12 +600,17 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
         production_client = api_factory is None
         if production_client:
             from fc_clubs_api import FC27API
-            api_factory = FC27API
+
+            class CachedFC27API(MatchResponseCache, FC27API):
+                pass
+
+            api_factory = CachedFC27API
         api = api_factory(platform=PLATFORM, timeout=API_TIMEOUT_SECONDS, timezone="Asia/Seoul", output="records")
         if production_client:
             api = PacedApi(api)
     except Exception as exc:
         errors.append(f"API initialization: {exc}")
+        initialization_issue = exc
         blocked = access_denied(exc)
         if transient_code(exc):
             transient = exc
@@ -654,7 +723,7 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
 
     if api is None:
         for field in due:
-            mark_source(field, "error", "HTTP 403 Forbidden: EA API initialization" if blocked else "EA API 연결 실패")
+            mark_source(field, "error", initialization_issue)
     if transient is not None:
         streak = int(previous_sync.get("transientStreak") or 0) + 1
         sync["transientStreak"] = streak
