@@ -41,3 +41,12 @@ jobs:
           name: archive-audit
           path: ${{ runner.temp }}/archive-audit.json
           retention-days: 7
+      - name: Test backup and restore preview on real saved data
+        run: |
+          python -m unittest discover -s tests -p 'test_archive_backup.py' -v
+          python tools/archive_backup.py backup "$RUNNER_TEMP/dfc-test-backup.zip" --revision "$GITHUB_SHA"
+          python tools/archive_backup.py preview "$RUNNER_TEMP/dfc-test-backup.zip" "$RUNNER_TEMP/dfc-restore-preview"
+          cmp data/dashboard.json "$RUNNER_TEMP/dfc-restore-preview/dashboard.json"
+          cmp data/history.json "$RUNNER_TEMP/dfc-restore-preview/history.json"
+          test ! -e "$RUNNER_TEMP/dfc-restore-preview/status.json"
+          git diff --exit-code -- data
