@@ -69,13 +69,14 @@ class CollectorTests(unittest.TestCase):
 
     def test_prepared_source_intervals(self):
         at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
-        self.assertEqual(set(SOURCE_INTERVAL_MINUTES.values()), {60})
-        self.assertEqual(SOURCE_INTERVAL_MINUTES["leagueMatch"], 60)
-        self.assertEqual(SOURCE_INTERVAL_MINUTES["members"], 60)
-        self.assertEqual(SOURCE_INTERVAL_MINUTES["league"], 60)
+        light = {"club", "overall"}
+        self.assertEqual(set(SOURCE_INTERVAL_MINUTES.values()), {30, 360})
+        for source, interval in SOURCE_INTERVAL_MINUTES.items():
+            self.assertEqual(interval, 30 if source in light else 360)
         sources = {k: {"lastAttempt": at.isoformat()} for k in SOURCE_INTERVAL_MINUTES}
-        for minutes, expected in [(15, set()), (30, set()), (59, set()),
-                                  (60, set(SOURCE_INTERVAL_MINUTES))]:
+        for minutes, expected in [(15, set()), (29, set()), (30, light),
+                                  (60, light), (359, light),
+                                  (360, set(SOURCE_INTERVAL_MINUTES))]:
             self.assertEqual({k for k in sources if source_due(k, sources, at + timedelta(minutes=minutes))}, expected)
 
     def test_scheduled_collection_only_queries_due_sources(self):
@@ -168,15 +169,15 @@ class CollectorTests(unittest.TestCase):
                         now_at=at + timedelta(minutes=minutes-1))
                 self.assertEqual(calls, ["club"])
                 self.assertEqual(path.read_bytes(), before)
-                # Club info has its own 60-minute minimum interval as well.
-                retry_at = at + timedelta(minutes=max(60, minutes))
+                # Club info has its own 30-minute minimum interval as well.
+                retry_at = at + timedelta(minutes=max(30, minutes))
                 repeated = collect(Busy, path, scheduled=True, approved=True,
                                    now_at=retry_at)
                 self.assertEqual(calls, ["club", "club"])
                 self.assertEqual(repeated["sync"]["retryNotBefore"],
                                  (retry_at + timedelta(minutes=minutes*2)).isoformat())
 
-    def test_cached_complete_details_skip_duplicate_and_refresh_hourly(self):
+    def test_cached_complete_details_skip_duplicate_and_refresh_every_six_hours(self):
         at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
         calls = []
         class Counting(FakeApi):
@@ -190,8 +191,11 @@ class CollectorTests(unittest.TestCase):
                              now_at=at + timedelta(minutes=15))
             self.assertEqual(calls, ["leagueMatch"])
             self.assertEqual(first["matches"], second["matches"])
+            collect(Counting, path, scheduled=True, approved=True,
+                    now_at=at + timedelta(hours=1))
+            self.assertEqual(calls, ["leagueMatch"])
             third = collect(Counting, path, scheduled=True, approved=True,
-                            now_at=at + timedelta(hours=1))
+                            now_at=at + timedelta(hours=6))
             self.assertEqual(calls, ["leagueMatch", "leagueMatch"])
             self.assertEqual(first["matches"], third["matches"])
 
