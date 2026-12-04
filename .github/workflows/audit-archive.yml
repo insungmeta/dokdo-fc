@@ -1,0 +1,43 @@
+name: Read-only archive audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/audit_archive.py'
+      - '.github/workflows/audit-archive.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit preserved records without network requests
+        run: python tools/audit_archive.py --strict > archive-audit.json
+      - name: Display audit summary
+        if: always()
+        run: |
+          if test -s archive-audit.json; then
+            python - <<'PY'
+          import json
+          with open("archive-audit.json", encoding="utf-8") as f:
+              d = json.load(f)
+          for key in ("matchCount", "overallGamesPlayed", "memberCount", "historyEntries", "integrityIssues", "eaLastSuccess", "ea403Sources"):
+              print(f"{key}: {d.get(key)}")
+          PY
+          fi
+      - name: Keep audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-audit
+          path: archive-audit.json
+          retention-days: 7
+          if-no-files-found: warn
