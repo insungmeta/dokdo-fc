@@ -427,7 +427,7 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 <div class="rights-hold" role="status"><span><b>비공식 팀 기록</b> · EA 자동 수집은 중단 중입니다. 직접 확인한 결과와 기존 보관 기록은 구분해서 표시합니다. EA 데이터 이용 허가는 확인되지 않았으며 공식 문의 중입니다.</span><a href="./legal.html">안내 보기</a></div>
 <main class="shell" id="overview">
 <aside class="panel" id="ea-manual-home" aria-label="EA 수동 확인 기록 / Manually verified EA records">
-  <a href="#ea-manual-results"><strong><span class="ea-ko">최근 리그 5경기 · EA 수동 확인</span><span class="ea-en" lang="en">Latest 5 league matches · EA snapshot</span></strong><small><span class="ea-ko">최신 확인: Establish전 1 : 1 ↗</span><span class="ea-en" lang="en">Latest checked: 1 : 1 vs Establish ↗</span></small></a>
+  <a href="#public-records"><strong><span class="ea-ko">최근 리그 10경기 · FCClub.gg</span><span class="ea-en" lang="en">Latest 10 league matches · FCClub.gg</span></strong><small><span class="ea-ko">최신 확인: NogonFc전 1 : 0 ↗</span><span class="ea-en" lang="en">Latest checked: 1 : 0 vs NogonFc ↗</span></small></a>
 </aside>
 <section class="hero" aria-label="클럽 개요와 최신 경기">
 <div class="hero-left"><div class="eyebrow">DOKDO FC / OUR CURRENT DIVISION</div>
@@ -464,49 +464,9 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 <small id="clubRatingReference" class="rating-reference"></small>
 </div></div>
 </div>
-<section id="players"><div class="section-title"><div><span class="no">01 / SQUAD PERFORMANCE</span><h2>선수 랭킹</h2></div><p>득점 · 도움 · 평점 · MVP · 출전 · 수비 · GK<br>분야별 기록과 개인 성적</p></div>
-
-<div class="star-grid">
-<article class="star"><div class="star-top"><span>GOLDEN BOOT / 득점왕</span><span class="emblem">⚽</span></div><div class="hero-number">97</div><div class="person">dududada3472</div><div class="detail">시즌 누적 골 · 공격수</div></article>
-<article class="star"><div class="star-top"><span>PLAYMAKER / 도움왕</span><span class="emblem">🎯</span></div><div class="hero-number">44</div><div class="person">yj8984</div><div class="detail">시즌 누적 도움 · 미드필더</div></article>
-<article class="star"><div class="star-top"><span>MATCH MVP / MVP왕</span><span class="emblem emblem-mvp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="5.1"/><path d="M9 2.8h-4l4.5 8M15 2.8h4l-4.5 8M10.2 15.1l1.8-1 1.8 1-.4 2 1.3 1.5-2-.1-1.7 1.1-.5-2-1.7-1.1z"/></svg></span></div><div class="hero-number">22</div><div class="person">Dokdo4866</div><div class="detail">EA 시즌 누적 MVP</div></article>
-<article class="star"><div class="star-top"><span>DEFENSE LEADER / 차단</span><span class="emblem">🛡️</span></div><div class="hero-number">50</div><div class="person">Dokdo4866</div><div class="detail">보관된 DF 경기 인터셉트</div></article>
-<article class="star"><div class="star-top"><span>GOALKEEPER / 무실점</span><span class="emblem">🧤</span></div><div class="hero-number">2</div><div class="person">JJONGHONEY</div><div class="detail">EA 시즌 GK 클린시트</div></article>
-</div>
-<div class="squad-layout">
-<section class="panel"><div class="panel-head"><div><small>PLAYER LEADERBOARD</small><h3>우리 팀 선수별 랭킹</h3></div><span class="minor">카테고리를 누르면 순위 변경<br>선수 클릭 시 개인 카드 표시</span></div>
-<div class="category-strip" id="leaderTabs" role="group" aria-label="선수 기록 선택"><button type="button" data-leader="goals" class="active">⚽ 득점</button><button type="button" data-leader="assists">🎯 도움</button><button type="button" data-leader="rating">⭐ 평점</button><button type="button" data-leader="mvp">🏅 MVP</button><button type="button" data-leader="appearances">📅 출전</button><button type="button" data-leader="tackles">🦶 태클</button><button type="button" data-leader="interceptions">🧱 인터셉트</button><button type="button" data-leader="aerial">🪂 공중볼</button><button type="button" data-leader="cards">🟨🟥 카드</button><button type="button" data-leader="goalkeepers">🧤 GK</button></div>
-<div class="standings" id="leaderRows" aria-live="polite"></div><div class="note" id="leaderNote">시즌 누적 골 기록입니다.</div></section>
-<details class="panel player-detail-panel" id="playerDetails"><summary class="fold-summary"><span>👤 선수 개인 기록</span><small>선수 선택 시 펼쳐짐</small><em>⌄</em></summary><div class="panel-head"><div><small>PLAYER PROFILE</small><h3>선수 포커스</h3></div><span class="minor">선택된 선수 기록</span></div>
-<div class="profile-content"><div class="profile-kicker" id="profileCategory">⚽ GOLDEN BOOT</div><div class="profile-top"><div class="profile-avatar" id="profileAvatar">D</div><div><strong id="profileName">dududada3472</strong><small id="profileRole">FW · 시즌 득점</small></div></div><div class="profile-big"><div><small id="profileMainLabel">시즌 득점</small><div style="font-size:11px;color:#86a79e;margin-top:7px" id="profilePeriod">EA 시즌 누적</div></div><b id="profileMainValue">97</b></div><div class="profile-stats" id="profileSecondary"></div><div class="player-match-history" id="profileHistory" aria-live="polite"></div><p class="profile-hint" id="profileHint"></p><span class="scopetag" id="profileBadge">EA 선수 누적 기록</span></div></details>
-</div>
-<details class="squad-info"><summary>선수 · 수비 · GK 집계 기준</summary><div class="separate-row">
-<div class="panel highlight-panel"><div class="symbol">🛡️</div><div><h3>수비 기록은 DF 출장만 집계</h3><p>FW/MF로 뛴 태클은 수비 랭킹에 넣지 않습니다.<br>태클·인터셉트·공중볼 세 분야를 유지합니다.</p></div></div>
-<div class="panel highlight-panel"><div class="symbol">🧤</div><div><h3>GK 기록은 별도 트랙</h3><p>골키퍼 클린시트와 보관 경기 선방을 분리합니다.<br>시즌 기록과 경기 이벤트를 합산하지 않습니다.</p></div></div>
-</div></details></section>
-<section id="public-records" aria-labelledby="public-records-title">
-  <div class="section-title"><div><h2 id="public-records-title">최신 공개 기록 · Latest public records</h2></div></div>
-  <div class="panel">
-    <p><time datetime="2026-12-04">2026.12.04 확인</time> · FCClub.gg · FC 27 · 클럽 ID 331042</p>
-    <details open>
-      <summary>최근 리그 경기 10건 · Latest 10 league matches</summary>
-      <p>최신순 · 독도FC 득점 먼저 / Newest first · DOKDO FC score first</p>
-      <table><thead><tr><th scope="col">상대 · Opponent</th><th scope="col">결과 · Score</th></tr></thead><tbody>
-<tr><th scope="row">NogonFc</th><td>1–0</td></tr>
-<tr><th scope="row">V Boyz FC</th><td>2–0</td></tr>
-<tr><th scope="row">RAFRA</th><td>3–6</td></tr>
-<tr><th scope="row">AC MOMO</th><td>2–2</td></tr>
-<tr><th scope="row">San Siro 4312</th><td>1–3</td></tr>
-<tr><th scope="row">El Payaso</th><td>1–0</td></tr>
-<tr><th scope="row">EliteCity FC</th><td>1–2</td></tr>
-<tr><th scope="row">DEVU BEYOND</th><td>0–1</td></tr>
-<tr><th scope="row">Kemari FC</th><td>0–5</td></tr>
-<tr><th scope="row">BIG STAR JIRO</th><td>3–0</td></tr>
-</tbody></table>
-      <p><a href="https://fcclub.gg/en/clubs/331042/matches">FCClub.gg 경기 상세 · Match details ↗</a></p>
-    </details>
-    <details>
-      <summary>선수 누적 기록 · Player totals (37)</summary>
+<section id="players">
+    <details class="panel" id="ea-manual-player" open>
+      <summary>최신 선수 누적 기록 · FCClub.gg · 2026.12.04 (37)</summary>
       <p>FCClub.gg에서 출전 기록이 표시된 선수 · Players with recorded appearances</p>
       <table><thead><tr><th scope="col">선수 · Player</th><th scope="col">출전 · GP</th><th scope="col">골 · G</th><th scope="col">도움 · A</th><th scope="col">평점 · Rating</th></tr></thead><tbody>
 <tr><th scope="row">dududada3472</th><td>398</td><td>214</td><td>64</td><td>6.7</td></tr>
@@ -549,6 +509,48 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 </tbody></table>
       <p><a href="https://fcclub.gg/en/clubs/331042/members">FCClub.gg 선수 상세 · Squad details ↗</a></p>
     </details>
+<div class="section-title"><div><span class="no">01 / SQUAD PERFORMANCE</span><h2>선수 랭킹</h2></div><p>득점 · 도움 · 평점 · MVP · 출전 · 수비 · GK<br>분야별 기록과 개인 성적</p></div>
+
+<div class="star-grid">
+<article class="star"><div class="star-top"><span>GOLDEN BOOT / 득점왕</span><span class="emblem">⚽</span></div><div class="hero-number">97</div><div class="person">dududada3472</div><div class="detail">시즌 누적 골 · 공격수</div></article>
+<article class="star"><div class="star-top"><span>PLAYMAKER / 도움왕</span><span class="emblem">🎯</span></div><div class="hero-number">44</div><div class="person">yj8984</div><div class="detail">시즌 누적 도움 · 미드필더</div></article>
+<article class="star"><div class="star-top"><span>MATCH MVP / MVP왕</span><span class="emblem emblem-mvp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="5.1"/><path d="M9 2.8h-4l4.5 8M15 2.8h4l-4.5 8M10.2 15.1l1.8-1 1.8 1-.4 2 1.3 1.5-2-.1-1.7 1.1-.5-2-1.7-1.1z"/></svg></span></div><div class="hero-number">22</div><div class="person">Dokdo4866</div><div class="detail">EA 시즌 누적 MVP</div></article>
+<article class="star"><div class="star-top"><span>DEFENSE LEADER / 차단</span><span class="emblem">🛡️</span></div><div class="hero-number">50</div><div class="person">Dokdo4866</div><div class="detail">보관된 DF 경기 인터셉트</div></article>
+<article class="star"><div class="star-top"><span>GOALKEEPER / 무실점</span><span class="emblem">🧤</span></div><div class="hero-number">2</div><div class="person">JJONGHONEY</div><div class="detail">EA 시즌 GK 클린시트</div></article>
+</div>
+<div class="squad-layout">
+<section class="panel"><div class="panel-head"><div><small>PLAYER LEADERBOARD</small><h3>우리 팀 선수별 랭킹</h3></div><span class="minor">카테고리를 누르면 순위 변경<br>선수 클릭 시 개인 카드 표시</span></div>
+<div class="category-strip" id="leaderTabs" role="group" aria-label="선수 기록 선택"><button type="button" data-leader="goals" class="active">⚽ 득점</button><button type="button" data-leader="assists">🎯 도움</button><button type="button" data-leader="rating">⭐ 평점</button><button type="button" data-leader="mvp">🏅 MVP</button><button type="button" data-leader="appearances">📅 출전</button><button type="button" data-leader="tackles">🦶 태클</button><button type="button" data-leader="interceptions">🧱 인터셉트</button><button type="button" data-leader="aerial">🪂 공중볼</button><button type="button" data-leader="cards">🟨🟥 카드</button><button type="button" data-leader="goalkeepers">🧤 GK</button></div>
+<div class="standings" id="leaderRows" aria-live="polite"></div><div class="note" id="leaderNote">시즌 누적 골 기록입니다.</div></section>
+<details class="panel player-detail-panel" id="playerDetails"><summary class="fold-summary"><span>👤 선수 개인 기록</span><small>선수 선택 시 펼쳐짐</small><em>⌄</em></summary><div class="panel-head"><div><small>PLAYER PROFILE</small><h3>선수 포커스</h3></div><span class="minor">선택된 선수 기록</span></div>
+<div class="profile-content"><div class="profile-kicker" id="profileCategory">⚽ GOLDEN BOOT</div><div class="profile-top"><div class="profile-avatar" id="profileAvatar">D</div><div><strong id="profileName">dududada3472</strong><small id="profileRole">FW · 시즌 득점</small></div></div><div class="profile-big"><div><small id="profileMainLabel">시즌 득점</small><div style="font-size:11px;color:#86a79e;margin-top:7px" id="profilePeriod">EA 시즌 누적</div></div><b id="profileMainValue">97</b></div><div class="profile-stats" id="profileSecondary"></div><div class="player-match-history" id="profileHistory" aria-live="polite"></div><p class="profile-hint" id="profileHint"></p><span class="scopetag" id="profileBadge">EA 선수 누적 기록</span></div></details>
+</div>
+<details class="squad-info"><summary>선수 · 수비 · GK 집계 기준</summary><div class="separate-row">
+<div class="panel highlight-panel"><div class="symbol">🛡️</div><div><h3>수비 기록은 DF 출장만 집계</h3><p>FW/MF로 뛴 태클은 수비 랭킹에 넣지 않습니다.<br>태클·인터셉트·공중볼 세 분야를 유지합니다.</p></div></div>
+<div class="panel highlight-panel"><div class="symbol">🧤</div><div><h3>GK 기록은 별도 트랙</h3><p>골키퍼 클린시트와 보관 경기 선방을 분리합니다.<br>시즌 기록과 경기 이벤트를 합산하지 않습니다.</p></div></div>
+</div></details></section>
+<section id="public-records" aria-labelledby="public-records-title">
+  <div class="section-title"><div><h2 id="public-records-title">최신 공개 기록 · Latest public records</h2></div></div>
+  <div class="panel">
+    <p><time datetime="2026-12-04">2026.12.04 확인</time> · FCClub.gg · FC 27 · 클럽 ID 331042</p>
+    <details open>
+      <summary>최근 리그 경기 10건 · Latest 10 league matches</summary>
+      <p>최신순 · 독도FC 득점 먼저 / Newest first · DOKDO FC score first</p>
+      <table><thead><tr><th scope="col">상대 · Opponent</th><th scope="col">결과 · Score</th></tr></thead><tbody>
+<tr><th scope="row">NogonFc</th><td>1–0</td></tr>
+<tr><th scope="row">V Boyz FC</th><td>2–0</td></tr>
+<tr><th scope="row">RAFRA</th><td>3–6</td></tr>
+<tr><th scope="row">AC MOMO</th><td>2–2</td></tr>
+<tr><th scope="row">San Siro 4312</th><td>1–3</td></tr>
+<tr><th scope="row">El Payaso</th><td>1–0</td></tr>
+<tr><th scope="row">EliteCity FC</th><td>1–2</td></tr>
+<tr><th scope="row">DEVU BEYOND</th><td>0–1</td></tr>
+<tr><th scope="row">Kemari FC</th><td>0–5</td></tr>
+<tr><th scope="row">BIG STAR JIRO</th><td>3–0</td></tr>
+</tbody></table>
+      <p><a href="https://fcclub.gg/en/clubs/331042/matches">FCClub.gg 경기 상세 · Match details ↗</a></p>
+    </details>
+    <p><a href="#ea-manual-player">최신 선수 누적 기록 37명 · Latest player totals ↗</a></p>
   </div>
 </section>
 <section id="matches"><div class="section-title"><div><span class="no">02 / MATCH CENTER</span><h2>경기 기록 · 전체 아카이브</h2></div><p>최근 결과 · 상대전적 · 주요 통계<br>상대팀 데이터 수집 범위 안내</p></div>
@@ -693,21 +695,22 @@ const id=x=>document.getElementById(x), source=id('ea-manual-results'), home=id(
 const archived=id('heroRecentMatches'), archiveBadge=id('heroRecentCount');
 const rivals=id('ea-rival-snapshot'), filter=id('eaRivalFilter'), results=id('eaRivalResults');
 if(!source||!home||!badge||!link||!archived||!archiveBadge||!rivals||!filter||!results)return;
-const rows=Array.from(source.querySelectorAll('li[data-us][data-them]'),el=>({
- name:el.querySelector('span')?.textContent.trim(),
- us:Number(el.dataset.us),them:Number(el.dataset.them)
-})).filter(x=>x.name&&Number.isSafeInteger(x.us)&&x.us>=0&&Number.isSafeInteger(x.them)&&x.them>=0);
-const cutoff=Date.parse(source.dataset.archiveCutoff);
+const rows=Array.from(id('public-records').querySelectorAll('tbody tr'),el=>{
+ const [us,them]=el.cells[1].textContent.trim().split('–').map(Number);
+ return {name:el.cells[0].textContent.trim(),us,them};
+}).filter(x=>x.name&&Number.isSafeInteger(x.us)&&x.us>=0&&Number.isSafeInteger(x.them)&&x.them>=0);
+const cutoff=Date.parse('2026-12-05T00:00:00+09:00');
+link.href='#public-records';
 if(!rows.length||!Number.isFinite(cutoff))return;
 const build=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el};
 const wdl=x=>x.us>x.them?'W':x.us<x.them?'L':'D';
 const score=x=>x.us+' : '+x.them;
 const summary=(en)=>{
- const total={W:0,D:0,L:0};for(const x of rows)total[wdl(x)]++;
- return en?'EA manual · '+total.W+'W '+total.D+'D '+total.L+'L':'EA 수동 · '+total.W+'승 '+total.D+'무 '+total.L+'패';
+ const total={W:0,D:0,L:0};for(const x of rows.slice(0,5))total[wdl(x)]++;
+ return en?'FCClub.gg · '+total.W+'W '+total.D+'D '+total.L+'L':'FCClub.gg · '+total.W+'승 '+total.D+'무 '+total.L+'패';
 };
 badge.append(build('span','ea-ko',summary(false)),build('span','ea-en',summary(true)));
-home.replaceChildren(...rows.map(x=>{
+home.replaceChildren(...rows.slice(0,5).map(x=>{
  const result=wdl(x),row=build('div','match-item '+({W:'win',D:'draw',L:'loss'}[result]));
  row.append(build('span','wl',result),build('span','title',x.name),build('strong','score',score(x)));
  return row;
@@ -726,7 +729,29 @@ function refreshHome(){
  home.hidden=badge.hidden=link.hidden=newer;
  archived.hidden=archiveBadge.hidden=!newer;
 }
-document.addEventListener('dokdo:ready',refreshHome);refreshHome();
+function refreshLeaders(){
+ const grid=id('homeLeaderGrid'), table=id('ea-manual-player');
+ if(!grid||!table)return;
+ const players=Array.from(table.querySelectorAll('tbody tr'),row=>Array.from(row.cells,cell=>cell.textContent.trim()));
+ for(const [category,column] of [['goals',2],['assists',3]]){
+  const card=grid.querySelector('[data-lead="'+category+'"]');
+  const player=players.reduce((best,row)=>Number(row[column])>Number(best[column])?row:best);
+  if(!card)continue;
+  const stat=card.querySelector('strong');
+  if(stat?.firstChild)stat.firstChild.textContent=player[column];
+  card.querySelector('.hl-name').textContent=player[0];
+  const target=build('a',card.className);
+  target.href='#ea-manual-player';
+  target.title='FCClub.gg · 2026.12.04';
+  target.append(...card.childNodes);
+  card.replaceWith(target);
+ }
+}
+document.addEventListener('dokdo:ready',()=>{
+ refreshHome();
+ queueMicrotask(refreshLeaders);
+});
+refreshHome();
 })();
 </script>
 <script src="./live-dashboard-v7.js?v=20261202-health-v2" defer></script>
