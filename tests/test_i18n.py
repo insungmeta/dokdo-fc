@@ -61,24 +61,19 @@ class I18nTests(unittest.TestCase):
 
     def test_stale_collection_is_not_reported_as_live(self):
         script = (ROOT / "live-dashboard-v7.js").read_text(encoding="utf-8")
-        self.assertIn("minutes>=30", script)
-        self.assertIn("age<(cadence+15)*60*1000", script)
+        self.assertIn("renderHealth(status)", script)
+        self.assertIn("const last=data.sync?.lastSuccess", script)
+        self.assertIn("EA 접근 제한 · 자동 수집 중단", script)
+        self.assertIn("Archive collection time, not a live connection.", script)
+        self.assertNotIn("FC27 · LIVE TEAM DASHBOARD';", script)
+        self.assertNotIn("proclubs.ea.com/api/", script)
         workflow = (ROOT / ".github/workflows/update-and-publish.yml").read_text(encoding="utf-8")
-        # During an access restriction, a daily archive-only publication is expected.
-        if "Check EA access suspension" in workflow:
-            self.assertIn("13 0 * * *", workflow)
-            self.assertIn("7 * * * *", workflow)
-            self.assertNotIn("7,22,37,52 * * * *", workflow)
-            self.assertIn("DFC_EA_AUTHORIZED", workflow)
-            self.assertIn("HTTP 403", workflow)
-            self.assertIn("authorized_resume", workflow)
-            self.assertIn("steps.ea_access.outputs.collect", workflow)
-        else:
-            self.assertIn("3-58/5 * * * *", workflow)
-        self.assertIn("status?.lastSuccess||data.sync?.lastSuccess", script)
-        self.assertIn("EA 접근 제한 · 수집 중단", script)
-        self.assertIn("예약 실행 지연", script)
-        self.assertIn("분 전", script)
+        self.assertIn("13 0 * * *", workflow)
+        self.assertIn("7,37 * * * *", workflow)
+        self.assertIn("DFC_EA_AUTHORIZED", workflow)
+        self.assertIn("HTTP 403", workflow)
+        self.assertIn("authorized_resume", workflow)
+        self.assertIn("steps.ea_access.outputs.collect", workflow)
 
 
 if __name__ == "__main__":
