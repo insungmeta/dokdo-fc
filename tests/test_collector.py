@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from collect import (
     CLUB_ID, PLATFORM, base, collect, key, merge, merge_members, _same,
     rating_trend, SOURCE_INTERVAL_MINUTES, source_due, retry_deadline, possible_match_gap,
+    needs_match_details, PacedApi, API_TIMEOUT_SECONDS, MIN_CALL_GAP_SECONDS,
 )
 
 
@@ -177,7 +178,7 @@ class CollectorTests(unittest.TestCase):
                 self.assertEqual(repeated["sync"]["retryNotBefore"],
                                  (retry_at + timedelta(minutes=minutes*2)).isoformat())
 
-    def test_cached_complete_details_skip_duplicate_and_refresh_every_six_hours(self):
+    def test_cached_both_rosters_skip_duplicate_even_after_six_hours(self):
         at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
         calls = []
         class Counting(FakeApi):
@@ -196,8 +197,34 @@ class CollectorTests(unittest.TestCase):
             self.assertEqual(calls, ["leagueMatch"])
             third = collect(Counting, path, scheduled=True, approved=True,
                             now_at=at + timedelta(hours=6))
-            self.assertEqual(calls, ["leagueMatch", "leagueMatch"])
+            self.assertEqual(calls, ["leagueMatch"])
             self.assertEqual(first["matches"], third["matches"])
+
+    def test_missing_roster_retry_and_changed_score(self):
+        at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
+        recent = FakeApi().get_club_matches(CLUB_ID, "leagueMatch", 10)
+        saved = [dict(recent[0], players=[{"playerId": 1}], opponentPlayers=[])]
+        source = {"lastDetailAttempt": at.isoformat(), "state": "ok"}
+        self.assertFalse(needs_match_details(recent, "leagueMatch", saved, source, at + timedelta(hours=1)))
+        self.assertTrue(needs_match_details(recent, "leagueMatch", saved, source, at + timedelta(hours=6)))
+        changed = [dict(recent[0], goals=3)]
+        self.assertTrue(needs_match_details(changed, "leagueMatch", saved, source, at))
+        self.assertTrue(needs_match_details(recent, "leagueMatch", [], source, at))
+
+    def test_client_method_pacing_with_fake_clock(self):
+        self.assertEqual(API_TIMEOUT_SECONDS, 30)
+        self.assertEqual(MIN_CALL_GAP_SECONDS, 5)
+        now = [0.0]
+        waits = []
+        def sleep(seconds):
+            waits.append(seconds)
+            now[0] += seconds
+        api = PacedApi(FakeApi(), clock=lambda: now[0], sleep=sleep)
+        api.get_club_details(CLUB_ID)
+        api.get_club_overall_stats(CLUB_ID)
+        now[0] += 2
+        api.get_member_stats(CLUB_ID)
+        self.assertEqual(waits, [5.0, 3.0])
 
     def test_possible_match_gap_full_window_without_overlap(self):
         kind = "leagueMatch"

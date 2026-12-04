@@ -11,6 +11,7 @@ import json
 import logging
 import os
 import re
+import time
 from email.utils import parsedate_to_datetime
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -19,6 +20,8 @@ CLUB_ID = 331042
 PLATFORM = "common-gen5"
 MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
 MATCH_WINDOW = 10
+API_TIMEOUT_SECONDS = 30
+MIN_CALL_GAP_SECONDS = 5
 # Match FCClub.gg's published lightweight/full-refresh cadence.
 # Leaderboard and career schedules are conservatively grouped with full refreshes.
 SOURCE_INTERVAL_MINUTES = {"club": 30, "overall": 30, "members": 360, "career": 360,
@@ -406,18 +409,49 @@ def retry_deadline(issue, at, streak):
     return until
 
 
+class PacedApi:
+    """Space sequential client method calls; not a transport-level rate limiter."""
+    def __init__(self, client, clock=time.monotonic, sleep=time.sleep):
+        self.client = client
+        self.clock = clock
+        self.sleep = sleep
+        self.last_finished = None
+
+    def __getattr__(self, name):
+        target = getattr(self.client, name)
+        if not callable(target):
+            return target
+
+        def call(*args, **kwargs):
+            if self.last_finished is not None:
+                remaining = MIN_CALL_GAP_SECONDS - (self.clock() - self.last_finished)
+                if remaining > 0:
+                    self.sleep(remaining)
+            try:
+                return target(*args, **kwargs)
+            finally:
+                self.last_finished = self.clock()
+        return call
+
+
 def needs_match_details(recent, kind, archived, source, at):
-    """Refresh unchanged match IDs at most hourly, including incomplete rosters."""
+    """Reuse unchanged matches with both rosters; retry missing rosters after 6h."""
     if not recent:
         return False
     by_key = {key(m): m for m in archived}
+    incomplete = False
     for item in recent:
         row = match(item, kind)
         old = by_key.get(key(row))
         if (not old or any(old.get(k) != row.get(k) for k in ("goals", "goalsAgainst", "dnf"))):
             return True
+        # Presence of both rosters is a cache heuristic, not proof every stat exists.
+        if not old.get("players") or not old.get("opponentPlayers"):
+            incomplete = True
+    if not incomplete and (source or {}).get("state") != "partial":
+        return False
     last = parse_instant((source or {}).get("lastDetailAttempt"))
-    return last is None or at - last >= timedelta(hours=1)
+    return last is None or at - last >= timedelta(hours=6)
 
 
 def possible_match_gap(recent, kind, archived):
@@ -499,10 +533,13 @@ def collect(api_factory=None, path=OUT, *, scheduled=False, approved=False,
 
 
     try:
-        if api_factory is None:
+        production_client = api_factory is None
+        if production_client:
             from fc_clubs_api import FC27API
             api_factory = FC27API
-        api = api_factory(platform=PLATFORM, timeout=18, timezone="Asia/Seoul", output="records")
+        api = api_factory(platform=PLATFORM, timeout=API_TIMEOUT_SECONDS, timezone="Asia/Seoul", output="records")
+        if production_client:
+            api = PacedApi(api)
     except Exception as exc:
         errors.append(f"API initialization: {exc}")
         blocked = access_denied(exc)
