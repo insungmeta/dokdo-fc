@@ -361,23 +361,44 @@ def get_verified_league(api, club_name, club_id, scope="current_season"):
     return None
 
 
+def exception_chain(issue):
+    """Inspect wrapped HTTP failures without making any network requests."""
+    seen, pending = set(), [issue]
+    while pending:
+        item = pending.pop(0)
+        if item is None or id(item) in seen:
+            continue
+        seen.add(id(item))
+        yield item
+        pending.extend(getattr(item, name, None)
+                       for name in ("response", "__cause__", "__context__"))
+
+
+def http_status(issue):
+    for item in exception_chain(issue):
+        for value in (getattr(item, "status_code", None), getattr(item, "code", None),
+                      getattr(item, "status", None)):
+            if str(value).isdigit() and 100 <= int(value) <= 599:
+                return int(value)
+    return None
+
+
 def access_denied(issue):
-    """Recognize an explicit HTTP 403, including HTTP client exceptions."""
-    response = getattr(issue, "response", None)
-    return (getattr(issue, "status_code", None) == 403
-            or getattr(issue, "code", None) == 403
-            or getattr(response, "status_code", None) == 403
-            or bool(re.search(r"\b403\b", str(issue))))
+    """Recognize an explicit HTTP 403, including wrapped HTTP client exceptions."""
+    return http_status(issue) == 403 or any(
+        bool(re.search(r"\b403\b", str(item))) for item in exception_chain(issue)
+    )
 
 
 def transient_code(issue):
-    response = getattr(issue, "response", None)
-    for candidate in (getattr(issue, "status_code", None), getattr(issue, "code", None),
-                      getattr(response, "status_code", None)):
-        if str(candidate) in ("429", "503"):
-            return int(candidate)
-    found = re.search(r"\b(?:HTTP\s*)?(429|503)\b", str(issue))
-    return int(found.group(1)) if found else None
+    code = http_status(issue)
+    if code in (429, 503):
+        return code
+    for item in exception_chain(issue):
+        found = re.search(r"\b(?:HTTP\s*)?(429|503)\b", str(item))
+        if found:
+            return int(found.group(1))
+    return None
 
 
 def parse_instant(value):
@@ -410,10 +431,11 @@ def error_diagnostics(issue):
     if not isinstance(issue, BaseException):
         return None
     result = {"type": type(issue).__name__}
-    code = getattr(issue, "status_code", None) or getattr(issue, "code", None)
-    if isinstance(code, int) and 100 <= code <= 599:
+    code = http_status(issue)
+    if code is not None:
         result["status"] = code
-    allowed = {"retry-after", "date", "server", "x-request-id", "x-correlation-id"}
+    allowed = {"retry-after", "date", "server", "x-request-id", "x-correlation-id",
+               "x-akamai-request-id", "x-akamai-reference", "akamai-grn", "x-akamai-grn"}
     headers = {}
     for key, value in response_headers(issue).items():
         name = str(key).lower()
