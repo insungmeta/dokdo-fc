@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "clubId": 331042,
+  "platform": "common-gen5",
+  "source": "OurProClub",
+  "sourceUrl": "https://ourproclub.app/",
+  "acquisition": "club-manager-supplied Discord command screenshots",
+  "observedAt": "2026-12-04T15:31:00+09:00",
+  "scope": "Observed response, not proof of upstream refresh",
+  "recentLeagueMatches": [
+    {
+      "opponent": "NogonFc",
+      "result": "w",
+      "hoursAgo": 13
+    },
+    {
+      "opponent": "V Boyz FC",
+      "result": "w",
+      "hoursAgo": 13
+    },
+    {
+      "opponent": "RAFRA",
+      "result": "l",
+      "hoursAgo": 13
+    },
+    {
+      "opponent": "AC MOMO",
+      "result": "d",
+      "hoursAgo": 14
+    },
+    {
+      "opponent": "San Siro 4312",
+      "result": "l",
+      "hoursAgo": 14
+    },
+    {
+      "opponent": "kusunoki soul",
+      "result": "w",
+      "hoursAgo": 15
+    },
+    {
+      "opponent": "Gun Dogs",
+      "result": "w",
+      "hoursAgo": 15
+    },
+    {
+      "opponent": "QinCheng FC",
+      "result": "w",
+      "hoursAgo": 15
+    },
+    {
+      "opponent": "Surfs up United",
+      "result": "d",
+      "hoursAgo": 15
+    },
+    {
+      "opponent": "El Payaso",
+      "result": "w",
+      "hoursAgo": 16
+    }
+  ],
+  "overall": {
+    "observedAt": "2026-12-04T15:29:00+09:00",
+    "gamesPlayed": 482,
+    "wins": 181,
+    "ties": 100,
+    "losses": 201,
+    "goals": 625,
+    "goalsAgainst": 705,
+    "skillRating": 1594
+  },
+  "rosterSummary": {
+    "count": 43,
+    "withoutMatches": 13,
+    "displayed": 18
+  },
+  "topPlayers": {
+    "goals": [
+      [
+        "dududada3472",
+        214,
+        690,
+        31
+      ],
+      [
+        "NobleCell9822",
+        87,
+        363,
+        24
+      ],
+      [
+        "yj8984",
+        62,
+        365,
+        17
+      ]
+    ],
+    "assists": [
+      [
+        "yj8984",
+        129
+      ],
+      [
+        "dududada3472",
+        64
+      ],
+      [
+        "NobleCell9822",
+        44
+      ]
+    ],
+    "passes": [
+      [
+        "yj8984",
+        4789,
+        7043,
+        68
+      ],
+      [
+        "jjang222",
+        3967,
+        4723,
+        84
+      ],
+      [
+        "dududada3472",
+        3894,
+        5124,
+        76
+      ]
+    ],
+    "tackles": [
+      [
+        "RiRiXiD",
+        436,
+        793,
+        55
+      ],
+      [
+        "jjang222",
+        424,
+        1087,
+        39
+      ],
+      [
+        "Dokdo4866",
+        343,
+        2144,
+        16
+      ]
+    ],
+    "rating": [
+      [
+        "EDEN0420_pc",
+        7.4
+      ],
+      [
+        "Dokdo4866",
+        7.4
+      ],
+      [
+        "mohani79ya",
+        7.3
+      ]
+    ],
+    "redCards": [
+      [
+        "Dokdo4866",
+        5
+      ],
+      [
+        "jjang222",
+        2
+      ],
+      [
+        "RiRiXiD",
+        1
+      ]
+    ]
+  },
+  "limitations": [
+    "Recent match order and relative times only; no match IDs or scores in this screenshot.",
+    "Player top-three output is partial and may use different definitions than archived EA stats.",
+    "No current division or independently verified current rating."
+  ]
+}
