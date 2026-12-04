@@ -334,7 +334,7 @@ document.querySelector('.data-disclaimer').innerHTML=EN()
  ? '<strong>DOKDO FC match records</strong> '+(dv==='엘리트'?'Elite Division':dv.endsWith('부')?'Division '+E(dv.replace('부','')):'Division unverified')+' · Season player totals and archived defensive and head-to-head records. Only '+matches.length+' saved matches are used for head-to-head. Player-based passing and tackling stats may differ from full-team totals. Possession is unavailable. <button class="method-btn" type="button" id="methodBtn">Data Definitions</button> · <a href="./legacy.html#matches">Full Match Archive</a> · <a href="./legacy.html#board">Community Board</a>'
  : '<strong>독도FC 경기 기록</strong> 현재 '+E(dv)+' 리그, 선수 시즌 누적과 보관 경기 수비·상대전적을 집계합니다. 보관된 '+matches.length+'경기만 상대전적에 반영되며, 패스·태클 비교는 수집된 선수 기록이므로 팀 전체 공식 수치와 다를 수 있습니다. 볼 점유율은 원본이 없어 표시하지 않습니다. <button class="method-btn" type="button" id="methodBtn">데이터 표시 기준</button> · <a href="./legacy.html#matches">전체 경기 아카이브</a> · <a href="./legacy.html#board">게시판</a>';
 document.querySelector('.h2h-foot').textContent=EN()?'Head-to-head uses opponent and match IDs and only '+matches.length+' archived matches.':'상대전적은 상대팀 ID와 경기 ID를 기준으로 계산하며 보관된 '+matches.length+'경기만 포함합니다.';
-document.querySelector('footer.foot').textContent='DOKDO FC · EA FC27 · FAN PROJECT / NOT AFFILIATED WITH EA';
+
 document.querySelector('.microtop .shell span:last-child').textContent='FC27 · LIVE TEAM DASHBOARD';
 document.querySelector('.live').textContent=ax('클럽 기록','Club records');
 /* Archived match and board links live in Team Trends tools; primary navigation stays at five items. */
