@@ -730,6 +730,12 @@ function refreshHome(){
  archived.hidden=archiveBadge.hidden=!newer;
 }
 function refreshLeaders(){
+ if(Date.parse(window.__dokdoData?.updatedAt || '') < Date.parse('2026-12-05T00:00:00+09:00') || !Number.isFinite(Date.parse(window.__dokdoData?.updatedAt || ''))){
+  id('clubRatingValue').textContent='1,594';
+  id('clubRatingDelta').textContent='🌐 73,025 / 489,489';
+  id('clubRatingPeriod').textContent=document.documentElement.lang==='en'?'World rank · FCClub.gg · Dec 4':'세계 순위 · FCClub.gg · 12월 4일';
+ }
+
  const grid=id('homeLeaderGrid'), table=id('ea-manual-player');
  if(!grid||!table)return;
  const players=Array.from(table.querySelectorAll('tbody tr'),row=>Array.from(row.cells,cell=>cell.textContent.trim()));
