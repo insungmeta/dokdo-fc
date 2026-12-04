@@ -360,7 +360,7 @@ document.querySelector('.data-disclaimer').innerHTML=EN()
  : '<strong>독도FC 경기 기록</strong> 현재 '+E(dv)+' 리그, 선수 시즌 누적과 보관 경기 수비·상대전적을 집계합니다. 보관된 '+matches.length+'경기만 상대전적에 반영되며, 패스·태클 비교는 수집된 선수 기록이므로 팀 전체 공식 수치와 다를 수 있습니다. 볼 점유율은 원본이 없어 표시하지 않습니다. <button class="method-btn" type="button" id="methodBtn">데이터 표시 기준</button> · <a href="./legacy.html#matches">전체 경기 아카이브</a> · <a href="./legacy.html#board">게시판</a>';
 document.querySelector('.h2h-foot').textContent=EN()?'Head-to-head uses opponent and match IDs and only '+matches.length+' archived matches.':'상대전적은 상대팀 ID와 경기 ID를 기준으로 계산하며 보관된 '+matches.length+'경기만 포함합니다.';
 
-document.querySelector('.microtop .shell span:last-child').textContent='FC27 · LIVE TEAM DASHBOARD';
+document.querySelector('.microtop .shell span:last-child').textContent='FC27 · TEAM DASHBOARD';
 document.querySelector('.live').textContent=ax('클럽 기록','Club records');
 /* Archived match and board links live in Team Trends tools; primary navigation stays at five items. */
 
@@ -393,7 +393,16 @@ function showCheckFeedback(message,state){
  syncFeedback.textContent=message;
  syncFeedback.dataset.state=state||'info';
 }
-healthText.textContent=ax('홈페이지 기록','Published records');
+function renderHealth(status){
+ const blocked=Boolean(status?.collectionPaused)||Object.values(status?.sources||{}).some(v=>/\b403\b/.test(String(v?.error||'')));
+ const last=data.sync?.lastSuccess;
+ const stamp=last?date(last):'—';
+ healthDot.className='sync-health-dot'+(blocked?' is-warn':'');
+ healthText.textContent=ax('보관 기록 · EA 마지막 수집 ','Archived records · last EA collection ')+stamp;
+ if(blocked)healthText.title=ax('EA 접근 제한 · 자동 수집 중단','EA access restricted · automatic collection suspended');
+ else healthText.title=ax('저장된 기록의 수집 시각이며 실시간 연결을 의미하지 않습니다.','Archive collection time, not a live connection.');
+}
+renderHealth(data.sync||{});
 async function checkFreshness({manual=false}={}){
  if(checking){
   if(manual)showCheckFeedback('이미 확인 중입니다. 저장된 기록을 조회하고 있습니다.','info');
@@ -410,6 +419,7 @@ async function checkFreshness({manual=false}={}){
   if(!response.ok)throw Error('HTTP '+response.status);
   const status=await response.json();
   if(!status||Number(status.clubId)!==331042||!status.revision)throw Error('status invalid');
+  renderHealth(status);
   if(!knownRevision){
    knownRevision=status.revision;
    if(manual)showCheckFeedback('저장된 기록을 확인했습니다.','ok');
