@@ -28,3 +28,11 @@ jobs:
           path: ${{ runner.temp }}/archive-audit.json
           retention-days: 7
           if-no-files-found: warn
+      - name: Create and verify compressed data backup
+        run: |
+          python tools/archive_backup.py backup "$RUNNER_TEMP/dfc-archive.zip" --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dfc-archive-backup
+          path: ${{ runner.temp }}/dfc-archive.zip
+          retention-days: 7
