@@ -32,17 +32,43 @@ export function prepareMatchDetails(dashboard, input) {
     }}
   }
   const used=new Set(), report=[];
+  const iso=v=>typeof v==="string"&&/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(v)&&Number.isFinite(Date.parse(v));
+  const instant=v=>typeof v==="number"?(v>1e12?v:v*1000):typeof v==="string"&&/^\d+$/.test(v)?instant(Number(v)):Date.parse(v);
+  const observed=Date.parse(input.observedAt);
   for(const patch of input.matches){
     check(isObj(patch)&&types.includes(patch.matchType)&&id(patch.matchId),"Invalid match identity");
     const k=key(patch);check(!used.has(k),"Duplicate input match: "+k);used.add(k);
-    const m=lookup.get(k);check(m,"Unmatched archive match: "+k);
+    let m=lookup.get(k);
+    let added=false;
+    check(!next.matches.some(x=>String(x.matchId)===String(patch.matchId)&&x.matchType!==patch.matchType),"Match ID used by another type: "+k);
+    if(!m){
+      check(input.allowNewMatches===true&&patch.matchIdentityVerified===true,"Unmatched archive match: "+k);
+      check(iso(patch.timestamp)&&Date.parse(patch.timestamp)<=observed,"New match requires verified actual timestamp: "+k);
+      check(id(patch.opponentId)&&String(patch.opponentId)!=="331042","Invalid opponent ID: "+k);
+      check(typeof patch.opponentName==="string"&&patch.opponentName.trim().length>0,"Missing opponent: "+k);
+      check(integer(patch.goals)&&integer(patch.goalsAgainst),"Invalid score: "+k);
+      check(patch.dnf===false,"New DNF or unknown completion requires separate review: "+k);
+      const result=patch.goals>patch.goalsAgainst?"win":patch.goals<patch.goalsAgainst?"loss":"draw";
+      check(patch.result===result,"Result/score mismatch: "+k);
+      // Reject probable duplicate legacy entries lacking stable IDs.
+      check(!next.matches.some(x=>!id(x.matchId)&&x.matchType===patch.matchType&&
+        String(x.opponentName).trim().toLowerCase()===patch.opponentName.trim().toLowerCase()&&
+        x.goals===patch.goals&&x.goalsAgainst===patch.goalsAgainst&&
+        (!x.timestamp||instant(x.timestamp)===Date.parse(patch.timestamp))),"Possible legacy duplicate: "+k);
+      m={matchId:String(patch.matchId),matchType:patch.matchType,clubId:331042,
+        opponentId:String(patch.opponentId),opponentName:patch.opponentName.trim(),
+        timestamp:new Date(patch.timestamp).toISOString(),goals:patch.goals,goalsAgainst:patch.goalsAgainst,
+        result,dnf:false,players:[],opponentPlayers:[]};
+      next.matches.push(m);lookup.set(k,m);added=true;
+    }
+    if(patch.opponentId!==undefined&&m.opponentId!=null)check(String(patch.opponentId)===String(m.opponentId),"Opponent ID conflict: "+k);
     check(typeof patch.opponentName==="string"&&patch.opponentName.trim().toLowerCase()===String(m.opponentName).trim().toLowerCase(),"Opponent mismatch: "+k);
     for(const field of ["goals","goalsAgainst"])check(integer(patch[field])&&patch[field]===m[field],"Score mismatch: "+k);
-    check(Array.isArray(patch.players)&&patch.players.length>0,"No explicit player details: "+k);
+    check(Array.isArray(patch.players)&&(patch.players.length>0||added||patch.matchIdentityVerified===true),"No explicit player details: "+k);
     check(patch.players.length<=11,"Too many players: "+k);
     if(patch.timestamp!==undefined){
       check(typeof patch.timestamp==="string"&&/T.*(?:Z|[+-]\d{2}:\d{2})$/.test(patch.timestamp)&&Number.isFinite(Date.parse(patch.timestamp))&&Date.parse(patch.timestamp)<=Date.parse(input.observedAt),"Invalid match timestamp: "+k);
-      check(!m.timestamp||Date.parse(m.timestamp)===Date.parse(patch.timestamp),"Timestamp conflict: "+k);
+      check(!m.timestamp||instant(m.timestamp)===Date.parse(patch.timestamp),"Timestamp conflict: "+k);
       if(!m.timestamp)m.timestamp=patch.timestamp;
     }
     m.players=m.players||[];const existing=new Map(m.players.map(p=>[String(p.playerId),p])), playersSeen=new Set();let fields=0;
@@ -68,7 +94,7 @@ export function prepareMatchDetails(dashboard, input) {
     m.detailProvenance=m.detailProvenance||[];
     const provenance={source:input.source,observedAt:input.observedAt,sourceUrl:provider.url,acquisition:input.acquisition};
     if(!m.detailProvenance.some(x=>JSON.stringify(x)===JSON.stringify(provenance)))m.detailProvenance.push(provenance);
-    report.push({match:k,players:patch.players.length,newFields:fields});
+    report.push({match:k,classification:added?"new-match":"existing-match",players:patch.players.length,newFields:fields});
   }
-  return {candidate:next,report:{mode:"review-only",matches:report,overallUnchanged:true,membersUnchanged:true,automaticPublication:false}};
+  return {candidate:next,report:{mode:"review-only",matches:report,newMatches:report.filter(x=>x.classification==="new-match").length,overallUnchanged:true,membersUnchanged:true,automaticPublication:false}};
 }
