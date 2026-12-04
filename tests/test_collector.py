@@ -298,6 +298,24 @@ class CollectorTests(unittest.TestCase):
                 "responseHeaders": {"retry-after": "10800", "x-request-id": "test-id-123"},
             })
 
+    def test_nested_http_denial_and_diagnostic_ids(self):
+        from collect import access_denied, error_diagnostics, transient_code
+        headers = Message()
+        headers["X-Akamai-Request-ID"] = "test-123.456"
+        headers["Set-Cookie"] = "never-log-this"
+        try:
+            try:
+                raise HTTPError("https://example.invalid", 403, "Forbidden", headers, None)
+            except HTTPError as inner:
+                raise RuntimeError("wrapped request failed") from inner
+        except RuntimeError as exc:
+            self.assertTrue(access_denied(exc))
+            self.assertIsNone(transient_code(exc))
+            self.assertEqual(error_diagnostics(exc), {
+                "type": "RuntimeError", "status": 403,
+                "responseHeaders": {"x-akamai-request-id": "test-123.456"},
+            })
+
     def test_possible_match_gap_full_window_without_overlap(self):
         kind = "leagueMatch"
         saved = [{"matchId": "1", "matchType": kind}]
