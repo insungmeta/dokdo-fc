@@ -11,7 +11,7 @@ const gk=p=>/^(goalkeeper|gk)$/i.test(String(p?.position||p?.favoritePosition||p
 const date=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})};
 const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
 const missing=m=>{if(!m.dnf)return false;const players=[...(m.players||[]),...(m.opponentPlayers||[])];return !players.length||players.every(p=>['shots','goals','assists','passesMade','passAttempts','interceptions','tacklesMade'].every(k=>!num(p[k]))&&(!num(p.rating)||num(p.rating)===6))};
-let data;try{const response=await fetch('./data/dashboard.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>새로고침하거나 자동 수집 상태를 확인해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
+let data;try{const response=await fetch('./data/dashboard.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
 const members=data.members.filter(m=>m&&m.name),matches=[...data.matches].filter(m=>m.matchId).sort((a,b)=>String(b.timestamp||'').localeCompare(String(a.timestamp||'')));
 const leagues=matches.filter(m=>m.matchType==='leagueMatch');
 const SUM=(arr,key)=>arr.reduce((s,p)=>s+num(p[key]),0);
@@ -328,12 +328,12 @@ if(rivals.length)h2h(rivals[0].key);
 leader('goals');
 const cards=document.querySelector('.cards-board');if(cards)cards.innerHTML=boards.cards.rows.slice(0,3).map(x=>'<div class="card-row"><div><div class="name">'+E(x[0])+'</div><div class="sub">보관된 경기 카드 기록</div></div><div class="card-count">'+E(x[2])+'</div></div>').join('')+'<div class="notice-ribbon"><b>집계 기준</b> · 보관 경기 카드만 표시 · 시즌 누적과 혼합하지 않음</div>';
 document.querySelector('.data-disclaimer').innerHTML=EN()
- ? '<strong>EA collected data · DOKDO FC</strong> '+(dv==='엘리트'?'Elite Division':dv.endsWith('부')?'Division '+E(dv.replace('부','')):'Division unverified')+' · Season player totals and archived defensive and head-to-head records. Only '+matches.length+' saved matches are used for head-to-head. Player-based passing and tackling stats may differ from full-team totals. Possession is unavailable. <button class="method-btn" type="button" id="methodBtn">Data Definitions</button> · <a href="./legacy.html#matches">Full Match Archive</a> · <a href="./legacy.html#board">Community Board</a>'
- : '<strong>EA 자동 수집 데이터 연동 · 운영 홈페이지</strong> 현재 '+E(dv)+' 리그, 선수 시즌 누적과 보관 경기 수비·상대전적을 집계합니다. 보관된 '+matches.length+'경기만 상대전적에 반영되며, 패스·태클 비교는 수집된 선수 기록이므로 팀 전체 공식 수치와 다를 수 있습니다. 볼 점유율은 원본이 없어 표시하지 않습니다. <button class="method-btn" type="button" id="methodBtn">데이터 표시 기준</button> · <a href="./legacy.html#matches">전체 경기 아카이브</a> · <a href="./legacy.html#board">게시판</a>';
+ ? '<strong>DOKDO FC match records</strong> '+(dv==='엘리트'?'Elite Division':dv.endsWith('부')?'Division '+E(dv.replace('부','')):'Division unverified')+' · Season player totals and archived defensive and head-to-head records. Only '+matches.length+' saved matches are used for head-to-head. Player-based passing and tackling stats may differ from full-team totals. Possession is unavailable. <button class="method-btn" type="button" id="methodBtn">Data Definitions</button> · <a href="./legacy.html#matches">Full Match Archive</a> · <a href="./legacy.html#board">Community Board</a>'
+ : '<strong>독도FC 경기 기록</strong> 현재 '+E(dv)+' 리그, 선수 시즌 누적과 보관 경기 수비·상대전적을 집계합니다. 보관된 '+matches.length+'경기만 상대전적에 반영되며, 패스·태클 비교는 수집된 선수 기록이므로 팀 전체 공식 수치와 다를 수 있습니다. 볼 점유율은 원본이 없어 표시하지 않습니다. <button class="method-btn" type="button" id="methodBtn">데이터 표시 기준</button> · <a href="./legacy.html#matches">전체 경기 아카이브</a> · <a href="./legacy.html#board">게시판</a>';
 document.querySelector('.h2h-foot').textContent=EN()?'Head-to-head uses opponent and match IDs and only '+matches.length+' archived matches.':'상대전적은 상대팀 ID와 경기 ID를 기준으로 계산하며 보관된 '+matches.length+'경기만 포함합니다.';
 document.querySelector('footer.foot').textContent='DOKDO FC · EA FC27 · FAN PROJECT / NOT AFFILIATED WITH EA';
 document.querySelector('.microtop .shell span:last-child').textContent='FC27 · LIVE TEAM DASHBOARD';
-document.querySelector('.live').innerHTML='<span class="demo">AUTO UPDATE</span> EA 자동 연동';
+document.querySelector('.live').textContent=ax('클럽 기록','Club records');
 /* Archived match and board links live in Team Trends tools; primary navigation stays at five items. */
 
 const nav=document.querySelector('.nav');
@@ -360,45 +360,12 @@ const bannerText=$('syncBannerText'),applyButton=$('syncApplyUpdate');
 let lastActivity=Date.now(),knownRevision=data.sync?.revision||null,checking=false;
 for(const event of ['pointerdown','keydown'])
  document.addEventListener(event,()=>{lastActivity=Date.now()},{passive:true});
-function formatSource(v, cadence=15){
- if(!v)return '미확인';
- const at=v.lastSuccess,valid=at&&!Number.isNaN(new Date(at).getTime()),age=valid?Date.now()-new Date(at).getTime():Infinity;
- if(v.state==='ok'&&age<(cadence+15)*60*1000)return '정상';
- if(v.state==='partial')return '일부 누락';
- if(v.state==='error'||v.state==='unavailable')return '조회 실패';
- if(age>=(cadence+15)*60*1000)return '갱신 지연';
- return '확인 중';
-}
-function renderHealth(status){
- const sources=status?.sources||{};
- const league=formatSource(sources.league,60),match=formatSource(sources.leagueMatch,15),members=formatSource(sources.members,30);
- const checked=status?.lastSuccess||data.sync?.lastSuccess;
- const stamped=checked?date(checked):'시각 미확인';
- const minutes=checked&&!Number.isNaN(new Date(checked).getTime())?Math.max(0,Math.floor((Date.now()-new Date(checked).getTime())/60000)):null;
- const delayed=minutes===null||minutes>=30;
- healthText.textContent=(delayed?'예약 실행 지연 · ':'')+'마지막 성공 '+stamped+(minutes===null?'':' · '+minutes+'분 전')+' · 리그 '+league+' · 경기 '+match+' · 선수 '+members;
- const warn=delayed||[league,match,members].some(x=>x!=='정상');
- healthDot.className='sync-health-dot '+(warn?'is-warn':'is-ok');
- if([league,match,members].includes('조회 실패'))healthDot.className='sync-health-dot is-error';
- const denied=!!status?.collectionPaused||Object.values(sources).some(s=>String(s?.error||'').includes('HTTP 403'));
- const retryAt=Date.parse(status?.retryNotBefore||'');
- const cooling=Number.isFinite(retryAt)&&Date.now()<retryAt;
- if(denied){
-  healthText.textContent=ax('EA 접근 제한 · 수집 중단 · 마지막 실제 성공 ','EA access denied · collection paused · last success ')+stamped;
-  healthDot.className='sync-health-dot is-error';
- }else if(cooling){
-  healthText.textContent=ax('EA 요청 대기 중','EA request cooldown')+' · '+String(status.retryReason||'')+' · '+ax('다음 요청 가능 시각 ','Earliest retry ')+fullDate(retryAt)+' · '+ax('마지막 성공 ','Last success ')+stamped;
-  healthDot.className='sync-health-dot is-warn';
- }
- healthText.title=ax('버튼은 GitHub에 저장된 기록만 확인합니다. EA 서버에 직접 요청하지 않습니다.','This button checks the published GitHub archive only, not EA.');
- return {denied,cooling,delayed:warn||denied||cooling};
-}
 function showCheckFeedback(message,state){
  syncFeedback.hidden=false;
  syncFeedback.textContent=message;
  syncFeedback.dataset.state=state||'info';
 }
-renderHealth(data.sync||{});
+healthText.textContent=ax('홈페이지 기록','Published records');
 async function checkFreshness({manual=false}={}){
  if(checking){
   if(manual)showCheckFeedback('이미 확인 중입니다. 저장된 기록을 조회하고 있습니다.','info');
@@ -415,13 +382,9 @@ async function checkFreshness({manual=false}={}){
   if(!response.ok)throw Error('HTTP '+response.status);
   const status=await response.json();
   if(!status||Number(status.clubId)!==331042||!status.revision)throw Error('status invalid');
-  const health=renderHealth(status);
-  const latest=status.lastSuccess||data.sync?.lastSuccess,stamp=latest?date(latest):'시각 미확인';
-  const collectorDelayed=health.delayed;
-  const healthFeedback=health.denied?'EA 접근 제한으로 수집 중단 중입니다. 마지막 성공 '+stamp:health.cooling?'EA 서버 요청 대기 중입니다. 마지막 성공 '+stamp:'자동 수집이 지연되거나 일부 실패했습니다. 마지막 성공 '+stamp;
   if(!knownRevision){
    knownRevision=status.revision;
-   if(manual)showCheckFeedback('확인 완료 · 저장된 기록을 읽었습니다. 마지막 자동 수집 '+stamp+' (EA 즉시 수집은 아닙니다).',collectorDelayed?'warn':'ok');
+   if(manual)showCheckFeedback('저장된 기록을 확인했습니다.','ok');
    return;
   }
   if(knownRevision!==status.revision){
@@ -431,10 +394,7 @@ async function checkFreshness({manual=false}={}){
    updateBanner.hidden=false;
    if(manual)showCheckFeedback('새 저장 기록이 있습니다. 아래의 ‘새 기록 적용’을 누르면 반영됩니다.','ok');
   }else if(manual){
-   showCheckFeedback(collectorDelayed
-     ?'확인 완료 · 저장된 기록은 동일합니다. '+healthFeedback
-     :'확인 완료 · 새로 저장된 기록은 없습니다. 마지막 자동 수집 '+stamp,
-     collectorDelayed?'warn':'ok');
+   showCheckFeedback('새로 저장된 기록이 없습니다.','ok');
   }
  }catch(err){
   healthText.textContent=ax('저장소 상태 확인 실패 · 화면의 마지막 수집 성공 ','Archive status unavailable · displayed last success ')+(data.sync?.lastSuccess?date(data.sync.lastSuccess):'—');
