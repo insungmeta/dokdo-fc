@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from urllib.error import HTTPError
 from email.message import Message
+from unittest.mock import patch
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -257,6 +258,26 @@ class CollectorTests(unittest.TestCase):
             api.get_json("clubs/info", params)
         self.assertEqual(len(api.calls), 6)
         self.assertEqual(len(Cached().calls), 0)
+
+    def test_real_client_two_match_views_one_mock_http_call(self):
+        from fc_clubs_api import FC27API
+        class Cached(MatchResponseCache, FC27API):
+            pass
+        payload = [{
+            "matchId": "202", "timestamp": 200,
+            "clubs": {str(CLUB_ID): {"goals": "2", "goalsAgainst": "1"},
+                      "99": {"goals": "1", "goalsAgainst": "2"}},
+            "players": {str(CLUB_ID): {"1": {"playername": "PLAYER", "goals": "2"}},
+                        "99": {"9": {"playername": "OPPONENT", "goals": "1"}}},
+        }]
+        with patch("fc_clubs_api.client.request_json", return_value=payload) as request:
+            api = Cached(output="records")
+            matches = api.get_club_matches(CLUB_ID, match_type="leagueMatch", count=10)
+            players = api.get_match_players(CLUB_ID, match_type="leagueMatch", count=10,
+                                            both_teams=True, include_events=True)
+            self.assertEqual(request.call_count, 1)
+            self.assertEqual(matches[0]["goals"], 2)
+            self.assertEqual(len(players), 2)
 
     def test_wrapped_http_headers_and_retry_after(self):
         from fc_clubs_api.exceptions import FC27HTTPError
