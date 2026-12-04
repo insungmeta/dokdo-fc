@@ -19,9 +19,9 @@ CLUB_ID = 331042
 PLATFORM = "common-gen5"
 MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
 MATCH_WINDOW = 10
-SOURCE_INTERVAL_MINUTES = {"club": 60, "overall": 60, "members": 30, "career": 30,
+SOURCE_INTERVAL_MINUTES = {"club": 60, "overall": 60, "members": 60, "career": 60,
                            "league": 60, "leagueAllTime": 60,
-                           **{kind: 15 for kind in MATCH_TYPES}}
+                           **{kind: 60 for kind in MATCH_TYPES}}
 OUT = Path(__file__).resolve().parent / "data" / "dashboard.json"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
