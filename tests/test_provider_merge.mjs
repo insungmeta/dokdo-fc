@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {prepareMatchDetails} from '../tools/provider_merge.mjs';
+const base=()=>({clubId:331042,platform:'common-gen5',overall:{gamesPlayed:482},members:[{name:'Example',goals:2}],matches:[{matchId:1,matchType:'leagueMatch',opponentName:'Example A',goals:1,goalsAgainst:0,players:[{playerId:123,name:'Example',goals:1}]},{matchId:2,matchType:'leagueMatch',opponentName:'Example B',goals:2,goalsAgainst:0,players:[],opponentPlayers:[]}]});
+const input=()=>({clubId:331042,platform:'common-gen5',source:'OurProClub',acquisition:'club-manager-submitted',statDefinitionsVerified:true,approvedForPublication:true,permissionReference:'synthetic-test',observedAt:'2026-01-01T00:00:00Z',matches:[{matchId:2,matchType:'leagueMatch',opponentName:'Example B',goals:2,goalsAgainst:0,players:[{playerId:123,name:'Example',goals:2,assists:0,shots:3,rating:8}]}]});
+test('fill known match while preserving source, totals, archive',()=>{const d=base(),x=input(),{candidate}=prepareMatchDetails(d,x);assert.equal(candidate.matches[1].players[0].goals,2);assert.deepEqual(candidate.overall,d.overall);assert.deepEqual(candidate.members,d.members);assert.deepEqual(d.matches[1].players,[]);assert.deepEqual(candidate.matches[0],d.matches[0]);assert.deepEqual(prepareMatchDetails(candidate,x).candidate,candidate)});
+for(const [name,edit] of [['score conflict',x=>x.matches[0].goals=9],['unknown identity',x=>x.matches[0].players[0].playerId=999],['missing review',x=>x.approvedForPublication=false],['duplicate match',x=>x.matches.push(x.matches[0])],['invalid rating',x=>x.matches[0].players[0].rating=12]])test(name,()=>{const x=input();edit(x);assert.throws(()=>prepareMatchDetails(base(),x))});
+test('reject conflicting existing statistic',()=>{const x=input(),{candidate}=prepareMatchDetails(base(),x);x.matches[0].players[0].goals=1;assert.throws(()=>prepareMatchDetails(candidate,x))});
+
+for(const source of ['FCClub.gg','ProClubsTracker','unknown','toString'])test('deny unapproved source '+source,()=>{const x=input();x.source=source;assert.throws(()=>prepareMatchDetails(base(),x))});
+test('deny automatic acquisition and unverified definitions',()=>{const x=input();x.acquisition='automatic';assert.throws(()=>prepareMatchDetails(base(),x));x.acquisition='club-manager-submitted';x.statDefinitionsVerified=false;assert.throws(()=>prepareMatchDetails(base(),x))});
+test('team-owned data passes review',()=>{const x=input();x.source='team-owned';assert.equal(prepareMatchDetails(base(),x).candidate.matches[1].detailProvenance[0].source,'team-owned')});
+test('reject missing match id even if opponent and score match',()=>{const x=input();delete x.matches[0].matchId;assert.throws(()=>prepareMatchDetails(base(),x))});
+test('reject new match until separately verified import is implemented',()=>{const x=input();x.matches[0].matchId=999;assert.throws(()=>prepareMatchDetails(base(),x))});
