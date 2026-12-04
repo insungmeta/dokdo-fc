@@ -27,8 +27,8 @@ on:
     # Daily archive-only maintenance remains available during suspension.
     - cron: '13 0 * * *'
     # Collection ticks require DFC_EA_AUTHORIZED=true and no persisted HTTP 403.
-    # Source intervals are enforced by collect.py: all sources 60 minutes.
-    - cron: '7 * * * *'
+    # collect.py enforces 30 min for club/overall and 360 min for all full sources.
+    - cron: '7,37 * * * *'
 permissions:
   actions: read
   contents: write

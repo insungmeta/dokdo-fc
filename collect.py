@@ -19,9 +19,11 @@ CLUB_ID = 331042
 PLATFORM = "common-gen5"
 MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
 MATCH_WINDOW = 10
-SOURCE_INTERVAL_MINUTES = {"club": 60, "overall": 60, "members": 60, "career": 60,
-                           "league": 60, "leagueAllTime": 60,
-                           **{kind: 60 for kind in MATCH_TYPES}}
+# Match FCClub.gg's published lightweight/full-refresh cadence.
+# Leaderboard and career schedules are conservatively grouped with full refreshes.
+SOURCE_INTERVAL_MINUTES = {"club": 30, "overall": 30, "members": 360, "career": 360,
+                           "league": 360, "leagueAllTime": 360,
+                           **{kind: 360 for kind in MATCH_TYPES}}
 OUT = Path(__file__).resolve().parent / "data" / "dashboard.json"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
