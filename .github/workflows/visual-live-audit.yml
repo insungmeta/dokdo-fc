@@ -1,0 +1,39 @@
+name: Verify live infographics and audit advanced field coverage
+on:
+  push:
+    branches: ['diagnostic/visual-live-advanced-audit-20261207']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public deployed assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['infographics-v1.js?v=20261207-visual','infographics-v1.css?v=20261207-visual']),('infographics-v1.js',['function goalFlow','function profileRates','function matchPairs']),('mobile-app-v8.js',['dfcVisualFlow','goalFlow']),('live-dashboard-v7.js',['V.matchPairs','V.positionMix']),('journey-v1.js',['V.profileRates','iv-achievements'])]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  body=r.read().decode('utf-8')
+                  assert r.status==200 and all(m in body for m in markers),path
+                  print('PUBLIC_VISUAL_OK',path,r.status)
+          PY
+      - name: Inspect actual saved field availability without EA or third-party requests
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,collections
+          from pathlib import Path
+          d=json.loads(Path('data/dashboard.json').read_text())
+          h=json.loads(Path('data/history.json').read_text())
+          rows=[p for m in d.get('matches',[]) for p in (m.get('players') or [])+(m.get('opponentPlayers') or [])]
+          own=[p for m in d.get('matches',[]) for p in m.get('players') or []]
+          fields=collections.Counter(k for p in rows for k,v in p.items() if v is not None and v!='')
+          ownfields=collections.Counter(k for p in own for k,v in p.items() if v is not None and v!='')
+          oldrows=[p for c in h.get('changes',[]) for m in c.get('matches',[]) for p in (m.get('players') or [])+(m.get('opponentPlayers') or [])]
+          oldfields=collections.Counter(k for p in oldrows for k,v in p.items() if v is not None and v!='')
+          print('FIELD_COUNTS',json.dumps({'total_rows':len(rows),'own_rows':len(own),'fields':dict(sorted(fields.items())),'own_fields':dict(sorted(ownfields.items())),'history_rows':len(oldrows),'history_fields':dict(sorted(oldfields.items()))},ensure_ascii=False))
+          print('MATCH_FIELDS',json.dumps(dict(sorted(collections.Counter(k for m in d['matches'] for k,v in m.items() if v is not None and v!='').items()))))
+          PY
