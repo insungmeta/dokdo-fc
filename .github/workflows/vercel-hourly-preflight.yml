@@ -12,36 +12,42 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preflight:
-    # Scheduled invocations stay off until both providers' usage terms are confirmed.
-    if: ${{ github.event_name != 'schedule' || vars.DFC_VERCEL_HOURLY_APPROVED == 'true' }}
+    # This is a fixture-only test, never a live collector. Scheduled runs
+    # remain disabled until separately reviewed and enabled.
+    if: ${{ github.ref == 'refs/heads/integration/vercel-hourly-preflight' && (github.event_name != 'schedule' || vars.DFC_VERCEL_HOURLY_APPROVED == 'true') }}
+    permissions:
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Verify read-only Vercel fixture processing once
-        env:
-          DFC_PREVIEW_URL: https://dokdo-fc-connection-test-9dmq4p93l-insungmeta-6534.vercel.app/api/hourly
-          DFC_VERCEL_AUTH: ${{ secrets.DFC_VERCEL_PREVIEW_AUTH }}
+      - name: Verify read-only Vercel fixture using short-lived GitHub identity
         run: |
-          set -euo pipefail
-          if [[ -z "$DFC_VERCEL_AUTH" ]]; then
-            echo '::notice::Vercel automation credential not configured; no request made.'
-            exit 0
-          fi
-          body="$(mktemp)"
-          trap 'rm -f "$body"' EXIT
-          code="$(curl --silent --show-error --connect-timeout 8 --max-time 15 --output "$body" --write-out '%{http_code}' --header "x-vercel-protection-bypass: $DFC_VERCEL_AUTH" "$DFC_PREVIEW_URL")"
-          echo "Vercel HTTP $code"
-          test "$code" = 200
-          python - "$body" <<'PY'
-          import json, sys
+          python - <<'PY'
+          import os, json, urllib.request, urllib.error
           from datetime import datetime, timezone
-          with open(sys.argv[1]) as f:
-              d = json.load(f)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          token_req = urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"], headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          with client.open(token_req, timeout=10) as r:
+              token=json.load(r)["value"]
+          print("Short-lived GitHub OIDC identity issued.")
+          url="https://dokdo-fc-connection-test-9dmq4p93l-insungmeta-6534.vercel.app/api/hourly"
+          req=urllib.request.Request(url, headers={"x-vercel-trusted-oidc-idp-token": token})
+          try:
+              with client.open(req, timeout=15) as r:
+                  print("Vercel HTTP", r.status)
+                  assert r.status == 200
+                  d=json.load(r)
+          except urllib.error.HTTPError as e:
+              print("Vercel HTTP", e.code)
+              raise SystemExit(1)
           assert d["clubId"] == 331042
           assert d["mode"] == "fixture-only" and d["intervalMinutes"] == 60
           assert d["eaRequests"] == d["archiveWrites"] == 0 and d["liveCollection"] is False
           assert d["fixture"] == {"submitted": 3, "newUnique": 1, "duplicates": 2}
-          stamp = datetime.fromisoformat(d["checkedAt"].replace("Z", "+00:00"))
+          stamp=datetime.fromisoformat(d["checkedAt"].replace("Z", "+00:00"))
           assert abs((datetime.now(timezone.utc)-stamp).total_seconds()) < 300
           print("Bridge verified: fixture-only; duplicate checks passed; no live EA requests or archive writes.")
           PY
