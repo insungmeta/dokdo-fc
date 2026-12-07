@@ -353450,6 +353450,171 @@
           ]
         }
       ]
+    },
+    {
+      "at": "2026-12-07T02:45:03.504Z",
+      "kind": "provider-data-change",
+      "source": "EA Clubs (unofficial manual observation)",
+      "overall": {
+        "clubId": 331042,
+        "gamesPlayed": 529,
+        "wins": 197,
+        "ties": 108,
+        "losses": 224,
+        "goals": 698,
+        "goalsAgainst": 786,
+        "skillRating": 1482,
+        "winStreak": 2,
+        "unbeatenStreak": 2,
+        "promotions": 16,
+        "relegations": 13,
+        "bestDivision": 3,
+        "reputationTier": 1,
+        "worldRank": 73025,
+        "rankedClubs": 489489
+      },
+      "league": {
+        "clubId": 331042,
+        "clubName": "DOKDO FC",
+        "currentDivision": 5,
+        "bestDivision": 4,
+        "gamesPlayed": 367,
+        "wins": 140,
+        "ties": 74,
+        "losses": 153,
+        "goals": 472,
+        "goalsAgainst": 512,
+        "cleanSheets": 124,
+        "points": 187,
+        "promotions": 12,
+        "relegations": 9,
+        "reputationTier": 2,
+        "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l243.png"
+      },
+      "aggregateProvenance": {
+        "memberTotals:ririxid": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:eden0420_pc": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:k_playaz": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:jjang222": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:dokdo4866": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:lotto_kor": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:ehztl23": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:noblecell9822": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:dududada3472": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:damiverpool": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:yj8984": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:krseunghoon": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "overall": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:45:03.504Z",
+          "observedAt": "2026-12-07T02:45:03.504Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "gamesPlayed",
+            "wins",
+            "ties",
+            "losses",
+            "goals",
+            "goalsAgainst",
+            "skillRating",
+            "promotions",
+            "relegations",
+            "bestDivision"
+          ]
+        },
+        "rating": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:45:03.504Z",
+          "observedAt": "2026-12-07T02:45:03.504Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "skillRating"
+          ]
+        },
+        "division": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:43:40.996Z",
+          "observedAt": "2026-12-07T02:43:40.996Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "currentDivision",
+            "bestDivision"
+          ]
+        }
+      },
+      "ratingAsOf": "2026-12-07T02:45:03.504Z"
     }
   ]
 }

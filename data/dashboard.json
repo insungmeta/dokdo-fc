@@ -13,17 +13,17 @@
   },
   "overall": {
     "clubId": 331042,
-    "gamesPlayed": 482,
-    "wins": 181,
-    "ties": 100,
-    "losses": 201,
-    "goals": 625,
-    "goalsAgainst": 705,
-    "skillRating": 1594,
+    "gamesPlayed": 529,
+    "wins": 197,
+    "ties": 108,
+    "losses": 224,
+    "goals": 698,
+    "goalsAgainst": 786,
+    "skillRating": 1482,
     "winStreak": 2,
     "unbeatenStreak": 2,
-    "promotions": 14,
-    "relegations": 11,
+    "promotions": 16,
+    "relegations": 13,
     "bestDivision": 3,
     "reputationTier": 1,
     "worldRank": 73025,
@@ -309184,14 +309184,14 @@
         "error": "EA answered with HTTP 403 for https://proclubs.ea.com/api/fc/clubs/matches?platform=common-gen5&clubIds=331042&matchType=playoffMatch&maxResultCount=10"
       }
     },
-    "revision": "3e059479cdc5abd5"
+    "revision": "8117107185167a50"
   },
   "archiveVersion": 1,
   "league": {
     "clubId": 331042,
     "clubName": "DOKDO FC",
-    "currentDivision": 6,
-    "bestDivision": 3,
+    "currentDivision": 5,
+    "bestDivision": 4,
     "gamesPlayed": 367,
     "wins": 140,
     "ties": 74,
@@ -309224,11 +309224,11 @@
     "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l243.png"
   },
   "ratingTrend": {
-    "current": 1594,
+    "current": 1482,
     "baseline": 1540,
-    "delta": 54,
-    "period": "previous",
-    "baselineAt": "2026-11-28T04:32:53.237101+00:00"
+    "delta": -58,
+    "period": "7d",
+    "baselineAt": "2026-11-27T18:20:41.750982+00:00"
   },
   "publicVerification": {
     "source": "https://fcclub.gg/en/clubs/331042",
@@ -309318,6 +309318,43 @@
       "asOf": "2026-12-07T02:25:13.115Z",
       "observedAt": "2026-12-07T02:25:13.115Z",
       "acquisition": "one-time observation; automatic collection unchanged"
+    },
+    "overall": {
+      "source": "EA Clubs (unofficial manual observation)",
+      "asOf": "2026-12-07T02:45:03.504Z",
+      "observedAt": "2026-12-07T02:45:03.504Z",
+      "acquisition": "one-time observation",
+      "fields": [
+        "gamesPlayed",
+        "wins",
+        "ties",
+        "losses",
+        "goals",
+        "goalsAgainst",
+        "skillRating",
+        "promotions",
+        "relegations",
+        "bestDivision"
+      ]
+    },
+    "rating": {
+      "source": "EA Clubs (unofficial manual observation)",
+      "asOf": "2026-12-07T02:45:03.504Z",
+      "observedAt": "2026-12-07T02:45:03.504Z",
+      "acquisition": "one-time observation",
+      "fields": [
+        "skillRating"
+      ]
+    },
+    "division": {
+      "source": "EA Clubs (unofficial manual observation)",
+      "asOf": "2026-12-07T02:43:40.996Z",
+      "observedAt": "2026-12-07T02:43:40.996Z",
+      "acquisition": "one-time observation",
+      "fields": [
+        "currentDivision",
+        "bestDivision"
+      ]
     }
   },
   "manualMemberObservation": {
@@ -309331,5 +309368,13 @@
     "source": "EA Clubs (unofficial manual observation)",
     "added": 10,
     "scope": "latest league matches; missing fields not inferred"
+  },
+  "manualClubObservation": {
+    "asOf": "2026-12-07T02:45:03.504Z",
+    "divisionAsOf": "2026-12-07T02:43:40.996Z",
+    "source": "EA Clubs (unofficial manual observation)",
+    "seasonGamesObserved": 62,
+    "seasonWdlUpdated": false,
+    "scope": "overall totals, rating, current and season best division"
   }
 }
