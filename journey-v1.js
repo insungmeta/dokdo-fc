@@ -64,7 +64,7 @@ function init(){
   const achievements=[['gamesPlayed',100],['gamesPlayed',250],['gamesPlayed',500],['goals',50],['goals',100],['goals',250],['assists',25],['assists',50],['assists',100],['manOfTheMatch',10],['manOfTheMatch',25],['cleanSheetsGK',5]].filter(([k,n])=>values[k]!==null&&values[k]>=n);
   if(achievements.length)personal+='<h4>'+tr('달성한 업적','Milestones reached')+'</h4><div class="iv-achievements">'+achievements.map(([k,n])=>'<span>'+E(labels[k]+' '+n)+' ✓</span>').join('')+'</div>';
   if(rr.some(x=>v(x.p.goals)>=3))personal+='<p class="dj-achieve">'+tr('기록 업적 · 보관 경기 해트트릭 달성','Archive achievement · recorded hat-trick')+'</p>';
-  $('djPersonal').innerHTML=personal+best;
+  $('djPersonal').innerHTML=personal+best+(V?V.advancedPanel(rr,tr('상세 기록','Detailed archive')):'');
   if(other&&nm(other)!==nm(p)){
     const ar=rows(p,ms),br=rows(other,ms),common=paired(ms,identity(p,ms),identity(other,ms)),tm=team(common);
     const ca=cumulative(p),cb=cumulative(other),metric=(x,k)=>({value:x[k],n:null}),cmp=[[tr('누적 출전','Cumulative apps'),'apps',0],[tr('누적 득점','Cumulative goals'),'goals',0],[tr('누적 도움','Cumulative assists'),'assists',0],[tr('경기당 득점','Goals/game'),'goalsPerGame',2],[tr('경기당 도움','Assists/game'),'assistsPerGame',2],[tr('패스 성공률 (%)','Pass accuracy (%)'),'passRate',1],[tr('태클 성공률 (%)','Tackle success (%)'),'tackleRate',1]].map(([l,k,d])=>[l,metric(ca,k),metric(cb,k),d]);

@@ -18,5 +18,44 @@ function metric(rows,keys){const xs=rows.map(p=>{for(const k of keys){const x=n(
 function passRate(rows){let a=0,b=0;for(const p of rows){const x=metric([p],['passesMade','passesCompleted']),y=n(p.passAttempts);if(x===null||y===null||x>y)return null;a+=x;b+=y}return b>0?100*a/b:null}
 function matchPairs(a,b){return [[tr('슈팅','Shots'),metric(a,['shots']),metric(b,['shots'])],[tr('유효슈팅','On target'),metric(a,['shotsOnTarget']),metric(b,['shotsOnTarget'])],[tr('패스 성공','Completed passes'),metric(a,['passesMade','passesCompleted']),metric(b,['passesMade','passesCompleted'])],[tr('태클 성공','Tackles won'),metric(a,['tacklesMade','tacklesWon']),metric(b,['tacklesMade','tacklesWon'])],[tr('인터셉트','Interceptions'),metric(a,['interceptions']),metric(b,['interceptions'])]]}
 function profileRates(p){return rateRows([[tr('패스 성공률','Pass accuracy'),p.passSuccessRate],[tr('슈팅 성공률','Shot success'),p.shotSuccessRate],[tr('태클 성공률','Tackle success'),p.tackleSuccessRate],[tr('승률','Win rate'),p.winRate]])}
-const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
+
+/* Advanced event counts already preserved in the club archive. Do not interpret
+   directional aggregates as tracking coordinates, possession time or pass maps. */
+const count=x=>{const y=n(x);return y!==null&&Number.isSafeInteger(y)?y:null};
+const groups={direction:['Forward','Sideways','Backward','DirectionUnknown'],length:['Short','Medium','Long','Cross','LengthUnknown']};
+function partition(rows,kind){
+ const fields=groups[kind];if(!fields)return null;
+ const out={ok:0,total:rows.length,completed:fields.map(()=>0),failed:fields.map(()=>0),matches:new Set()};
+ for(const entry of rows){const p=entry.p||entry,ok=fields.map(k=>count(p['passesCompleted'+k])),fail=fields.map(k=>count(p['passesFailed'+k])),a=count(p.passesCompleted),b=count(p.passesFailed);
+  if([...ok,...fail,a,b].some(x=>x===null)||ok.reduce((s,x)=>s+x,0)!==a||fail.reduce((s,x)=>s+x,0)!==b)continue;
+  out.ok++;const mid=entry.m?.matchId||p.matchId;if(mid)out.matches.add(String(mid));for(let i=0;i<fields.length;i++){out.completed[i]+=ok[i];out.failed[i]+=fail[i]}
+ }
+ return {...out,matches:out.matches.size};
+}
+function zoneCounts(rows){const zones=['DefensiveThird','MiddleThird','AttackingThird'],out={ok:0,total:rows.length,won:[0,0,0],lost:[0,0,0],matches:new Set()};
+ for(const entry of rows){const p=entry.p||entry,w=zones.map(k=>count(p['possessionWon'+k])),l=zones.map(k=>count(p['possessionLost'+k]));if([...w,...l].some(x=>x===null))continue;out.ok++;const mid=entry.m?.matchId||p.matchId;if(mid)out.matches.add(String(mid));for(let i=0;i<3;i++){out.won[i]+=w[i];out.lost[i]+=l[i]}}
+ return {...out,matches:out.matches.size};
+}
+function eventSummary(rows,key){let total=0,ok=0;const ids=new Set();for(const entry of rows){const p=entry.p||entry,x=count(p[key]);if(x===null)continue;ok++;total+=x;const mid=entry.m?.matchId||p.matchId;if(mid)ids.add(String(mid))}return {value:ok?total:null,ok,totalRows:rows.length,matches:ids.size}}
+const eligiblePlayer=p=>p&&Number.isSafeInteger(Number(p.playerId))&&Number(p.playerId)>0&&String(p.name||p.playerName||'').trim()&&!/^(AI|CPU|COM|BOT|VIRTUAL PRO AI|\d+)$/i.test(String(p.name||p.playerName||'').trim());
+function advancedRows(data){return matches(data,Number.MAX_SAFE_INTEGER).flatMap(m=>{const seen=new Set(),out=[];for(const p of m.players||[]){if(!eligiblePlayer(p)||seen.has(String(p.playerId)))continue;if(p.clubId!=null&&String(p.clubId)!==String(data.clubId))continue;seen.add(String(p.playerId));out.push({m,p})}return out})}
+const sample=s=>'<p class="iv-foot">'+tr('유효 선수·경기 기록 ','Valid player-match rows ')+s.ok+' / '+s.total+(s.matches?' · '+s.matches+tr('경기',' matches'):'')+'</p>';
+function passPanel(s,kind){
+ const labels=kind==='direction'?[tr('전진','Forward'),tr('횡','Sideways'),tr('후방','Backward'),tr('방향 미확인','Unknown direction')]:[tr('짧은 패스','Short'),tr('중거리','Medium'),tr('롱패스','Long'),tr('크로스','Cross'),tr('거리 미확인','Unknown length')];
+ if(!s?.ok)return '<p class="iv-foot">'+tr('유효한 세부 패스 분류 미수집','Valid detailed pass categories unavailable')+'</p>';
+ const all=s.completed.reduce((a,b)=>a+b,0)+s.failed.reduce((a,b)=>a+b,0);
+ const max=Math.max(1,...s.completed.map((v,i)=>v+s.failed[i]));
+ return '<div class="iv-legend"><span><i></i>'+tr('성공','Completed')+'</span><span><i class="iv-red"></i>'+tr('실패','Failed')+'</span><span>'+tr('분류 합계','Classified total')+' <b>'+all+'</b></span></div><div class="iv-pass-stack">'+labels.map((l,i)=>{const a=s.completed[i],b=s.failed[i],t=a+b;return '<div class="iv-pass-row"><div><span>'+esc(l)+'</span><b>'+a+' / '+t+' · '+(t?show(a/t*100,1)+'%':'—')+'</b></div><div class="iv-pass-track" role="img" aria-label="'+esc(l+': '+a+'/'+t)+'"><i style="width:'+100*a/max+'%"></i><i class="iv-fail" style="width:'+100*b/max+'%"></i></div></div>'}).join('')+'</div>'+sample(s)
+}
+function zonePanel(s){if(!s.ok)return '<p class="iv-foot">'+tr('지역별 소유권 기록 미수집','Zone event counts unavailable')+'</p>';return '<div class="iv-pitch" role="group" aria-label="'+tr('지역별 소유권 획득 및 상실','Possession won and lost by third')+'">'+[tr('수비 지역','Defensive'),tr('중앙 지역','Middle'),tr('공격 지역','Attacking')].map((l,i)=>'<div><small>'+esc(l)+'</small><strong>+'+s.won[i]+'</strong><b>−'+s.lost[i]+'</b></div>').join('')+'</div><div class="iv-legend"><span><i></i>'+tr('획득','Won')+'</span><span><i class="iv-red"></i>'+tr('상실','Lost')+'</span><span>'+tr('공격 방향 →','Attack direction →')+'</span></div>'+sample(s)+'<p class="iv-foot">'+tr('이벤트 횟수 · 볼 점유율이나 실제 이동 경로가 아닙니다.','Event counts, not possession time or tracking coordinates.')+'</p>'}
+function advancedPanel(rows,scope,open=false,other=null){
+ const d=partition(rows,'direction'),l=partition(rows,'length'),z=zoneCounts(rows);
+ const specs=[[tr('스루패스','Through balls'),'throughPasses'],[tr('2차 도움','Second assists'),'secondAssists'],[tr('드리블 성공','Dribbles completed'),'dribblesCompleted'],[tr('수비 공중볼 승리','Defensive aerial wins'),'aerialDuelsWonDefending'],[tr('공격 공중볼 승리','Attacking aerial wins'),'aerialDuelsWonAttacking'],[tr('박스 안 유효슈팅','On target inside box'),'shotsOnTargetInsideBox'],[tr('박스 밖 유효슈팅','On target outside box'),'shotsOnTargetOutsideBox'],[tr('인터셉트','Interceptions'),'interceptions']];
+ const events=specs.map(([name,key])=>[name,eventSummary(rows,key)]).filter(([,s])=>s.ok>0);
+ if(!d.ok&&!l.ok&&!z.ok&&!events.length)return '<p class="iv-foot iv-advanced-empty" translate="no">'+tr('고급 경기 이벤트 미수집 · 누적 기록과 별개입니다.','Advanced match events unavailable; separate from cumulative totals.')+'</p>';
+ const opponent=other?partition(other,'direction'):null,compare=opponent?.ok&&d.ok?'<h4>'+tr('상대팀 패스 방향 비교','Opponent pass direction comparison')+'</h4>'+pairs([[tr('전진 패스 시도','Forward attempts'),d.completed[0]+d.failed[0],opponent.completed[0]+opponent.failed[0]],[tr('횡 패스 시도','Sideways attempts'),d.completed[1]+d.failed[1],opponent.completed[1]+opponent.failed[1]],[tr('후방 패스 시도','Backward attempts'),d.completed[2]+d.failed[2],opponent.completed[2]+opponent.failed[2]]])+'<p class="iv-foot">'+tr('유효 표본: DFC ','Valid rows: DFC ')+d.ok+'/'+d.total+' · '+tr('상대 ','Opponent ')+opponent.ok+'/'+opponent.total+'</p>':'';
+ return '<details class="iv-advanced" translate="no"'+(open?' open':'')+'><summary><span><small>PLAY / ANALYSIS</small><strong>'+tr('플레이 분석','Play analysis')+'</strong></span><span class="iv-advanced-scope">'+esc(scope)+'</span></summary><div class="iv-advanced-body"><p class="iv-foot">'+tr('보관 이벤트 기록만 사용 · 분류 합계가 맞지 않는 행은 제외 · AI 및 미수집 경기 제외','Archived events only · inconsistent pass partitions excluded · AI and unavailable games excluded')+'</p><h4>'+tr('패스 방향','Pass direction')+'</h4>'+passPanel(d,'direction')+'<h4>'+tr('패스 거리·유형','Pass length / type')+'</h4>'+passPanel(l,'length')+compare+'<h4>'+tr('지역별 볼 획득·상실','Ball recoveries / losses by third')+'</h4>'+zonePanel(z)+(events.length?'<h4>'+tr('세부 플레이 기록','Detailed play events')+'</h4><div class="iv-event-grid">'+events.map(([label,s])=>'<div><small>'+esc(label)+'</small><b>'+s.value+'</b><small>'+tr('유효 기록 ','Valid rows ')+s.ok+'/'+s.totalRows+'</small></div>').join('')+'</div>':'')+'<p class="iv-foot">'+tr('이벤트 명칭은 비공식 데이터 해석이며 전체 누적과 다릅니다. 출처와 표본 범위를 확인해 주세요.','Event labels are unofficial interpretations; not full-career totals. Review sources and coverage.')+' <a href="./legal.html'+(en()?'?lang=en':'')+'">'+tr('권리·데이터 안내','Rights & data')+'</a></p></div></details>';
+}
+
+const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates,partition,zoneCounts,eventSummary,advancedRows,advancedPanel};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
 })(typeof window!=='undefined'?window:globalThis);

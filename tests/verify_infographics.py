@@ -21,6 +21,8 @@ try:
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#djPersonal .iv-rates')))
         assert '439' in driver.find_element(By.ID,'djPersonal').text
         assert '76%' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-rates').text
+        assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-advanced')
+        assert not driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-advanced').get_attribute('open')
         driver.get(base+'#matches')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#matchList [data-game]')))
         driver.execute_script("document.querySelector('#matchList [data-game]').click()")
@@ -30,6 +32,7 @@ try:
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#h2hLine .iv-segments')))
         driver.get(base+'#more')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#teamPeriodBody .iv-pairs')))
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcAdvancedTeam .iv-advanced summary')))
         print('VISUAL_BROWSER_OK',lang,width)
 finally:
     driver.quit()
