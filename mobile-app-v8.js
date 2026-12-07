@@ -14,7 +14,7 @@ home.insertBefore(banner,hero);
 const journeyLink=document.createElement('a');
 journeyLink.className='dj-home-link';journeyLink.href='#dokdoJourney';journeyLink.setAttribute('translate','no');
 const journeyEnglish=new URLSearchParams(location.search).get('lang')==='en';
-journeyLink.innerHTML='<span><small>DOKDO RECORD LAB</small><strong>'+(journeyEnglish?'My progress & achievements':'나의 성장 기록실')+'</strong><span>'+(journeyEnglish?'Progress · milestones · player comparison':'성장 기록 · 업적 · 선수 비교')+'</span></span><b aria-hidden="true">↗</b>';
+journeyLink.innerHTML='<span><small>DOKDO FC</small><strong>'+(journeyEnglish?'MY CAREER':'마이커리어')+'</strong><span>'+(journeyEnglish?'Career records · milestones · player comparison':'커리어 기록 · 업적 · 선수 비교')+'</span></span><b aria-hidden="true">↗</b>';
 const journeyPick=document.createElement('div');journeyPick.className='dj-home-picker';journeyPick.setAttribute('translate','no');journeyPick.innerHTML='<label for="djHomePlayer">'+(journeyEnglish?'Select my player':'내 선수 선택')+'</label><select id="djHomePlayer" disabled><option>'+(journeyEnglish?'Loading players…':'선수 불러오는 중…')+'</option></select>';banner.after(journeyPick,journeyLink);
 const snapshots=$('#ea-manual-home');if(snapshots)home.insertBefore(snapshots,hero);
 const board=document.createElement('div');board.className='dfc-match-board';
@@ -163,7 +163,7 @@ if(squadHeading&&squadStars&&squadStats&&squadNotes){
  '<div id="rosterList" class="roster-list" aria-live="polite"></div><div class="roster-bottom"><span id="rosterVisible">기록을 불러오는 중</span><button id="rosterShowAll" type="button" hidden>나머지 선수 모두 보기</button></div>'+
  '<p class="roster-footnote">출전·득점·도움·평점·MVP는 수집된 EA 선수 기록입니다. 출전 기록 0은 비활동 또는 탈퇴를 의미하지 않습니다. <a href="./legacy.html#players">전체 통계 표 ↗</a></p>';
  const journey=$('#dokdoJourney'),journeyView=document.createElement('div');journeyView.id='squadJourneyView';journeyView.hidden=true;
- if(journey){journeyView.append(journey);const btn=document.createElement('button');btn.type='button';btn.dataset.squadView='journey';btn.setAttribute('aria-pressed','false');btn.setAttribute('translate','no');btn.textContent=journeyEnglish?'Record Lab':'성장 기록실';switcher.append(btn)}
+ if(journey){journeyView.append(journey);const btn=document.createElement('button');btn.type='button';btn.dataset.squadView='journey';btn.setAttribute('aria-pressed','false');btn.setAttribute('translate','no');btn.textContent=journeyEnglish?'MY CAREER':'마이커리어';switcher.append(btn)}
  squadHeading.after(switcher,ranking,roster,journeyView);
  const rosterSearch=roster.querySelector('#rosterSearch');
  const rosterPosition=roster.querySelector('#rosterPosition');

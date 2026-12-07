@@ -17,6 +17,8 @@ try:
         w.until(lambda d:d.current_url.endswith('#dokdoJourney'))
         w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
         assert driver.find_element(By.CSS_SELECTOR,'[data-squad-view="journey"]').get_attribute('aria-pressed')=='true'
+        assert driver.find_element(By.CSS_SELECTOR,'[data-squad-view="journey"]').text==('마이커리어' if lang=='ko' else 'MY CAREER')
+        assert driver.find_element(By.CSS_SELECTOR,'#dokdoJourney h3').text==('마이커리어' if lang=='ko' else 'MY CAREER')
         assert Select(driver.find_element(By.ID,'djPlayer')).first_selected_option.get_attribute('value')
         driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#dokdoJourney')
         w=WebDriverWait(driver,30)
