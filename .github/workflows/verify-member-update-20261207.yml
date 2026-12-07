@@ -1,0 +1,39 @@
+name: Verify published DOKDO FC member update
+on:
+  push:
+    branches: [diagnostic/archive-after-member-update-20261207]
+    paths: ['.github/workflows/verify-member-update-20261207.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline archive integrity audit and verify published status
+        run: |
+          set -euo pipefail
+          python tools/audit_archive.py --strict > "$RUNNER_TEMP/audit.json"
+          python - "$RUNNER_TEMP/audit.json" <<'PY'
+          import json,sys,urllib.request
+          a=json.load(open(sys.argv[1]))
+          d=json.load(open('data/dashboard.json'))
+          s=json.load(open('data/status.json'))
+          m=next(x for x in d['members'] if x['name']=='dududada3472')
+          assert (m['gamesPlayed'],m['goals'],m['assists'])==(439,244,73)
+          assert s['revision']==d['sync']['revision']=='63beee30b34238b3'
+          assert a['matchCount']==263 and a['historyEntries']==183
+          print('ARCHIVE_AUDIT',json.dumps({k:a[k] for k in ['integrityIssues','matchCount','historyEntries','memberCount','overallGamesPlayed','overallWdlConsistent','byType','currentDivisionRaw','skillRating']}))
+          print('MATCH_DETAIL_GAPS',len(a['detailGaps']))
+          print('MANUAL_MEMBER_UPDATE',s['manualMemberObservation'])
+          url='https://insungmeta.github.io/dokdo-fc/data/status.json'
+          with urllib.request.urlopen(url,timeout=15) as response:
+              live=json.load(response)
+              assert response.status==200
+          assert live['revision']==s['revision']
+          assert live['manualMemberObservation']==s['manualMemberObservation']
+          print('PUBLIC_SITE_STATUS_VERIFIED',live['revision'])
+          PY
