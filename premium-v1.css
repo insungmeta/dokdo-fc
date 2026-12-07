@@ -1,0 +1,79 @@
+
+/* DOKDO FC — unified visual system. Original local-only styling, no new dependencies. */
+:root{--dfc-premium:1;--dfc-ink:#eef3f8;--dfc-sub:#aabccc;--dfc-muted:#90a5b7;--dfc-surface:#101e2c;--dfc-deep:#091521;--dfc-border:#2b4052;--dfc-accent:#c5ef58;--dfc-blue:#65c5de;--dfc-ui-bg:#091521;--dfc-ui-panel:#101e2c;--dfc-ui-edge:#2b4052;--dfc-ui-lime:#c5ef58;--dfc-ui-text:#eef3f8;--dfc-ui-muted:#aabccc;--lime:#c5ef58;--panel:#101e2c;--line:#2b4052}
+body{background:#091521!important;color:var(--dfc-ink);font-family:'Pretendard','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;line-height:1.55;letter-spacing:-.015em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body .header{background:#0b1825f5!important;border-color:var(--dfc-border)!important;box-shadow:none!important}
+body .microtop{background:var(--dfc-accent)!important;color:#14241a!important;letter-spacing:1.5px}
+body .brand h1{font-family:inherit!important;font-weight:900!important;letter-spacing:-.045em!important}
+body .app-screen .panel,body .app-screen .star,body .app-screen .roster-panel,body .app-screen .tl-box,body #app-home .dfc-board-card{background:var(--dfc-surface)!important;border:1px solid var(--dfc-border)!important;border-radius:14px!important;box-shadow:0 4px 16px #00000014!important}
+body #app-home .dfc-board-card{padding:17px!important}
+body #app-home .dfc-photo-banner{border-radius:14px!important;border:1px solid var(--dfc-border)!important;box-shadow:inset 0 -25px 48px #06111e55!important}
+body #app-home .dfc-photo-banner:before{opacity:.22}
+body #app-home .dfc-banner-title strong{font-family:inherit!important;letter-spacing:-.04em!important;font-style:normal!important}
+body .section-title h2,body .screen-head h2{font-family:inherit!important;font-weight:800!important;letter-spacing:-.045em!important}
+body .section-title .no,body .screen-head .eyebrow,body .app-screen .panel-head small{font-size:10px!important;font-weight:700!important;letter-spacing:1.1px!important;color:var(--dfc-muted)!important}
+body .app-screen .panel-head{border-color:var(--dfc-border)!important;padding:17px 19px!important}
+body .app-screen .panel-head h3{font-size:17px!important;letter-spacing:-.025em!important;font-weight:800!important}
+body .app-screen .panel-head .minor,body .dfc-card-title,body .app-screen .star .detail{color:var(--dfc-sub)!important}
+body #app-home .dfc-board-card .dfc-card-title{font-size:12px!important;letter-spacing:.01em!important;font-weight:750!important;margin-bottom:10px!important}
+body #app-home .dfc-summary-grid,body #app-home .dfc-lower-grid,body #players .star-grid{gap:12px!important}
+body #players .star-grid .star{padding:15px!important}
+body #players .star-grid .star:after{display:none!important}
+body #players .star-grid .star .hero-number,body .app-screen .hero-number,body .app-screen .card-count,body .app-screen .metric b{font-family:inherit!important;font-style:normal!important;letter-spacing:-.055em!important;font-weight:850!important;color:var(--dfc-accent)!important;font-variant-numeric:tabular-nums}
+body #players .star-grid .star .hero-number{font-size:clamp(32px,4.5vw,49px)!important}
+body #players .star .person{font-size:13px!important;font-weight:700!important}
+body #players .star .star-top{font-size:10px!important;font-weight:700!important;color:var(--dfc-sub)!important}
+body #players .star .emblem{background:#1b3040!important;border-radius:10px!important;color:var(--dfc-accent)!important;box-shadow:none!important}
+body #players .iv-ranking-row.active{background:#1a302c!important}
+body #players .category-strip button,body .archive-filter button,body .squad-switch button{border-radius:8px!important;box-shadow:none!important}
+body .dj-home-card{border:1px solid #3c5850;border-radius:14px;padding:18px;background:linear-gradient(120deg,#1b3532,#12232d 80%);box-shadow:0 4px 16px #0002}
+body .dj-home-link strong{font-size:23px;letter-spacing:-.015em}
+body .dj-home-card>.dj-home-picker select,body .dj-controls select,body .dj-actions button{background:#101f2b;border:1px solid #3b5360;border-radius:9px;color:var(--dfc-ink)}
+body .dj-home-card>.dj-home-link,body .dj-home-card>.dj-home-picker{border:0;background:transparent}
+body .dj-lab{padding:22px}
+body .dj-lab h4{font-size:15px;font-weight:750;letter-spacing:-.02em;margin:23px 0 10px;color:var(--dfc-ink)}
+body .iv-career-hero{background:linear-gradient(125deg,#1a3533,#122433 75%);border:1px solid #3e5b53;border-radius:14px;padding:20px;margin:12px 0 20px}
+body .iv-career-id{margin-bottom:22px}
+body .iv-career-id strong{font-size:20px;font-weight:800;letter-spacing:-.025em}
+body .iv-career-main>div:first-child b{font-size:clamp(40px,7vw,56px);font-weight:850;letter-spacing:-.055em;color:var(--dfc-accent)}
+body .iv-career-minis>div{background:#0e202c;border:1px solid #294353;border-radius:9px;padding:11px}
+body .iv-career-minis b{font-size:22px;letter-spacing:-.035em}
+body .iv-panel,body .iv-career-trend,body .iv-trend-compare,body .iv-career-coverage,body .iv-review-rate,body .iv-session,body .iv-event-coverage{background:#142534;border-color:#304656;border-radius:11px}
+body .iv-panel,body .iv-career-trend,body .iv-trend-compare{padding:15px}
+body #app-home .iv-unified-form #dfcVisualFlow .iv-panel{padding:0;background:transparent}
+body .iv-advanced,body .dj-fold{background:#11212f;border-color:#304656;border-radius:11px}
+body .iv-advanced>summary{padding:15px}
+body .iv-advanced-body{padding:0 15px 17px}
+body .iv-advanced-body h4{color:var(--dfc-ink);font-size:14px;font-weight:750}
+body .iv-event-grid>div,body .dj-cards>div,body .dj-goals article{border-color:#304656;background:#142534;border-radius:10px;padding:12px}
+body .iv-event-grid>div b,body .dj-cards b{font-weight:800;letter-spacing:-.035em}
+body .iv-foot,body .dj-note,body .ax-note,body .iv-review-note{color:var(--dfc-sub);font-size:11px;line-height:1.65;opacity:1}
+body .iv-rail,body .iv-rank-rail,body .iv-contribution-rail,body .iv-pass-track,body .iv-segments{background:#2b4152;border-radius:4px}
+body .iv-rail i,body .iv-contribution-rail i:first-child,body .iv-pass-track i:not(.iv-fail),body .iv-segments i,body .iv-rank-rail i{border-radius:3px}
+body .iv-legend i,body .iv-review-legend i{border-radius:2px}
+body .iv-segments [data-result=D]{background:#8295a5}
+body .iv-result[data-r=W],body .iv-review-badge[data-r=W]{background:var(--dfc-accent);color:#182617}
+body .iv-result[data-r=L],body .iv-review-badge[data-r=L]{background:#a65361;color:#fff}
+body #matchReviewPanel .match-center-head{background:#152a39!important;border-color:#304656!important}
+body #matchReviewPanel .review-utility{background:#132635;border-color:#304656;color:var(--dfc-ink)}
+body #matchReviewPanel .own-match-player,body #matchReviewPanel .own-match-leader{background:#152635;border-color:#304656;border-radius:10px}
+body #matchReviewPanel .own-match-grid>span{background:#0c1c29;border-radius:7px}
+body #matchReviewPanel .iv-player-section{border-color:#304656}
+body .app-bottom-nav{background:#0c1926f7!important;border-top:1px solid var(--dfc-border)!important;box-shadow:0 -4px 22px #0004!important}
+body .app-bottom-nav button{border:1px solid transparent!important;background:transparent!important;color:#b6c6d4!important;box-shadow:none!important;border-radius:9px!important}
+body .app-bottom-nav button .app-nav-icon{background:transparent!important}
+body .app-bottom-nav button.active,body .app-bottom-nav button[aria-current="page"]{color:var(--dfc-accent)!important;background:#21342f!important;border-color:#3a5745!important}
+body .app-bottom-nav button.active .app-nav-icon{background:transparent!important}
+body .dfc-career-heading{margin:24px 0 11px}
+body .dfc-career-heading small{font-size:10px;letter-spacing:1.35px;font-weight:700;color:var(--dfc-muted)}
+body .dfc-career-heading h4{margin:4px 0 0;font-size:16px}
+body .dj-goals .iv-milestone{grid-template-columns:52px minmax(0,1fr);gap:10px;padding:12px}
+body .iv-milestone strong{font-size:12px;font-weight:650;color:var(--dfc-sub)}
+body .iv-milestone b{font-size:15px;letter-spacing:-.035em}
+body .iv-milestone small{font-size:10px;color:var(--dfc-muted)}
+body .iv-achievements span{border:1px solid #405b4e;background:#1c302b;color:#d5edaa;border-radius:7px;padding:7px 10px}
+body .iv-achievements span:before{color:#c5ef58}
+body :is(button,a,select,summary,[tabindex="0"]):focus-visible{outline:2px solid var(--dfc-blue)!important;outline-offset:2px}
+@media(hover:hover){body .iv-ranking-row:hover,body .match-item:hover{background:#203447!important}body .dj-actions button:hover,body .dj-home-picker select:hover{border-color:#71948b}}
+@media(max-width:650px){body #app-home .dfc-board-card{padding:13px!important}body #app-home .dfc-summary-grid,body #app-home .dfc-lower-grid,body #players .star-grid{gap:9px!important}body #players .star-grid .star{padding:12px!important}body .app-screen .panel-head{padding:14px!important}body .dj-lab{padding:13px}body .iv-career-hero{padding:14px}body .iv-career-minis>div{padding:8px}body .iv-career-minis b{font-size:19px}body .dj-goals .iv-milestone{grid-template-columns:42px minmax(0,1fr);gap:6px;padding:8px}body .iv-milestone svg{width:42px;height:42px}body .iv-milestone b{font-size:13px}body .dj-home-card{padding:15px}}
+@media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

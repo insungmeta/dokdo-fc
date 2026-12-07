@@ -115,7 +115,7 @@ function careerTrend(rows){
 }
 function milestoneDial(g,label){
  const p=n(g.percent),pc=p===null?0:Math.min(100,p),remaining=Math.max(0,g.next-g.current);
- return '<article class="iv-milestone"><svg viewBox="0 0 60 60" role="img" aria-label="'+esc(label+' '+show(pc,1)+'%')+'"><circle cx="30" cy="30" r="24" stroke="#304a55" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#c6f24d" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="'+pc+' '+(100-pc)+'" transform="rotate(-90 30 30)" stroke-linecap="round"/><text x="30" y="33.5" text-anchor="middle" fill="#e9f6e3" font-size="11" font-weight="800">'+(g.done?'✓':Math.round(pc)+'%')+'</text></svg><div><strong>'+esc(label)+'</strong><b>'+g.current+' / '+g.next+'</b><small>'+esc(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+remaining)+'</small></div></article>';
+ return '<article class="iv-milestone" data-milestone-current="'+g.current+'" data-milestone-next="'+g.next+'"><svg viewBox="0 0 60 60" role="img" aria-label="'+esc(label+' '+show(pc,1)+'%')+'"><circle cx="30" cy="30" r="24" stroke="#304a55" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#c6f24d" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="'+pc+' '+(100-pc)+'" transform="rotate(-90 30 30)" stroke-linecap="butt"/><text x="30" y="33.5" text-anchor="middle" fill="#e9f6e3" font-size="11" font-weight="800">'+(g.done?'✓':Math.round(pc)+'%')+'</text></svg><div><strong>'+esc(label)+'</strong><b>'+g.current+' / '+g.next+'</b><small>'+esc(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+remaining)+'</small></div></article>';
 }
 
 

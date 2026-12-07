@@ -25,6 +25,10 @@ try:
         assert '317' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-career-hero').text
         assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-career-trend').is_displayed()
         assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-milestone svg').is_displayed()
+        assert driver.execute_script("return getComputedStyle(document.documentElement).getPropertyValue('--dfc-premium').trim()==='1'")
+        assert driver.execute_script("return Array.from(document.querySelectorAll('#djPersonal .iv-milestone')).every(e=>Number(e.dataset.milestoneNext)>Number(e.dataset.milestoneCurrent))")
+        assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal [data-milestone-current=\"439\"][data-milestone-next=\"450\"]')
+        assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal [data-milestone-current=\"244\"][data-milestone-next=\"250\"]')
         assert driver.execute_script("const e=document.querySelector('#dokdoJourney');return e.scrollWidth<=e.clientWidth+2")
         assert '76%' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-rates').text
         assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-advanced')

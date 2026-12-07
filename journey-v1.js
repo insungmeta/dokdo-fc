@@ -21,11 +21,21 @@ function max(rs,k,rating=false){const xs=rs.map(x=>stat(x.p,[k])).filter(x=>x!==
 function totals(p){return {gamesPlayed:v(p.gamesPlayed),goals:v(p.goals),assists:v(p.assists),manOfTheMatch:v(p.manOfTheMatch),ratingAve:v(p.ratingAve)>0&&v(p.ratingAve)<=10?v(p.ratingAve):null,cleanSheetsGK:v(p.cleanSheetsGK)}}
 function cumulative(p){const t=totals(p),pct=k=>{const x=v(p[k]);return x!==null&&x<=100?x:null};return {apps:t.gamesPlayed,goals:t.goals,assists:t.assists,goalsPerGame:t.gamesPlayed>0&&t.goals!==null?t.goals/t.gamesPlayed:null,assistsPerGame:t.gamesPlayed>0&&t.assists!==null?t.assists/t.gamesPlayed:null,winRate:pct('winRate'),passRate:pct('passSuccessRate'),tackleRate:pct('tackleSuccessRate'),shotRate:pct('shotSuccessRate'),passes:v(p.passesMade),tackles:v(p.tacklesMade),cleanSheetsDef:v(p.cleanSheetsDef)}}
 function changes(old,now){if(!old||old.name!==now.name||!old.values||!now.values)return null;return Object.fromEntries(Object.keys(now.values).map(k=>[k,v(old.values[k])!==null&&v(now.values[k])!==null?Number(now.values[k])-Number(old.values[k]):null]))}
-function milestones(p){const x=totals(p);return [['gamesPlayed',100,500],['goals',50,250],['assists',25,100],['manOfTheMatch',10,50],['cleanSheetsGK',5,25]].filter(([k])=>x[k]!==null).map(([k,step,cap])=>{const current=x[k],next=Math.max(step,Math.min(cap,Math.floor(current/step+1)*step));return {k,current,next,done:current>=next,percent:Math.min(100,current/next*100)}})}
+/* Targets always advance from the latest stored cumulative value, with no upper cap.
+   The ring shows progress within the current milestone interval, not career completion. */
+function milestones(p){
+ const x=totals(p),role=String(p.favoritePosition||p.position||p.proPos||'').toLowerCase();
+ const specs=[['gamesPlayed',50],['goals',25],['assists',25],['manOfTheMatch',10],['cleanSheetsGK',5]];
+ return specs.filter(([k])=>Number.isSafeInteger(x[k])&&x[k]>=0&&(k!=='cleanSheetsGK'||x[k]>0||/^(gk|goalkeeper)$/.test(role))).map(([k,step])=>{
+  const current=x[k],previous=Math.floor(current/step)*step,next=previous+step;
+  return {k,current,previous,next,step,done:false,percent:100*(current-previous)/step};
+ });
+}
+function honors(p){return milestones(p).filter(g=>g.previous>0).map(g=>[g.k,g.previous]);}
 function paired(ms,a,b){if(!a||!b||a===b)return [];return ms.filter(m=>{const ids=new Set((m.players||[]).filter(valid).map(id));return ids.has(a)&&ids.has(b)})}
 function weekStart(now){const offset=9*3600000,d=new Date(now+offset);d.setUTCHours(0,0,0,0);return d.getTime()-offset-((d.getUTCDay()+6)%7)*86400000}
 function weeks(ms,now=Date.now()){const start=weekStart(now),end=start+7*86400000;return {start,current:ms.filter(m=>stamp(m.timestamp)>=start&&stamp(m.timestamp)<end),previous:ms.filter(m=>stamp(m.timestamp)>=start-7*86400000&&stamp(m.timestamp)<start)}}
-const api={archive,team,choices,identity,rows,average,ratio,max,totals,cumulative,changes,milestones,paired,weeks};
+const api={archive,team,choices,identity,rows,average,ratio,max,totals,cumulative,changes,milestones,honors,paired,weeks};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof document==='undefined')return;
 function init(){
@@ -60,9 +70,9 @@ function init(){
   personal+='<h4>'+tr('최근 경기 변화','Recent match trends')+'</h4>'+(V?V.careerCoverage(values.gamesPlayed,rr.length,selected.length):'');
   if(selected.length){personal+=V?V.careerTrend(selected)+V.recentComparison(rr):tracks(selected,'goals',labels.goals)+tracks(selected,'assists',labels.assists)+tracks(selected,'rating',tr('경기 평점','Match rating'),true)}
   else personal+='<p class="dj-note">'+tr('검증된 선수 ID 연결 또는 경기 상세가 없어 추세를 표시하지 않습니다.','No verified player ID linkage or match details; trend unavailable.')+'</p>';
-  const best='<details class="dj-fold"><summary>'+tr('나의 최고 기록','Personal bests')+'</summary>'+cards([[tr('한 경기 최다 득점','Most goals'),fmt(max(rr,'goals'))],[tr('한 경기 최다 도움','Most assists'),fmt(max(rr,'assists'))],[tr('최고 평점','Best rating'),fmt(max(rr,'rating',true),1)],[tr('한 경기 최다 태클','Most tackles'),fmt(max(rr,'tacklesMade'))],[tr('한 경기 최다 선방','Most saves'),fmt(max(rr,'saves'))]])+'<p class="dj-note">'+tr('전체 보관 경기 내 최고치 · 전체 커리어 기록을 보장하지 않음','Bests in the archive, not guaranteed career records')+'</p>'+'</details>'; personal+=(V?V.positionMix(rr):'')+'<h4>'+tr('독도 업적 / 다음 목표','Milestones / next targets')+'</h4><div class="dj-goals">'+milestones(p).map(g=>V?V.milestoneDial(g,labels[g.k]):'<article><div><strong>'+E(labels[g.k])+'</strong><b>'+E(g.current+' / '+g.next)+'</b></div><progress max="100" value="'+g.percent+'"></progress><small>'+E(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+(g.next-g.current))+'</small></article>').join('')+'</div>';
-  const achievements=[['gamesPlayed',100],['gamesPlayed',250],['gamesPlayed',500],['goals',50],['goals',100],['goals',250],['assists',25],['assists',50],['assists',100],['manOfTheMatch',10],['manOfTheMatch',25],['cleanSheetsGK',5]].filter(([k,n])=>values[k]!==null&&values[k]>=n);
-  if(achievements.length)personal+='<h4>'+tr('달성한 업적','Milestones reached')+'</h4><div class="iv-achievements">'+achievements.map(([k,n])=>'<span>'+E(labels[k]+' '+n)+' ✓</span>').join('')+'</div>';
+  const best='<details class="dj-fold"><summary>'+tr('나의 최고 기록','Personal bests')+'</summary>'+cards([[tr('한 경기 최다 득점','Most goals'),fmt(max(rr,'goals'))],[tr('한 경기 최다 도움','Most assists'),fmt(max(rr,'assists'))],[tr('최고 평점','Best rating'),fmt(max(rr,'rating',true),1)],[tr('한 경기 최다 태클','Most tackles'),fmt(max(rr,'tacklesMade'))],[tr('한 경기 최다 선방','Most saves'),fmt(max(rr,'saves'))]])+'<p class="dj-note">'+tr('전체 보관 경기 내 최고치 · 전체 커리어 기록을 보장하지 않음','Bests in the archive, not guaranteed career records')+'</p>'+'</details>'; personal+=(V?V.positionMix(rr):'')+'<div class="dfc-career-heading"><small>NEXT MILESTONE</small><h4>'+tr('다음 달성 기록','Next milestones')+'</h4></div><div class="dj-goals">'+milestones(p).map(g=>V?V.milestoneDial(g,labels[g.k]):'<article><div><strong>'+E(labels[g.k])+'</strong><b>'+E(g.current+' / '+g.next)+'</b></div><progress max="100" value="'+g.percent+'"></progress><small>'+E(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+(g.next-g.current))+'</small></article>').join('')+'</div>';
+  const achievements=honors(p);
+  if(achievements.length)personal+='<p class="dj-note dfc-goal-note">'+tr('누적 기록 갱신 시 목표 자동 이동 · 원형은 직전 목표부터 다음 목표까지의 진행률','Targets advance automatically with saved totals · ring shows progress between consecutive milestones')+'</p><div class="dfc-career-heading"><small>CAREER HONORS</small><h4>'+tr('주요 달성 기록','Career honors')+'</h4></div><div class="iv-achievements">'+achievements.map(([k,n])=>'<span>'+E(labels[k]+' '+n)+' ✓</span>').join('')+'</div>';
   if(rr.some(x=>v(x.p.goals)>=3))personal+='<p class="dj-achieve">'+tr('기록 업적 · 보관 경기 해트트릭 달성','Archive achievement · recorded hat-trick')+'</p>';
   $('djPersonal').innerHTML=personal+best+(V?V.advancedPanel(rr,tr('상세 기록','Detailed archive'),false,null,true):'');
   if(other&&nm(other)!==nm(p)){
