@@ -1,0 +1,26 @@
+name: Analysis quality preflight
+on:
+  push:
+    branches: ['feature/analysis-quality-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check infographics-v1.js && node --check live-dashboard-v7.js && node --check journey-v1.js
+      - run: node --test tests/test_infographics.cjs tests/test_journey.cjs
+      - run: python -m unittest discover -s tests -p 'test_legal_pages.py'
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - run: |
+          set -e
+          python -m http.server 8914 --bind 127.0.0.1 >/tmp/dfc-http.log 2>&1 &
+          python tests/verify_journey.py
+          python tests/verify_infographics.py

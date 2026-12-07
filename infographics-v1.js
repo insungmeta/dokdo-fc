@@ -48,13 +48,13 @@ function passPanel(s,kind){
  return '<div class="iv-legend"><span><i></i>'+tr('성공','Completed')+'</span><span><i class="iv-red"></i>'+tr('실패','Failed')+'</span><span>'+tr('분류 합계','Classified total')+' <b>'+all+'</b></span></div><div class="iv-pass-stack">'+labels.map((l,i)=>{const a=s.completed[i],b=s.failed[i],t=a+b;return '<div class="iv-pass-row"><div><span>'+esc(l)+'</span><b>'+a+' / '+t+' · '+(t?show(a/t*100,1)+'%':'—')+'</b></div><div class="iv-pass-track" role="img" aria-label="'+esc(l+': '+a+'/'+t)+'"><i style="width:'+100*a/max+'%"></i><i class="iv-fail" style="width:'+100*b/max+'%"></i></div></div>'}).join('')+'</div>'+sample(s)
 }
 function zonePanel(s){if(!s.ok)return '<p class="iv-foot">'+tr('지역별 소유권 기록 미수집','Zone event counts unavailable')+'</p>';return '<div class="iv-pitch" role="group" aria-label="'+tr('지역별 소유권 획득 및 상실','Possession won and lost by third')+'">'+[tr('수비 지역','Defensive'),tr('중앙 지역','Middle'),tr('공격 지역','Attacking')].map((l,i)=>'<div><small>'+esc(l)+'</small><strong>+'+s.won[i]+'</strong><b>−'+s.lost[i]+'</b></div>').join('')+'</div><div class="iv-legend"><span><i></i>'+tr('획득','Won')+'</span><span><i class="iv-red"></i>'+tr('상실','Lost')+'</span><span>'+tr('공격 방향 →','Attack direction →')+'</span></div>'+sample(s)+'<p class="iv-foot">'+tr('이벤트 횟수 · 볼 점유율이나 실제 이동 경로가 아닙니다.','Event counts, not possession time or tracking coordinates.')+'</p>'}
-function advancedPanel(rows,scope,open=false,other=null){
+function advancedPanel(rows,scope,open=false,other=null,personal=false){
  const d=partition(rows,'direction'),l=partition(rows,'length'),z=zoneCounts(rows);
  const specs=[[tr('스루패스','Through balls'),'throughPasses'],[tr('2차 도움','Second assists'),'secondAssists'],[tr('드리블 성공','Dribbles completed'),'dribblesCompleted'],[tr('수비 공중볼 승리','Defensive aerial wins'),'aerialDuelsWonDefending'],[tr('공격 공중볼 승리','Attacking aerial wins'),'aerialDuelsWonAttacking'],[tr('박스 안 유효슈팅','On target inside box'),'shotsOnTargetInsideBox'],[tr('박스 밖 유효슈팅','On target outside box'),'shotsOnTargetOutsideBox'],[tr('인터셉트','Interceptions'),'interceptions']];
  const events=specs.map(([name,key])=>[name,eventSummary(rows,key)]).filter(([,s])=>s.ok>0);
  if(!d.ok&&!l.ok&&!z.ok&&!events.length)return '<p class="iv-foot iv-advanced-empty" translate="no">'+tr('고급 경기 이벤트 미수집 · 누적 기록과 별개입니다.','Advanced match events unavailable; separate from cumulative totals.')+'</p>';
  const opponent=other?partition(other,'direction'):null,compare=opponent?.ok&&d.ok?'<h4>'+tr('상대팀 패스 방향 비교','Opponent pass direction comparison')+'</h4>'+pairs([[tr('전진 패스 시도','Forward attempts'),d.completed[0]+d.failed[0],opponent.completed[0]+opponent.failed[0]],[tr('횡 패스 시도','Sideways attempts'),d.completed[1]+d.failed[1],opponent.completed[1]+opponent.failed[1]],[tr('후방 패스 시도','Backward attempts'),d.completed[2]+d.failed[2],opponent.completed[2]+opponent.failed[2]]])+'<p class="iv-foot">'+tr('유효 표본: DFC ','Valid rows: DFC ')+d.ok+'/'+d.total+' · '+tr('상대 ','Opponent ')+opponent.ok+'/'+opponent.total+'</p>':'';
- return '<details class="iv-advanced" translate="no"'+(open?' open':'')+'><summary><span><small>PLAY / ANALYSIS</small><strong>'+tr('플레이 분석','Play analysis')+'</strong></span><span class="iv-advanced-scope">'+esc(scope)+'</span></summary><div class="iv-advanced-body"><p class="iv-foot">'+tr('보관 이벤트 기록만 사용 · 분류 합계가 맞지 않는 행은 제외 · AI 및 미수집 경기 제외','Archived events only · inconsistent pass partitions excluded · AI and unavailable games excluded')+'</p><h4>'+tr('패스 방향','Pass direction')+'</h4>'+passPanel(d,'direction')+'<h4>'+tr('패스 거리·유형','Pass length / type')+'</h4>'+passPanel(l,'length')+compare+'<h4>'+tr('지역별 볼 획득·상실','Ball recoveries / losses by third')+'</h4>'+(other?'<div class="iv-zone-side"><strong>DOKDO FC</strong>'+zonePanel(z)+'</div><div class="iv-zone-side"><strong>'+tr('상대팀','Opponent')+'</strong>'+zonePanel(zoneCounts(other))+'</div>':zonePanel(z))+(events.length?'<h4>'+tr('세부 플레이 기록','Detailed play events')+'</h4><div class="iv-event-grid">'+events.map(([label,s])=>'<div><small>'+esc(label)+'</small><b>'+s.value+'</b><small>'+tr('유효 기록 ','Valid rows ')+s.ok+'/'+s.totalRows+'</small></div>').join('')+'</div>':'')+'<p class="iv-foot">'+tr('이벤트 명칭은 비공식 데이터 해석이며 전체 누적과 다릅니다. 출처와 표본 범위를 확인해 주세요.','Event labels are unofficial interpretations; not full-career totals. Review sources and coverage.')+' <a href="./legal.html'+(en()?'?lang=en':'')+'">'+tr('권리·데이터 안내','Rights & data')+'</a></p></div></details>';
+ return '<details class="iv-advanced" translate="no"'+(open?' open':'')+'><summary><span><small>PLAY / ANALYSIS</small><strong>'+tr('플레이 분석','Play analysis')+'</strong></span><span class="iv-advanced-scope">'+esc(scope)+'</span></summary><div class="iv-advanced-body"><p class="iv-foot">'+tr('보관 이벤트 기록만 사용 · 분류 합계가 맞지 않는 행은 제외 · AI 및 미수집 경기 제외','Archived events only · inconsistent pass partitions excluded · AI and unavailable games excluded')+'</p><h4>'+tr('패스 방향','Pass direction')+'</h4>'+passPanel(d,'direction')+'<h4>'+tr('패스 거리·유형','Pass length / type')+'</h4>'+passPanel(l,'length')+compare+'<h4>'+tr('지역별 볼 획득·상실','Ball recoveries / losses by third')+'</h4>'+(other?'<div class="iv-zone-side"><strong>DOKDO FC</strong>'+zonePanel(z)+'</div><div class="iv-zone-side"><strong>'+tr('상대팀','Opponent')+'</strong>'+zonePanel(zoneCounts(other))+'</div>':zonePanel(z))+(events.length?'<h4>'+tr('세부 플레이 기록','Detailed play events')+'</h4>'+eventCards(rows,specs,personal):'')+'<p class="iv-foot">'+tr('이벤트 명칭은 비공식 데이터 해석이며 전체 누적과 다릅니다. 출처와 표본 범위를 확인해 주세요.','Event labels are unofficial interpretations; not full-career totals. Review sources and coverage.')+' <a href="./legal.html'+(en()?'?lang=en':'')+'">'+tr('권리·데이터 안내','Rights & data')+'</a></p></div></details>';
 }
 
 
@@ -118,5 +118,42 @@ function milestoneDial(g,label){
  return '<article class="iv-milestone"><svg viewBox="0 0 60 60" role="img" aria-label="'+esc(label+' '+show(pc,1)+'%')+'"><circle cx="30" cy="30" r="24" stroke="#304a55" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#c6f24d" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="'+pc+' '+(100-pc)+'" transform="rotate(-90 30 30)" stroke-linecap="round"/><text x="30" y="33.5" text-anchor="middle" fill="#e9f6e3" font-size="11" font-weight="800">'+(g.done?'✓':Math.round(pc)+'%')+'</text></svg><div><strong>'+esc(label)+'</strong><b>'+g.current+' / '+g.next+'</b><small>'+esc(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+remaining)+'</small></div></article>';
 }
 
-const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates,partition,zoneCounts,eventSummary,advancedRows,advancedPanel,observedRate,reviewRates,reviewOverview,rankRail,careerHero,careerCoverage,careerTrend,milestoneDial};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
+
+/* Coverage is grouped only when the exact valid record masks match, not just counts. */
+function eventGroups(rows,specs){
+ const groups=new Map();
+ for(const [label,key] of specs){
+  const mask=rows.map((entry,i)=>count((entry.p||entry)[key])!==null?i:-1).filter(i=>i>=0);
+  if(!mask.length)continue;
+  const sig=mask.join(','),group=groups.get(sig)||{ok:mask.length,total:rows.length,items:[]};
+  group.items.push({label,key,...eventSummary(rows,key)});groups.set(sig,group);
+ }
+ return [...groups.values()];
+}
+function eventCards(rows,specs,personal=false){
+ const groups=eventGroups(rows,specs);
+ return groups.map(g=>'<div class="iv-event-group"><div class="iv-event-coverage"><strong>'+g.ok+' / '+g.total+'</strong><span>'+ (personal?tr('상세 출전 기록','Detailed appearances'):tr('선수·경기 기록','Player-match records'))+' · '+(g.total-g.ok)+tr('건 미수집',' missing')+'</span></div><div class="iv-event-grid">'+g.items.map(s=>'<div><small>'+esc(s.label)+'</small><b>'+s.value+'</b>'+(personal?'<small>'+tr('경기당 ','Per appearance ')+show(s.value/s.ok,2)+'</small>':'<small>'+tr('선수 출전당 ','Per player appearance ')+show(s.value/s.ok,2)+'</small>')+'</div>').join('')+'</div></div>').join('');
+}
+function sessions(ms,gapMinutes=90){
+ const rows=[...ms].sort((a,b)=>stamp(b.timestamp)-stamp(a.timestamp)),out=[];
+ for(const m of rows){const t=stamp(m.timestamp);if(!Number.isFinite(t)||n(m.goals)===null||n(m.goalsAgainst)===null||dnf(m))continue;
+  const last=out[out.length-1];if(!last||last.start-t>gapMinutes*60000)out.push({start:t,end:t,rows:[m]});else{last.rows.push(m);last.start=t}
+ }
+ return out;
+}
+function sessionStats(s){const ms=s.rows,nm=ms.length,w=ms.filter(m=>n(m.goals)>n(m.goalsAgainst)).length,d=ms.filter(m=>n(m.goals)===n(m.goalsAgainst)).length;return {n:nm,w,d,l:nm-w-d,gf:ms.reduce((a,m)=>a+n(m.goals),0),ga:ms.reduce((a,m)=>a+n(m.goalsAgainst),0)}}
+function latestSessions(ms){
+ const ss=sessions(ms).slice(0,3);if(!ss.length)return '';
+ return '<details class="iv-advanced iv-sessions" translate="no"><summary><span><small>SESSION / REVIEW</small><strong>'+tr('최근 플레이 세션','Recent play sessions')+'</strong></span><span class="iv-advanced-scope">'+ss.length+tr('개 세션',' sessions')+'</span></summary><div class="iv-advanced-body">'+ss.map((s,i)=>{const t=sessionStats(s),dt=new Date(s.end).toLocaleString(en()?'en-GB':'ko-KR',{timeZone:'Asia/Seoul',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});return '<article class="iv-session"><div class="iv-session-head"><strong>'+esc(dt)+'</strong><small>'+t.n+tr('경기',' matches')+'</small></div><div class="iv-session-score"><b>'+t.w+'W '+t.d+'D '+t.l+'L</b><span>'+tr('득점 / 실점 ','GF / GA ')+t.gf+' / '+t.ga+'</span></div>'+wdl(t.w,t.d,t.l)+'</article>'}).join('')+'<p class="iv-foot">'+tr('보관 경기 종료 시각 간격 90분 초과 시 새 세션으로 구분합니다. 누락된 경기로 실제 세션과 다를 수 있습니다.','Sessions split at recorded match timestamp gaps over 90 minutes. Missing matches can affect grouping.')+'</p></div></details>';
+}
+function recentComparison(rows){
+ if(rows.length<20)return '';
+ const latest=rows.slice(0,10),prior=rows.slice(10,20);
+ const avg=(rs,key,rating=false)=>{const a=rs.map(x=>n(x.p[key])).filter(x=>x!==null&&(!rating||x>0&&x<=10));return a.length===10?a.reduce((s,x)=>s+x,0)/10:null};
+ const items=[[tr('경기당 득점','Goals/game'),'goals',false],[tr('경기당 도움','Assists/game'),'assists',false],[tr('평균 평점','Average rating'),'rating',true]].map(([l,k,r])=>[l,avg(latest,k,r),avg(prior,k,r)]).filter(x=>x[1]!==null||x[2]!==null);
+ if(!items.length)return '';
+ return '<div class="iv-trend-compare" translate="no"><h4>'+tr('최근 경기력 변화','Recent performance change')+'</h4><div class="iv-review-legend"><span><i></i>'+tr('최근 10경기','Latest 10')+'</span><span><i></i>'+tr('직전 10경기','Prior 10')+'</span></div>'+pairs(items)+'<p class="iv-foot">'+tr('확인된 출전 기준 · 각 10경기의 해당 지표가 모두 있어야 계산 · 역할·상대 강도 미보정','Recorded appearances only · each metric requires all 10 values · not role/opponent adjusted')+'</p></div>';
+}
+
+const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates,partition,zoneCounts,eventSummary,advancedRows,advancedPanel,observedRate,reviewRates,reviewOverview,rankRail,careerHero,careerCoverage,careerTrend,milestoneDial,eventGroups,eventCards,sessions,sessionStats,latestSessions,recentComparison};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -29,6 +29,11 @@ try:
         assert '76%' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-rates').text
         assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-advanced')
         assert not driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-advanced').get_attribute('open')
+        assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-trend-compare').is_displayed()
+        driver.execute_script("document.querySelector('#djPersonal .iv-advanced').open=true")
+        assert len(driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-event-coverage'))==1
+        assert '188 / 193' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-event-coverage').text
+        assert '9.57' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-event-grid').text
         driver.get(base+'#players')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#leaderRows .iv-ranking-row .iv-rank-rail')))
         assert '244' in driver.find_element(By.CSS_SELECTOR,'#leaderRows .iv-ranking-row').text
@@ -52,6 +57,7 @@ try:
         driver.get(base+'#more')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#teamPeriodBody .iv-pairs')))
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcAdvancedTeam .iv-advanced summary')))
+        assert driver.find_element(By.CSS_SELECTOR,'#dfcAdvancedTeam .iv-sessions summary').is_displayed()
         print('VISUAL_BROWSER_OK',lang,width)
 finally:
     driver.quit()
