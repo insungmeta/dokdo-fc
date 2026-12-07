@@ -1,0 +1,29 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+opt=webdriver.ChromeOptions()
+opt.add_argument('--headless=new')
+opt.add_argument('--no-sandbox')
+opt.add_argument('--disable-dev-shm-usage')
+driver=webdriver.Chrome(options=opt)
+try:
+    for lang,width in [('ko',390),('en',1280)]:
+        driver.set_window_size(width,900)
+        driver.get('http://127.0.0.1:8914/index.html?lang='+lang)
+        w=WebDriverWait(driver,30)
+        w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
+        p=Select(driver.find_element(By.ID,'djPlayer'))
+        assert len(p.options)>2
+        p.select_by_index(1)
+        w.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#djPersonal .dj-cards'))>0)
+        Select(driver.find_element(By.ID,'djOther')).select_by_index(2)
+        w.until(EC.presence_of_element_located((By.CSS_SELECTOR,'#djPair table')))
+        driver.execute_script("document.getElementById('djSave').click()")
+        assert driver.execute_script("return !!localStorage.getItem('dfc.journey.v1')")
+        driver.execute_script("document.getElementById('djClear').click()")
+        assert driver.execute_script("return localStorage.getItem('dfc.journey.v1')") is None
+        assert driver.execute_script("const e=document.getElementById('dokdoJourney');return e.scrollWidth<=e.clientWidth+2")
+        print('RECORD_LAB_BROWSER_OK',lang,width)
+finally:
+    driver.quit()

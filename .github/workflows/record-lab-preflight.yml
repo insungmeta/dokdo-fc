@@ -1,0 +1,25 @@
+name: Record Lab preflight
+on:
+  push:
+    branches: ['feature/pro-journey-20261207']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/test_journey.cjs
+      - run: node --check journey-v1.js
+      - run: python -m unittest discover -s tests -p 'test_legal_pages.py' -v
+      - run: python -m unittest discover -s tests -p 'test_i18n.py' -v
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - run: |
+          python -m http.server 8914 --bind 127.0.0.1 >/tmp/dfc-journey-http.log 2>&1 &
+          python tests/verify_journey.py

@@ -418,6 +418,7 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="./editorial-v1.css?v=20261207-own-roster">
+<link rel="stylesheet" href="./journey-v1.css?v=20261207">
 </head>
 <body>
 <!-- Small reusable version of the team's existing crest, embedded to work offline -->
@@ -480,6 +481,7 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 <details class="panel player-detail-panel" id="playerDetails"><summary class="fold-summary"><span>👤 선수 개인 기록</span><small>선수 선택 시 펼쳐짐</small><em>⌄</em></summary><div class="panel-head"><div><small>PLAYER PROFILE</small><h3>선수 포커스</h3></div><span class="minor">선택된 선수 기록</span></div>
 <div class="profile-content"><div class="profile-kicker" id="profileCategory">⚽ GOLDEN BOOT</div><div class="profile-top"><div class="profile-avatar" id="profileAvatar">D</div><div><strong id="profileName">dududada3472</strong><small id="profileRole">FW · 시즌 득점</small></div></div><div class="profile-big"><div><small id="profileMainLabel">시즌 득점</small><div style="font-size:11px;color:#86a79e;margin-top:7px" id="profilePeriod">EA 시즌 누적</div></div><b id="profileMainValue">97</b></div><div class="profile-stats" id="profileSecondary"></div><div class="player-match-history" id="profileHistory" aria-live="polite"></div><p class="profile-hint" id="profileHint"></p><span class="scopetag" id="profileBadge">EA 선수 누적 기록</span></div></details>
 </div>
+<section class="panel dj-lab" id="dokdoJourney" hidden translate="no" aria-label="DOKDO FC personal record lab"></section>
 <details class="squad-info"><summary>선수 · 수비 · GK 집계 기준</summary><div class="separate-row">
 <div class="panel highlight-panel"><div class="symbol">🛡️</div><div><h3>수비 기록은 DF 출장만 집계</h3><p>FW/MF로 뛴 태클은 수비 랭킹에 넣지 않습니다.<br>태클·인터셉트·공중볼 세 분야를 유지합니다.</p></div></div>
 <div class="panel highlight-panel"><div class="symbol">🧤</div><div><h3>GK 기록은 별도 트랙</h3><p>골키퍼 클린시트와 보관 경기 선방을 분리합니다.<br>시즌 기록과 경기 이벤트를 합산하지 않습니다.</p></div></div>
@@ -611,6 +613,7 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 const archiveLinks = {'#public-records':'#matches','#ea-manual-results':'#matches','#ea-manual-player':'#players'};
 if (archiveLinks[location.hash]) history.replaceState(null,'',archiveLinks[location.hash]);
 </script>
+<script src="./journey-v1.js?v=20261207" defer></script>
 <script src="./live-dashboard-v7.js?v=20261207-own-roster" defer></script>
 <script src="./mobile-app-v8.js?v=20261203-ea-links" defer></script>
 <!-- DOKDO FC language switch: retains the same live EA data for both languages. -->
