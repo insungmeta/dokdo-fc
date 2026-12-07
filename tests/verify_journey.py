@@ -23,10 +23,17 @@ try:
         assert len(p.options)>2
         p.select_by_index(1)
         w.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'#djPersonal .dj-cards'))>0)
+        assert not driver.find_elements(By.ID,'djKind')
+        assert not driver.find_elements(By.ID,'djLimit')
+        assert not driver.find_element(By.ID,'djCompareFold').get_attribute('open')
+        driver.find_element(By.CSS_SELECTOR,'#djCompareFold summary').click()
         Select(driver.find_element(By.ID,'djOther')).select_by_index(2)
         w.until(EC.presence_of_element_located((By.CSS_SELECTOR,'#djPair table')))
         driver.execute_script("document.getElementById('djSave').click()")
         assert driver.execute_script("return !!localStorage.getItem('dfc.journey.v1')")
+        driver.refresh()
+        w.until(EC.visibility_of_element_located((By.ID,'djPlayer')))
+        assert Select(driver.find_element(By.ID,'djPlayer')).first_selected_option.get_attribute('value')
         driver.execute_script("document.getElementById('djClear').click()")
         assert driver.execute_script("return localStorage.getItem('dfc.journey.v1')") is None
         assert driver.execute_script("const e=document.getElementById('dokdoJourney');return e.scrollWidth<=e.clientWidth+2")
