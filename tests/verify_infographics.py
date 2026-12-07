@@ -26,6 +26,8 @@ try:
         assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-career-trend').is_displayed()
         assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-milestone svg').is_displayed()
         assert driver.execute_script("return getComputedStyle(document.documentElement).getPropertyValue('--dfc-premium').trim()==='1'")
+        assert driver.execute_script("return getComputedStyle(document.documentElement).getPropertyValue('--dfc-studio').trim()==='2'")
+        assert driver.execute_script("const selectors=['#app-home .division-digit','#clubRatingValue','#app-home .dfc-summary-stat .metric b','#app-home .home-leader strong','#players .star .hero-number','#djPersonal .iv-career-main b','#leaderRows .amount'];const es=selectors.map(s=>document.querySelector(s));return es.every(e=>e&&getComputedStyle(e).fontFamily===getComputedStyle(document.body).fontFamily&&getComputedStyle(e).fontStyle==='normal')")
         assert driver.execute_script("return Array.from(document.querySelectorAll('#djPersonal .iv-milestone')).every(e=>Number(e.dataset.milestoneNext)>Number(e.dataset.milestoneCurrent))")
         assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal [data-milestone-current=\"439\"][data-milestone-next=\"450\"]')
         assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal [data-milestone-current=\"244\"][data-milestone-next=\"250\"]')

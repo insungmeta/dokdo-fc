@@ -9,7 +9,7 @@ hero.before(home);home.append(hero,metrics);
 const lead=document.createElement('div');lead.className='home-leaders';lead.innerHTML='<div class="screen-head"><div><span class="eyebrow">SQUAD LEADERS</span><h2>우리 팀 주인공</h2></div><a href="#players">전체 랭킹 ↗</a></div><div class="home-leader-grid" id="homeLeaderGrid"><p class="loading">선수 기록을 불러오는 중</p></div>';home.append(lead);
 /* Editorial homepage: keep original live data nodes, change only their layout. */
 const banner=document.createElement('div');banner.className='dfc-photo-banner';
-banner.innerHTML='<div class="dfc-banner-title"><span>OFFICIAL CLUB DASHBOARD</span><strong>DOKDO FC</strong><small>PRO CLUBS <i></i> TEAM / RECORD / ANALYSIS</small></div>';
+banner.innerHTML='<div class="dfc-banner-title"><span>CLUB PERFORMANCE / FC 27</span><strong>DOKDO FC</strong><small>PRO CLUBS <i></i> TEAM / RECORD / ANALYSIS</small></div><div class="dfc-banner-mark" aria-hidden="true"><svg viewBox="0 0 256 294"><use href="#dfc-crest"/></svg></div>';
 home.insertBefore(banner,hero);
 const journeyLink=document.createElement('a');
 journeyLink.className='dj-home-link';journeyLink.href='#dokdoJourney';journeyLink.setAttribute('translate','no');
@@ -49,7 +49,7 @@ if(recordCard){
  let previous='';
  const updateRecordGraphic=()=>{
   if(!wdl)return;
-  const nums=Array.from(wdl.querySelectorAll('strong')).slice(0,3).map(n=>Number((n.textContent||'').replace(/[^0-9]/g,'')));
+  const nums=Array.from(wdl.querySelectorAll('strong')).slice(0,3).map(n=>{const v=(n.textContent||'').trim().replace(/,/g,'');return /^\d+$/.test(v)?Number(v):NaN});
   if(nums.length!==3||nums.some(n=>!Number.isFinite(n)))return;
   const key=nums.join(':');if(previous===key)return;previous=key;
   const total=nums.reduce((a,b)=>a+b,0);
