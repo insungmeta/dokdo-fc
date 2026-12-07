@@ -353615,6 +353615,740 @@
         }
       },
       "ratingAsOf": "2026-12-07T02:45:03.504Z"
+    },
+    {
+      "at": "2026-12-07T02:55:34.065Z",
+      "kind": "provider-data-change",
+      "source": "EA Clubs (unofficial manual observation)",
+      "members": [
+        {
+          "name": "HiroAK47",
+          "playerName": "H. Ak",
+          "position": "forward",
+          "overall": 82,
+          "gamesPlayed": 14,
+          "winRate": 21,
+          "goals": 0,
+          "assists": 1,
+          "averageRating": 6.7,
+          "manOfTheMatch": 1,
+          "shotSuccessRate": 0,
+          "passesMade": 156,
+          "passSuccessRate": 81,
+          "tacklesMade": 16,
+          "tackleSuccessRate": 27,
+          "cleanSheetsDef": 2,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.7
+        },
+        {
+          "name": "RiRiXiD",
+          "playerName": "RiRi",
+          "position": "midfielder",
+          "overall": 81,
+          "gamesPlayed": 425,
+          "winRate": 39,
+          "goals": 2,
+          "assists": 6,
+          "averageRating": 7.2,
+          "manOfTheMatch": 31,
+          "shotSuccessRate": 11,
+          "passesMade": 4147,
+          "passSuccessRate": 79,
+          "tacklesMade": 478,
+          "tackleSuccessRate": 56,
+          "cleanSheetsDef": 127,
+          "cleanSheetsGK": 1,
+          "redCards": 2,
+          "ratingAve": 7.2
+        },
+        {
+          "name": "EDEN0420_pc",
+          "playerName": "Eden",
+          "position": "forward",
+          "overall": 83,
+          "gamesPlayed": 184,
+          "winRate": 39,
+          "goals": 20,
+          "assists": 24,
+          "averageRating": 7.3,
+          "manOfTheMatch": 28,
+          "shotSuccessRate": 29,
+          "passesMade": 3593,
+          "passSuccessRate": 84,
+          "tacklesMade": 209,
+          "tackleSuccessRate": 42,
+          "cleanSheetsDef": 8,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 7.3
+        },
+        {
+          "name": "sasas-kop",
+          "playerName": "yama",
+          "position": "forward",
+          "overall": 81,
+          "gamesPlayed": 10,
+          "winRate": 40,
+          "goals": 1,
+          "assists": 1,
+          "averageRating": 6.7,
+          "manOfTheMatch": 1,
+          "shotSuccessRate": 25,
+          "passesMade": 77,
+          "passSuccessRate": 65,
+          "tacklesMade": 24,
+          "tackleSuccessRate": 27,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.7
+        },
+        {
+          "name": "k_playaz",
+          "playerName": "I EAT BATS",
+          "position": "forward",
+          "overall": 83,
+          "gamesPlayed": 75,
+          "winRate": 30,
+          "goals": 15,
+          "assists": 17,
+          "averageRating": 6.4,
+          "manOfTheMatch": 1,
+          "shotSuccessRate": 25,
+          "passesMade": 893,
+          "passSuccessRate": 77,
+          "tacklesMade": 52,
+          "tackleSuccessRate": 14,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.4
+        },
+        {
+          "name": "jjang222",
+          "playerName": "s. Jæïssün",
+          "position": "defender",
+          "overall": 72,
+          "gamesPlayed": 317,
+          "winRate": 40,
+          "goals": 14,
+          "assists": 30,
+          "averageRating": 7.3,
+          "manOfTheMatch": 46,
+          "shotSuccessRate": 18,
+          "passesMade": 4435,
+          "passSuccessRate": 84,
+          "tacklesMade": 479,
+          "tackleSuccessRate": 38,
+          "cleanSheetsDef": 21,
+          "cleanSheetsGK": 0,
+          "redCards": 3,
+          "ratingAve": 7.3
+        },
+        {
+          "name": "g-dragon406",
+          "playerName": "snape",
+          "position": "forward",
+          "overall": 78,
+          "gamesPlayed": 7,
+          "winRate": 14,
+          "goals": 1,
+          "assists": 0,
+          "averageRating": 6.5,
+          "manOfTheMatch": 0,
+          "shotSuccessRate": 100,
+          "passesMade": 63,
+          "passSuccessRate": 78,
+          "tacklesMade": 3,
+          "tackleSuccessRate": 27,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.5
+        },
+        {
+          "name": "Dokdo4866",
+          "playerName": "Dokdo",
+          "position": "defender",
+          "overall": 84,
+          "gamesPlayed": 400,
+          "winRate": 37,
+          "goals": 18,
+          "assists": 19,
+          "averageRating": 7.4,
+          "manOfTheMatch": 65,
+          "shotSuccessRate": 11,
+          "passesMade": 4087,
+          "passSuccessRate": 75,
+          "tacklesMade": 370,
+          "tackleSuccessRate": 16,
+          "cleanSheetsDef": 128,
+          "cleanSheetsGK": 0,
+          "redCards": 5,
+          "ratingAve": 7.4
+        },
+        {
+          "name": "JebalGazua",
+          "playerName": "",
+          "position": "",
+          "overall": 0,
+          "gamesPlayed": 9,
+          "winRate": 66,
+          "goals": 6,
+          "assists": 3,
+          "averageRating": 6.9,
+          "manOfTheMatch": 0,
+          "shotSuccessRate": 54,
+          "passesMade": 61,
+          "passSuccessRate": 64,
+          "tacklesMade": 8,
+          "tackleSuccessRate": 20,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.9
+        },
+        {
+          "name": "LOTTO_KOR",
+          "playerName": "S. CHOI",
+          "position": "midfielder",
+          "overall": 81,
+          "gamesPlayed": 149,
+          "winRate": 36,
+          "goals": 10,
+          "assists": 30,
+          "averageRating": 7.0,
+          "manOfTheMatch": 5,
+          "shotSuccessRate": 14,
+          "passesMade": 1801,
+          "passSuccessRate": 77,
+          "tacklesMade": 174,
+          "tackleSuccessRate": 30,
+          "cleanSheetsDef": 1,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 7.0
+        },
+        {
+          "name": "ehztl23",
+          "playerName": "EZ",
+          "position": "midfielder",
+          "overall": 83,
+          "gamesPlayed": 36,
+          "winRate": 33,
+          "goals": 2,
+          "assists": 1,
+          "averageRating": 6.7,
+          "manOfTheMatch": 1,
+          "shotSuccessRate": 28,
+          "passesMade": 385,
+          "passSuccessRate": 83,
+          "tacklesMade": 26,
+          "tackleSuccessRate": 50,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.7
+        },
+        {
+          "name": "molilinn",
+          "playerName": "D. Morishima",
+          "position": "forward",
+          "overall": 84,
+          "gamesPlayed": 49,
+          "winRate": 44,
+          "goals": 16,
+          "assists": 15,
+          "averageRating": 6.8,
+          "manOfTheMatch": 2,
+          "shotSuccessRate": 17,
+          "passesMade": 375,
+          "passSuccessRate": 62,
+          "tacklesMade": 29,
+          "tackleSuccessRate": 38,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 1,
+          "ratingAve": 6.8
+        },
+        {
+          "name": "NobleCell9822",
+          "playerName": "TOKONA X",
+          "position": "forward",
+          "overall": 85,
+          "gamesPlayed": 299,
+          "winRate": 35,
+          "goals": 90,
+          "assists": 46,
+          "averageRating": 6.6,
+          "manOfTheMatch": 22,
+          "shotSuccessRate": 24,
+          "passesMade": 2637,
+          "passSuccessRate": 70,
+          "tacklesMade": 317,
+          "tackleSuccessRate": 49,
+          "cleanSheetsDef": 1,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.6
+        },
+        {
+          "name": "dududada3472",
+          "playerName": "KING",
+          "position": "forward",
+          "overall": 85,
+          "gamesPlayed": 439,
+          "winRate": 37,
+          "goals": 244,
+          "assists": 73,
+          "averageRating": 6.7,
+          "manOfTheMatch": 26,
+          "shotSuccessRate": 31,
+          "passesMade": 4306,
+          "passSuccessRate": 76,
+          "tacklesMade": 277,
+          "tackleSuccessRate": 26,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 0,
+          "redCards": 0,
+          "ratingAve": 6.7
+        },
+        {
+          "name": "DAMIVERPOOL",
+          "playerName": "DAMIVERPOOL",
+          "position": "defender",
+          "overall": 75,
+          "gamesPlayed": 32,
+          "winRate": 43,
+          "goals": 0,
+          "assists": 0,
+          "averageRating": 6.8,
+          "manOfTheMatch": 3,
+          "shotSuccessRate": 0,
+          "passesMade": 328,
+          "passSuccessRate": 83,
+          "tacklesMade": 21,
+          "tackleSuccessRate": 43,
+          "cleanSheetsDef": 9,
+          "cleanSheetsGK": 1,
+          "redCards": 1,
+          "ratingAve": 6.8
+        },
+        {
+          "name": "yj8984",
+          "playerName": "J. YJ",
+          "position": "forward",
+          "overall": 86,
+          "gamesPlayed": 428,
+          "winRate": 36,
+          "goals": 70,
+          "assists": 145,
+          "averageRating": 6.9,
+          "manOfTheMatch": 21,
+          "shotSuccessRate": 17,
+          "passesMade": 5184,
+          "passSuccessRate": 68,
+          "tacklesMade": 347,
+          "tackleSuccessRate": 17,
+          "cleanSheetsDef": 8,
+          "cleanSheetsGK": 0,
+          "redCards": 1,
+          "ratingAve": 6.9
+        },
+        {
+          "name": "KRSeunghoon",
+          "playerName": "J. Yates",
+          "position": "goalkeeper",
+          "overall": 81,
+          "gamesPlayed": 22,
+          "winRate": 54,
+          "goals": 0,
+          "assists": 0,
+          "averageRating": 6.1,
+          "manOfTheMatch": 1,
+          "shotSuccessRate": 0,
+          "passesMade": 78,
+          "passSuccessRate": 75,
+          "tacklesMade": 0,
+          "tackleSuccessRate": 0,
+          "cleanSheetsDef": 0,
+          "cleanSheetsGK": 9,
+          "redCards": 0,
+          "ratingAve": 6.1
+        }
+      ],
+      "league": {
+        "clubId": 331042,
+        "clubName": "DOKDO FC",
+        "currentDivision": 5,
+        "bestDivision": 4,
+        "gamesPlayed": 62,
+        "wins": 23,
+        "ties": 10,
+        "losses": 29,
+        "goals": 100,
+        "goalsAgainst": 103,
+        "cleanSheets": 124,
+        "points": 46,
+        "promotions": 12,
+        "relegations": 9,
+        "reputationTier": 2,
+        "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l243.png"
+      },
+      "aggregateProvenance": {
+        "memberTotals:ririxid": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:eden0420_pc": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:k_playaz": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:jjang222": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:dokdo4866": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:lotto_kor": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:ehztl23": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:noblecell9822": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:dududada3472": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:damiverpool": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:yj8984": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "memberTotals:krseunghoon": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "sourceUrl": "https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042",
+          "asOf": "2026-12-07T02:25:13.115Z",
+          "observedAt": "2026-12-07T02:25:13.115Z",
+          "acquisition": "one-time observation; automatic collection unchanged"
+        },
+        "overall": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:45:03.504Z",
+          "observedAt": "2026-12-07T02:45:03.504Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "gamesPlayed",
+            "wins",
+            "ties",
+            "losses",
+            "goals",
+            "goalsAgainst",
+            "skillRating",
+            "promotions",
+            "relegations",
+            "bestDivision"
+          ]
+        },
+        "rating": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:45:03.504Z",
+          "observedAt": "2026-12-07T02:45:03.504Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "skillRating"
+          ]
+        },
+        "division": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:43:40.996Z",
+          "observedAt": "2026-12-07T02:43:40.996Z",
+          "acquisition": "one-time observation",
+          "fields": [
+            "currentDivision",
+            "bestDivision"
+          ]
+        },
+        "seasonLeague": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:34.065Z",
+          "fields": [
+            "gamesPlayed",
+            "wins",
+            "ties",
+            "losses",
+            "goals",
+            "goalsAgainst",
+            "currentDivision",
+            "bestDivision",
+            "points"
+          ]
+        },
+        "memberDetails:hiroak47": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef"
+          ]
+        },
+        "memberDetails:ririxid": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "manOfTheMatch",
+            "shotSuccessRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef",
+            "cleanSheetsGK",
+            "redCards"
+          ]
+        },
+        "memberDetails:eden0420_pc": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "averageRating",
+            "manOfTheMatch",
+            "shotSuccessRate",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef",
+            "ratingAve"
+          ]
+        },
+        "memberDetails:sasas-kop": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "shotSuccessRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:k_playaz": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:jjang222": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "manOfTheMatch",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef",
+            "redCards"
+          ]
+        },
+        "memberDetails:g-dragon406": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:dokdo4866": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "manOfTheMatch",
+            "passesMade",
+            "tacklesMade",
+            "cleanSheetsDef"
+          ]
+        },
+        "memberDetails:jebalgazua": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "shotSuccessRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:lotto_kor": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "manOfTheMatch",
+            "shotSuccessRate",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef"
+          ]
+        },
+        "memberDetails:ehztl23": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "averageRating",
+            "manOfTheMatch",
+            "shotSuccessRate",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "ratingAve"
+          ]
+        },
+        "memberDetails:molilinn": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "redCards"
+          ]
+        },
+        "memberDetails:noblecell9822": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "shotSuccessRate",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:dududada3472": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "manOfTheMatch",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate"
+          ]
+        },
+        "memberDetails:damiverpool": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "averageRating",
+            "manOfTheMatch",
+            "passesMade",
+            "passSuccessRate",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef",
+            "cleanSheetsGK",
+            "redCards",
+            "ratingAve"
+          ]
+        },
+        "memberDetails:yj8984": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "manOfTheMatch",
+            "passesMade",
+            "tacklesMade",
+            "tackleSuccessRate",
+            "cleanSheetsDef",
+            "redCards"
+          ]
+        },
+        "memberDetails:krseunghoon": {
+          "source": "EA Clubs (unofficial manual observation)",
+          "asOf": "2026-12-07T02:55:27.993Z",
+          "fields": [
+            "winRate",
+            "averageRating",
+            "passesMade",
+            "passSuccessRate",
+            "cleanSheetsGK",
+            "ratingAve"
+          ]
+        }
+      }
     }
   ]
 }
