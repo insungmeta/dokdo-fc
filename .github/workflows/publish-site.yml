@@ -17,6 +17,9 @@ on:
       - 'assets/**'
       - 'push/**'
       - 'site.webmanifest'
+      - 'data/dashboard.json'
+      - 'data/history.json'
+      - 'data/status.json'
       - '.github/workflows/publish-site.yml'
   workflow_dispatch:
 
