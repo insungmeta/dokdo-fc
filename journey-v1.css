@@ -8,3 +8,11 @@
 .dj-home-picker{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 16px;border:1px solid #507e68;border-radius:10px;background:#19382e}.dj-home-picker label{font-weight:700;color:#e5f4eb;font-size:14px;white-space:nowrap}.dj-home-picker select{flex:1;min-width:0;background:#122c24;color:#f1f7f4;border:1px solid #557c69;border-radius:7px;padding:10px;font:inherit;font-size:16px}.dj-home-link{margin-top:8px}
 
 .dj-home-link strong{font-size:22px;letter-spacing:1px;font-weight:800}.dj-lab .panel-head h3{letter-spacing:1px;font-weight:800}
+
+/* One MY CAREER card: title and player selection belong to the same feature. */
+.dj-home-card{display:grid;gap:12px;margin:12px 0 16px;padding:16px 18px;border:1px solid #507e68;border-radius:10px;background:linear-gradient(110deg,#153c30,#203a32);min-width:0}
+.dj-home-card>.dj-home-link{padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0}
+.dj-home-card>.dj-home-picker{padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0;gap:10px}
+.dj-home-card>.dj-home-picker label{font-size:12px;color:#c7dfd1}
+.dj-home-card>.dj-home-picker select{width:100%;min-width:0}
+@media(max-width:480px){.dj-home-card{padding:14px;gap:10px}.dj-home-card>.dj-home-link strong{font-size:21px}.dj-home-card>.dj-home-picker{gap:8px}}

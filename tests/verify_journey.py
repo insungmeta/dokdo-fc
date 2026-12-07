@@ -14,6 +14,8 @@ try:
         w=WebDriverWait(driver,30)
         w.until(lambda d:not d.find_element(By.ID,'djHomePlayer').get_attribute('disabled'))
         assert driver.find_element(By.CSS_SELECTOR,'.dj-home-link strong').text=='MY CAREER'
+        assert len(driver.find_elements(By.CSS_SELECTOR,'.dj-home-card'))==1
+        assert driver.execute_script("const c=document.querySelector('.dj-home-card'),p=document.querySelector('.dj-home-picker'),l=document.querySelector('.dj-home-link');return p.parentElement===c&&l.parentElement===c&&getComputedStyle(p).borderTopWidth==='0px'&&getComputedStyle(l).borderTopWidth==='0px'&&c.scrollWidth<=c.clientWidth+2")
         Select(driver.find_element(By.ID,'djHomePlayer')).select_by_index(1)
         w.until(lambda d:d.current_url.endswith('#dokdoJourney'))
         w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
