@@ -22,9 +22,21 @@ try:
         Select(driver.find_element(By.ID,'djHomePlayer')).select_by_value('dududada3472')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#djPersonal .iv-rates')))
         assert '439' in driver.find_element(By.ID,'djPersonal').text
+        assert '317' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-career-hero').text
+        assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-career-trend').is_displayed()
+        assert driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-milestone svg').is_displayed()
+        assert driver.execute_script("const e=document.querySelector('#dokdoJourney');return e.scrollWidth<=e.clientWidth+2")
         assert '76%' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-rates').text
         assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-advanced')
         assert not driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-advanced').get_attribute('open')
+        driver.get(base+'#players')
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#leaderRows .iv-ranking-row .iv-rank-rail')))
+        assert '244' in driver.find_element(By.CSS_SELECTOR,'#leaderRows .iv-ranking-row').text
+        driver.execute_script("document.querySelector('[data-leader=rating]').click()")
+        assert driver.find_elements(By.CSS_SELECTOR,'#leaderRows .iv-ranking-row .iv-rank-rail')
+        assert driver.execute_script("const e=document.querySelector('#leaderRows');return e.scrollWidth<=e.clientWidth+2")
+        driver.execute_script("document.querySelector('[data-leader=cards]').click()")
+        assert driver.find_elements(By.CSS_SELECTOR,'#leaderRows .iv-card-rail')
         driver.get(base+'#matches')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#matchList [data-game]')))
         driver.execute_script("document.querySelector('#matchList [data-game]').click()")

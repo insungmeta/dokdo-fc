@@ -81,5 +81,42 @@ function reviewOverview(m,sides,unavailable=false){
  return head+'<div class="iv-review-legend"><span><i></i> DOKDO FC</span><span><i></i> '+esc(m.opponentName||tr('상대팀','Opponent'))+'</span></div><div class="iv-review-rates">'+reviewRates(sides).map(({label,sides:[x,y]})=>'<article class="iv-review-rate"><h4>'+esc(label)+'</h4><div class="iv-review-rate-values"><div><b>'+fmt(x)+'</b><small>'+fraction(x)+'</small></div><div><b>'+fmt(y)+'</b><small>'+fraction(y)+'</small></div></div><div class="iv-review-rate-bars">'+[x,y].map(s=>'<div class="iv-rail'+(s.value===null?' iv-unknown':'')+'" role="img" aria-label="'+esc(label+' '+fmt(s))+'">'+(s.value===null?'':'<i style="width:'+s.value+'%"></i>')+'</div>').join('')+'</div></article>').join('')+'</div><p class="iv-review-note">'+tr('수집 선수 기준 · DFC ','Recorded human players · DFC ')+sides[0].length+tr('명 / 상대 ',' / opponent ')+sides[1].length+tr('명 · AI 제외 · — 미수집 또는 시도 없음',' · AI excluded · — unavailable or no attempts')+'</p>';
 }
 
-const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates,partition,zoneCounts,eventSummary,advancedRows,advancedPanel,observedRate,reviewRates,reviewOverview};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
+
+/* Player visuals use the exact existing category values and observed career fields. */
+function rankRail(value,max,kind,cardText){
+ if(kind==='cards'){
+  const m=String(cardText||'').match(/🟨\s*(\d+)\s*·\s*🟥\s*(\d+)/u);
+  if(!m)return '';
+  const y=Number(m[1]),r=Number(m[2]),scale=Math.max(1,max,y+r);
+  return '<div class="iv-rank-rail iv-card-rail" role="img" aria-label="'+esc(tr('경고 ','Yellow ')+y+' · '+tr('퇴장 ','Red ')+r)+'"><i style="width:'+100*y/scale+'%"></i><i style="width:'+100*r/scale+'%"></i></div>';
+ }
+ const x=n(value),m=n(max);
+ return '<div class="iv-rank-rail'+(x===null?' iv-unknown':'')+'" role="img" aria-label="'+esc(x===null?tr('미수집','Unavailable'):x+' / '+m)+'">'+(x===null||!m?'':'<i style="width:'+Math.min(100,100*x/m)+'%"></i>')+'</div>';
+}
+function careerHero(p){
+ const g=n(p.goals),a=n(p.assists),apps=n(p.gamesPlayed),mvp=n(p.manOfTheMatch),rating=n(p.ratingAve),sum=g!==null&&a!==null?g+a:null;
+ const fraction=sum>0?100*g/sum:null;
+ const role=({forward:'FW',midfielder:'MF',defender:'DF',goalkeeper:'GK'})[String(p.favoritePosition||p.position||'').toLowerCase()]||'DFC';
+ return '<div class="iv-career-hero" translate="no"><div class="iv-career-id"><div class="iv-career-avatar" aria-hidden="true">'+esc(String(p.name||'D').slice(0,2).toUpperCase())+'</div><div><small>PLAYER / '+esc(role)+'</small><strong>'+esc(p.name||'')+'</strong><span>'+tr('EA 시즌 누적 기록','EA saved season totals')+'</span></div></div><div class="iv-career-main"><div><small>'+tr('공격 기여 (골 + 도움)','Goal contributions')+'</small><b>'+show(sum)+'</b><span>'+tr('경기당 ','Per game ')+(apps>0&&sum!==null?show(sum/apps,2):'—')+'</span></div><div class="iv-career-split"><div><small>'+tr('득점','Goals')+'</small><b>'+show(g)+'</b></div><div><small>'+tr('도움','Assists')+'</small><b>'+show(a)+'</b></div>'+(fraction===null?'<div class="iv-rank-rail iv-unknown"></div>':'<div class="iv-contribution-rail" role="img" aria-label="'+esc(tr('득점 ','Goals ')+g+' · '+tr('도움 ','Assists ')+a)+'"><i style="width:'+fraction+'%"></i><i style="width:'+(100-fraction)+'%"></i></div>')+'</div></div><div class="iv-career-minis"><div><small>'+tr('출전','Apps')+'</small><b>'+show(apps)+'</b></div><div><small>MVP</small><b>'+show(mvp)+'</b></div><div><small>'+tr('평균 평점','Avg rating')+'</small><b>'+show(rating>0&&rating<=10?rating:null,2)+'</b></div></div></div>';
+}
+function careerCoverage(apps,details,recent){
+ return '<div class="iv-career-coverage" translate="no"><div><small>'+tr('시즌 누적 출전','Season appearances')+'</small><b>'+show(n(apps))+'</b></div><span aria-hidden="true">≠</span><div><small>'+tr('확인된 상세 출전','Recorded detailed apps')+'</small><b>'+show(n(details))+'</b></div></div><p class="iv-foot">'+tr('집계 범위가 다릅니다. 아래 그래프는 확인된 최근 ','Different scopes. Chart below: last ')+recent+tr('회 출전만 표시합니다.',' recorded appearances.')+'</p>';
+}
+function careerTrend(rows){
+ if(!rows.length)return '';
+ const rs=[...rows].slice(0,10).reverse().map(({m,p})=>({date:fmtDate(m.timestamp),g:n(p.goals),a:n(p.assists),r:n(p.rating)}));
+ const peak=Math.max(1,...rs.flatMap(x=>[x.g??0,x.a??0]));
+ const rates=rs.filter(x=>x.r>0&&x.r<=10);
+ const avg=rates.length?rates.reduce((s,x)=>s+x.r,0)/rates.length:null;
+ const w=320,h=64,x=i=>16+288*(i+.5)/rs.length,y=r=>58-50*r/10;
+ const parts=[];let prev=null;
+ rs.forEach((p,i)=>{if(!(p.r>0&&p.r<=10)){prev=null;return}const q=[x(i),y(p.r)];if(prev)parts.push('<line x1="'+prev[0]+'" y1="'+prev[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#c6f24d" stroke-width="2.4"/>');parts.push('<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3.3" fill="#c6f24d"><title>'+esc(p.date+' · '+p.r)+'</title></circle>');prev=q});
+ return '<div class="iv-career-trend" translate="no"><div class="iv-legend"><span><i></i>'+tr('득점','Goals')+'</span><span><i class="iv-blue"></i>'+tr('도움','Assists')+'</span></div><div class="iv-career-columns">'+rs.map(p=>'<div class="iv-career-col" title="'+esc(p.date+' · '+tr('득점 ','Goals ')+show(p.g)+' / '+tr('도움 ','Assists ')+show(p.a))+'"><div class="iv-columns">'+[p.g,p.a].map((z,i)=>'<span class="iv-column'+(i?' iv-away':'')+(z===null?' iv-col-missing':'')+'"><b>'+show(z)+'</b>'+(z===null?'':'<i style="height:'+100*z/peak+'%"></i>')+'</span>').join('')+'</div><small>'+esc(p.date)+'</small></div>').join('')+'</div><div class="iv-career-rating-head"><span>'+tr('최근 평점 흐름','Recent rating trend')+'</span><b>'+show(avg,2)+'</b><small>'+rates.length+'/'+rs.length+'</small></div><svg class="iv-career-rating" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(rs.map(p=>p.date+' '+(p.r>0&&p.r<=10?p.r:'—')).join(', '))+'"><path d="M16 8H304 M16 33H304 M16 58H304" stroke="#47616d" stroke-dasharray="3 4" fill="none"/>'+parts.join('')+'</svg><p class="iv-foot">'+tr('왼쪽 과거 → 오른쪽 최신 · — 미수집 · 평점 축 0–10','Oldest → newest · — unavailable · rating scale 0–10')+'</p></div>';
+}
+function milestoneDial(g,label){
+ const p=n(g.percent),pc=p===null?0:Math.min(100,p),remaining=Math.max(0,g.next-g.current);
+ return '<article class="iv-milestone"><svg viewBox="0 0 60 60" role="img" aria-label="'+esc(label+' '+show(pc,1)+'%')+'"><circle cx="30" cy="30" r="24" stroke="#304a55" stroke-width="5" fill="none"/><circle cx="30" cy="30" r="24" stroke="#c6f24d" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="'+pc+' '+(100-pc)+'" transform="rotate(-90 30 30)" stroke-linecap="round"/><text x="30" y="33.5" text-anchor="middle" fill="#e9f6e3" font-size="11" font-weight="800">'+(g.done?'✓':Math.round(pc)+'%')+'</text></svg><div><strong>'+esc(label)+'</strong><b>'+g.current+' / '+g.next+'</b><small>'+esc(g.done?tr('목표 달성','Target reached'):tr('다음 목표까지 ','To target ')+remaining)+'</small></div></article>';
+}
+
+const api={n,matches,goalFlow,rateRows,pairs,wdl,positionMix,metric,passRate,matchPairs,profileRates,partition,zoneCounts,eventSummary,advancedRows,advancedPanel,observedRate,reviewRates,reviewOverview,rankRail,careerHero,careerCoverage,careerTrend,milestoneDial};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.DokdoVisual=api;
 })(typeof window!=='undefined'?window:globalThis);
