@@ -307388,7 +307388,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 9,
+          "passAttempts": 13,
+          "tacklesMade": 3,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307403,7 +307410,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.5
+          "rating": 6.5,
+          "passesMade": 11,
+          "passAttempts": 16,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307418,7 +307432,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.2
+          "rating": 6.2,
+          "passesMade": 9,
+          "passAttempts": 11,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307433,7 +307454,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.4
+          "rating": 6.4,
+          "passesMade": 8,
+          "passAttempts": 13,
+          "tacklesMade": 0,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -307450,37 +307478,58 @@
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.2
+          "rating": 6.2,
+          "passesMade": 12,
+          "passAttempts": 15,
+          "tacklesMade": 0,
+          "tackleAttempts": 10,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 925371246,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 925371246",
-          "nameVerified": false,
+          "name": "Landsty",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 15,
+          "passAttempts": 16,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 996993980,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 996993980",
-          "nameVerified": false,
+          "name": "Yonentus",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 19,
+          "passAttempts": 23,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307495,22 +307544,36 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.2
+          "rating": 6.2,
+          "passesMade": 12,
+          "passAttempts": 19,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 1846734645,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 1846734645",
-          "nameVerified": false,
+          "name": "Tayloroos08",
+          "nameVerified": true,
           "position": "forward",
           "goals": 1,
           "assists": 0,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 12,
+          "passAttempts": 15,
+          "tacklesMade": 2,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307525,7 +307588,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 12,
+          "passAttempts": 13,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
@@ -307540,52 +307610,80 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 8.1
+          "rating": 8.1,
+          "passesMade": 24,
+          "passAttempts": 27,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 1004709763517,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 1004709763517",
-          "nameVerified": false,
+          "name": "KaneKruger",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 10,
+          "passAttempts": 13,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 1004896500416,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 1004896500416",
-          "nameVerified": false,
+          "name": "Poti-R10",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 16,
+          "passAttempts": 17,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236968073280462",
           "clubId": 94081,
           "playerId": 1005790357548,
           "timestamp": "2026-12-06T18:39:04+00:00",
-          "name": "ID 1005790357548",
-          "nameVerified": false,
+          "name": "12218037",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 1,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5498,
-          "rating": 7.7
+          "rating": 7.7,
+          "passesMade": 23,
+          "passAttempts": 25,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -307593,6 +307691,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -307621,7 +307724,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 8.5
+          "rating": 8.5,
+          "passesMade": 10,
+          "passAttempts": 13,
+          "tacklesMade": 5,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236732485450149",
@@ -307636,7 +307746,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 8.0
+          "rating": 8.0,
+          "passesMade": 17,
+          "passAttempts": 19,
+          "tacklesMade": 2,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236732485450149",
@@ -307651,7 +307768,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 12,
+          "passAttempts": 14,
+          "tacklesMade": 0,
+          "tackleAttempts": 17,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236732485450149",
@@ -307666,7 +307790,14 @@
           "shots": 7,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 7.2
+          "rating": 7.2,
+          "passesMade": 11,
+          "passAttempts": 11,
+          "tacklesMade": 2,
+          "tackleAttempts": 9,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236732485450149",
@@ -307681,7 +307812,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 7.1
+          "rating": 7.1,
+          "passesMade": 11,
+          "passAttempts": 15,
+          "tacklesMade": 0,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -307690,30 +307828,44 @@
           "clubId": 1666177,
           "playerId": 1004462120088,
           "timestamp": "2026-12-06T18:21:02+00:00",
-          "name": "ID 1004462120088",
-          "nameVerified": false,
+          "name": "kingjeongwoo",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 6.9
+          "rating": 6.9,
+          "passesMade": 19,
+          "passAttempts": 28,
+          "tacklesMade": 0,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236732485450149",
           "clubId": 1666177,
           "playerId": 1006506755498,
           "timestamp": "2026-12-06T18:21:02+00:00",
-          "name": "ID 1006506755498",
-          "nameVerified": false,
+          "name": "PuDing2712",
+          "nameVerified": true,
           "position": "forward",
           "goals": 0,
           "assists": 0,
           "shots": 3,
           "saves": 0,
           "secondsPlayed": 5541,
-          "rating": 6.1
+          "rating": 6.1,
+          "passesMade": 9,
+          "passAttempts": 13,
+          "tacklesMade": 2,
+          "tackleAttempts": 8,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -307721,6 +307873,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -307749,7 +307906,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 6.9
+          "rating": 6.9,
+          "passesMade": 12,
+          "passAttempts": 13,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
@@ -307764,7 +307928,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 8.1
+          "rating": 8.1,
+          "passesMade": 11,
+          "passAttempts": 16,
+          "tacklesMade": 3,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
@@ -307779,7 +307950,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 8.4
+          "rating": 8.4,
+          "passesMade": 14,
+          "passAttempts": 18,
+          "tacklesMade": 1,
+          "tackleAttempts": 25,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
@@ -307794,7 +307972,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 8,
+          "passAttempts": 9,
+          "tacklesMade": 0,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
@@ -307809,7 +307994,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 18,
+          "passAttempts": 23,
+          "tacklesMade": 3,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -307818,45 +308010,66 @@
           "clubId": 2316003,
           "playerId": 863216390,
           "timestamp": "2026-12-06T18:02:45+00:00",
-          "name": "ID 863216390",
-          "nameVerified": false,
+          "name": "Efforia_JAPAN",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 7.8
+          "rating": 7.8,
+          "passesMade": 30,
+          "passAttempts": 38,
+          "tacklesMade": 2,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
           "clubId": 2316003,
           "playerId": 1006018713772,
           "timestamp": "2026-12-06T18:02:45+00:00",
-          "name": "ID 1006018713772",
-          "nameVerified": false,
+          "name": "Xccuractebobo",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 18,
+          "passAttempts": 20,
+          "tacklesMade": 0,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236696442170085",
           "clubId": 2316003,
           "playerId": 1008005252763,
           "timestamp": "2026-12-06T18:02:45+00:00",
-          "name": "ID 1008005252763",
-          "nameVerified": false,
+          "name": "hsbdsb",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5492,
-          "rating": 5.3
+          "rating": 5.3,
+          "passesMade": 5,
+          "passAttempts": 6,
+          "tacklesMade": 0,
+          "tackleAttempts": 4,
+          "redCards": 1,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -307864,6 +308077,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -307892,7 +308110,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 6.5
+          "rating": 6.5,
+          "passesMade": 12,
+          "passAttempts": 12,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236648383330384",
@@ -307907,7 +308132,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 6.1
+          "rating": 6.1,
+          "passesMade": 11,
+          "passAttempts": 15,
+          "tacklesMade": 0,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236648383330384",
@@ -307922,7 +308154,14 @@
           "shots": 4,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 8.8
+          "rating": 8.8,
+          "passesMade": 15,
+          "passAttempts": 19,
+          "tacklesMade": 2,
+          "tackleAttempts": 14,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236648383330384",
@@ -307937,7 +308176,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 7.6
+          "rating": 7.6,
+          "passesMade": 18,
+          "passAttempts": 26,
+          "tacklesMade": 2,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -307954,7 +308200,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 6.9
+          "rating": 6.9,
+          "passesMade": 21,
+          "passAttempts": 28,
+          "tacklesMade": 2,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236648383330384",
@@ -307969,7 +308222,14 @@
           "shots": 3,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 12,
+          "passAttempts": 20,
+          "tacklesMade": 2,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236648383330384",
@@ -307984,7 +308244,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5472,
-          "rating": 8.1
+          "rating": 8.1,
+          "passesMade": 21,
+          "passAttempts": 26,
+          "tacklesMade": 2,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -307992,6 +308259,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308020,7 +308292,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.1
+          "rating": 6.1,
+          "passesMade": 5,
+          "passAttempts": 8,
+          "tacklesMade": 1,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
@@ -308035,7 +308314,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.4
+          "rating": 6.4,
+          "passesMade": 13,
+          "passAttempts": 19,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
@@ -308050,7 +308336,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.5
+          "rating": 6.5,
+          "passesMade": 12,
+          "passAttempts": 13,
+          "tacklesMade": 2,
+          "tackleAttempts": 18,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
@@ -308065,7 +308358,14 @@
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.2
+          "rating": 6.2,
+          "passesMade": 10,
+          "passAttempts": 19,
+          "tacklesMade": 0,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -308074,150 +308374,220 @@
           "clubId": 536381,
           "playerId": 266579337,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 266579337",
-          "nameVerified": false,
+          "name": "Jandiman2",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 8.1
+          "rating": 8.1,
+          "passesMade": 19,
+          "passAttempts": 25,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1787700813,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1787700813",
-          "nameVerified": false,
+          "name": "Too_Cats",
+          "nameVerified": true,
           "position": "forward",
           "goals": 0,
           "assists": 1,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 7,
+          "passAttempts": 9,
+          "tacklesMade": 1,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1837275494,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1837275494",
-          "nameVerified": false,
+          "name": "Podone",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 12,
+          "passAttempts": 12,
+          "tacklesMade": 2,
+          "tackleAttempts": 4,
+          "redCards": 1,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1005246614051,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1005246614051",
-          "nameVerified": false,
+          "name": "Anu_Orb",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.9
+          "rating": 6.9,
+          "passesMade": 7,
+          "passAttempts": 9,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1006419117364,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1006419117364",
-          "nameVerified": false,
+          "name": "Ugletang",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 17,
+          "passAttempts": 22,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1006504807816,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1006504807816",
-          "nameVerified": false,
+          "name": "73ocean",
+          "nameVerified": true,
           "position": "forward",
           "goals": 2,
           "assists": 0,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 8.0
+          "rating": 8.0,
+          "passesMade": 14,
+          "passAttempts": 18,
+          "tacklesMade": 4,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1006889088880,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1006889088880",
-          "nameVerified": false,
+          "name": "Chiesa0401",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.8
+          "rating": 6.8,
+          "passesMade": 9,
+          "passAttempts": 10,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1007283312609,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1007283312609",
-          "nameVerified": false,
+          "name": "MUSEdijk",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 7,
+          "passAttempts": 9,
+          "tacklesMade": 0,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1008114968445,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1008114968445",
-          "nameVerified": false,
+          "name": "05_Chebi",
+          "nameVerified": true,
           "position": "forward",
           "goals": 0,
           "assists": 0,
           "shots": 4,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 5.8
+          "rating": 5.8,
+          "passesMade": 5,
+          "passAttempts": 6,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236606366260149",
           "clubId": 536381,
           "playerId": 1008984755902,
           "timestamp": "2026-12-06T17:19:48+00:00",
-          "name": "ID 1008984755902",
-          "nameVerified": false,
+          "name": "nanwony",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5490,
-          "rating": 6.8
+          "rating": 6.8,
+          "passesMade": 11,
+          "passAttempts": 19,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -308225,6 +308595,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308253,7 +308628,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 8.2
+          "rating": 8.2,
+          "passesMade": 12,
+          "passAttempts": 14,
+          "tacklesMade": 2,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308268,7 +308650,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.8
+          "rating": 7.8,
+          "passesMade": 39,
+          "passAttempts": 41,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308283,7 +308672,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 24,
+          "passAttempts": 29,
+          "tacklesMade": 1,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308298,7 +308694,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 9.2
+          "rating": 9.2,
+          "passesMade": 20,
+          "passAttempts": 21,
+          "tacklesMade": 2,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308313,7 +308716,14 @@
           "shots": 5,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 5.9
+          "rating": 5.9,
+          "passesMade": 10,
+          "passAttempts": 11,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308328,7 +308738,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.3
+          "rating": 6.3,
+          "passesMade": 14,
+          "passAttempts": 20,
+          "tacklesMade": 1,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -308345,7 +308762,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.2
+          "rating": 7.2,
+          "passesMade": 15,
+          "passAttempts": 19,
+          "tacklesMade": 0,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308360,7 +308784,14 @@
           "shots": 7,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 10,
+          "passAttempts": 17,
+          "tacklesMade": 0,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308375,7 +308806,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 8.0
+          "rating": 8.0,
+          "passesMade": 16,
+          "passAttempts": 22,
+          "tacklesMade": 5,
+          "tackleAttempts": 8,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236450608060024",
@@ -308390,7 +308828,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.1
+          "rating": 7.1,
+          "passesMade": 9,
+          "passAttempts": 12,
+          "tacklesMade": 2,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -308398,6 +308843,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308426,7 +308876,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 15,
+          "passAttempts": 15,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
@@ -308441,7 +308898,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5042,
-          "rating": 8.3
+          "rating": 8.3,
+          "passesMade": 27,
+          "passAttempts": 31,
+          "tacklesMade": 3,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
@@ -308456,7 +308920,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 6.5
+          "rating": 6.5,
+          "passesMade": 12,
+          "passAttempts": 16,
+          "tacklesMade": 5,
+          "tackleAttempts": 8,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
@@ -308471,7 +308942,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 7.1
+          "rating": 7.1,
+          "passesMade": 6,
+          "passAttempts": 12,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
@@ -308486,7 +308964,14 @@
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 10,
+          "passAttempts": 15,
+          "tacklesMade": 1,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
@@ -308501,7 +308986,14 @@
           "shots": 3,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 7.6
+          "rating": 7.6,
+          "passesMade": 13,
+          "passAttempts": 16,
+          "tacklesMade": 0,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -308510,45 +309002,66 @@
           "clubId": 2327351,
           "playerId": 862304564,
           "timestamp": "2026-12-06T16:41:52+00:00",
-          "name": "ID 862304564",
-          "nameVerified": false,
+          "name": "Rosenbauer49",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 6.4
+          "rating": 6.4,
+          "passesMade": 7,
+          "passAttempts": 16,
+          "tacklesMade": 2,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
           "clubId": 2327351,
           "playerId": 1088374842,
           "timestamp": "2026-12-06T16:41:52+00:00",
-          "name": "ID 1088374842",
-          "nameVerified": false,
+          "name": "vmfhxhtm2472",
+          "nameVerified": true,
           "position": "forward",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 5.7
+          "rating": 5.7,
+          "passesMade": 4,
+          "passAttempts": 5,
+          "tacklesMade": 0,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236434570120485",
           "clubId": 2327351,
           "playerId": 1004073828595,
           "timestamp": "2026-12-06T16:41:52+00:00",
-          "name": "ID 1004073828595",
-          "nameVerified": false,
+          "name": "sons22222",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5532,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 14,
+          "passAttempts": 20,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -308556,6 +309069,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308584,7 +309102,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 10,
+          "passAttempts": 11,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308599,7 +309124,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 9.1
+          "rating": 9.1,
+          "passesMade": 36,
+          "passAttempts": 37,
+          "tacklesMade": 3,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308614,7 +309146,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.9
+          "rating": 6.9,
+          "passesMade": 16,
+          "passAttempts": 19,
+          "tacklesMade": 1,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308629,7 +309168,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.2
+          "rating": 7.2,
+          "passesMade": 6,
+          "passAttempts": 9,
+          "tacklesMade": 1,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308644,7 +309190,14 @@
           "shots": 3,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 8.6
+          "rating": 8.6,
+          "passesMade": 16,
+          "passAttempts": 21,
+          "tacklesMade": 1,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308659,7 +309212,14 @@
           "shots": 5,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 7,
+          "passAttempts": 12,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -308676,7 +309236,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.4
+          "rating": 7.4,
+          "passesMade": 11,
+          "passAttempts": 19,
+          "tacklesMade": 3,
+          "tackleAttempts": 9,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308691,7 +309258,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 6,
+          "passAttempts": 10,
+          "tacklesMade": 2,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308706,7 +309280,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 7.6
+          "rating": 7.6,
+          "passesMade": 10,
+          "passAttempts": 13,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236480389720326",
@@ -308721,7 +309302,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5528,
-          "rating": 6.6
+          "rating": 6.6,
+          "passesMade": 13,
+          "passAttempts": 20,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -308729,6 +309317,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308757,7 +309350,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 7.6
+          "rating": 7.6,
+          "passesMade": 12,
+          "passAttempts": 14,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308772,7 +309372,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 8.4
+          "rating": 8.4,
+          "passesMade": 34,
+          "passAttempts": 35,
+          "tacklesMade": 1,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308787,7 +309394,14 @@
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 8.2
+          "rating": 8.2,
+          "passesMade": 19,
+          "passAttempts": 25,
+          "tacklesMade": 0,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308802,7 +309416,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 8.2
+          "rating": 8.2,
+          "passesMade": 11,
+          "passAttempts": 12,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308817,7 +309438,14 @@
           "shots": 9,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 9.3
+          "rating": 9.3,
+          "passesMade": 15,
+          "passAttempts": 22,
+          "tacklesMade": 1,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308832,7 +309460,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 7,
+          "passAttempts": 11,
+          "tacklesMade": 0,
+          "tackleAttempts": 1,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -308849,7 +309484,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 6.8
+          "rating": 6.8,
+          "passesMade": 10,
+          "passAttempts": 18,
+          "tacklesMade": 1,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308864,7 +309506,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 5.5
+          "rating": 5.5,
+          "passesMade": 7,
+          "passAttempts": 12,
+          "tacklesMade": 0,
+          "tackleAttempts": 6,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308879,7 +309528,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 5.8
+          "rating": 5.8,
+          "passesMade": 9,
+          "passAttempts": 15,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236506280520002",
@@ -308894,7 +309550,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5542,
-          "rating": 5.8
+          "rating": 5.8,
+          "passesMade": 7,
+          "passAttempts": 16,
+          "tacklesMade": 1,
+          "tackleAttempts": 8,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -308902,6 +309565,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     },
@@ -308930,7 +309598,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.1
+          "rating": 6.1,
+          "passesMade": 10,
+          "passAttempts": 12,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -308945,7 +309620,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 20,
+          "passAttempts": 28,
+          "tacklesMade": 2,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -308960,7 +309642,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.7
+          "rating": 6.7,
+          "passesMade": 7,
+          "passAttempts": 7,
+          "tacklesMade": 0,
+          "tackleAttempts": 2,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -308975,7 +309664,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.4
+          "rating": 6.4,
+          "passesMade": 13,
+          "passAttempts": 15,
+          "tacklesMade": 2,
+          "tackleAttempts": 18,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -308990,7 +309686,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.1
+          "rating": 6.1,
+          "passesMade": 15,
+          "passAttempts": 16,
+          "tacklesMade": 2,
+          "tackleAttempts": 3,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -309005,7 +309708,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.5
+          "rating": 6.5,
+          "passesMade": 9,
+          "passAttempts": 11,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "opponentPlayers": [
@@ -309014,15 +309724,22 @@
           "clubId": 673986,
           "playerId": 1388568804,
           "timestamp": "2026-12-06T15:42:00+00:00",
-          "name": "ID 1388568804",
-          "nameVerified": false,
+          "name": "Aki12_infantry",
+          "nameVerified": true,
           "position": "forward",
           "goals": 2,
           "assists": 2,
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 10.0
+          "rating": 10.0,
+          "passesMade": 12,
+          "passAttempts": 15,
+          "tacklesMade": 5,
+          "tackleAttempts": 7,
+          "redCards": 0,
+          "manOfTheMatch": 1,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -309037,7 +309754,14 @@
           "shots": 1,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 9.3
+          "rating": 9.3,
+          "passesMade": 22,
+          "passAttempts": 32,
+          "tacklesMade": 2,
+          "tackleAttempts": 5,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -309052,7 +309776,14 @@
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 7.3
+          "rating": 7.3,
+          "passesMade": 23,
+          "passAttempts": 23,
+          "tacklesMade": 1,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -309067,37 +309798,58 @@
           "shots": 2,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 7.8
+          "rating": 7.8,
+          "passesMade": 13,
+          "passAttempts": 15,
+          "tacklesMade": 1,
+          "tackleAttempts": 14,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
           "clubId": 673986,
           "playerId": 1004959319561,
           "timestamp": "2026-12-06T15:42:00+00:00",
-          "name": "ID 1004959319561",
-          "nameVerified": false,
+          "name": "izumo1000",
+          "nameVerified": true,
           "position": "defender",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 6.3
+          "rating": 6.3,
+          "passesMade": 12,
+          "passAttempts": 14,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
           "clubId": 673986,
           "playerId": 1007532230945,
           "timestamp": "2026-12-06T15:42:00+00:00",
-          "name": "ID 1007532230945",
-          "nameVerified": false,
+          "name": "goigoisuBBQ",
+          "nameVerified": true,
           "position": "midfielder",
           "goals": 0,
           "assists": 0,
           "shots": 0,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 7.0
+          "rating": 7.0,
+          "passesMade": 15,
+          "passAttempts": 18,
+          "tacklesMade": 0,
+          "tackleAttempts": 0,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         },
         {
           "matchId": "236512188940234",
@@ -309112,7 +309864,14 @@
           "shots": 3,
           "saves": 0,
           "secondsPlayed": 5482,
-          "rating": 8.2
+          "rating": 8.2,
+          "passesMade": 10,
+          "passAttempts": 10,
+          "tacklesMade": 4,
+          "tackleAttempts": 4,
+          "redCards": 0,
+          "manOfTheMatch": 0,
+          "cleanSheet": 0
         }
       ],
       "detailProvenance": [
@@ -309120,6 +309879,11 @@
           "source": "EA Clubs (unofficial manual observation)",
           "observedAt": "2026-12-07T02:32:26.082Z",
           "scope": "score, player ID, position, goals, assists, rating, shots, saves, secondsPlayed; names only from unambiguous archive identity"
+        },
+        {
+          "source": "EA Clubs (unofficial manual observation)",
+          "observedAt": "2026-12-07T03:05:47.000Z",
+          "scope": "playername mapped to name; pass and tackle counts, red cards, MVP, clean sheet"
         }
       ]
     }
@@ -309184,7 +309948,7 @@
         "error": "EA answered with HTTP 403 for https://proclubs.ea.com/api/fc/clubs/matches?platform=common-gen5&clubIds=331042&matchType=playoffMatch&maxResultCount=10"
       }
     },
-    "revision": "4a861b76a4db940d"
+    "revision": "0a337770bb543647"
   },
   "archiveVersion": 1,
   "league": {
@@ -309629,5 +310393,13 @@
       "cleanSheetsGK",
       "redCards"
     ]
+  },
+  "manualMatchCorrection": {
+    "asOf": "2026-12-07T03:05:47.000Z",
+    "matches": 10,
+    "playerRows": 102,
+    "placeholderNamesCorrected": 27,
+    "verifiedNames": 102,
+    "scope": "names, passes, tackles, red cards, MVP, clean sheets"
   }
 }
