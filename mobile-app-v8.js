@@ -14,6 +14,7 @@ home.insertBefore(banner,hero);
 const journeyLink=document.createElement('a');
 journeyLink.className='dj-home-link';journeyLink.href='#dokdoJourney';journeyLink.setAttribute('translate','no');
 const journeyEnglish=new URLSearchParams(location.search).get('lang')==='en';
+const ownRosterTitle=$('#ownRosterTitle');if(ownRosterTitle)ownRosterTitle.textContent=journeyEnglish?'DOKDO FC player records':'우리 팀 선수 기록';
 journeyLink.innerHTML='<span><small>DOKDO FC · PLAYER PROFILE</small><strong>MY CAREER</strong><span>'+(journeyEnglish?'Select a player to view career records':'선수를 선택하면 개인 기록을 볼 수 있습니다.')+'</span></span><b aria-hidden="true">↗</b>';
 const journeyPick=document.createElement('div');journeyPick.className='dj-home-picker';journeyPick.setAttribute('translate','no');journeyPick.innerHTML='<label for="djHomePlayer">'+(journeyEnglish?'Player':'선수 선택')+'</label><select id="djHomePlayer" disabled><option>'+(journeyEnglish?'Loading players…':'선수 불러오는 중…')+'</option></select>';const careerCard=document.createElement('section');careerCard.className='dj-home-card';careerCard.setAttribute('aria-label','MY CAREER');careerCard.setAttribute('translate','no');careerCard.append(journeyLink,journeyPick);banner.after(careerCard);
 const snapshots=$('#ea-manual-home');if(snapshots)home.insertBefore(snapshots,hero);

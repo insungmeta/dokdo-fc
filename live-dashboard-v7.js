@@ -9,7 +9,7 @@ const human=p=>Number(p?.playerId)>0&&!!name(p)&&!/^(AI|CPU|COM|BOT|VIRTUAL PRO 
 const df=p=>/^(defender|def|df)$/i.test(String(p?.position||p?.favoritePosition||p?.proPos||'').trim());
 const gk=p=>/^(goalkeeper|gk)$/i.test(String(p?.position||p?.favoritePosition||p?.proPos||'').trim());
 const date=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})};
-const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
+const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString(EN()?'en-GB':'ko-KR',{timeZone:'Asia/Seoul'})};
 const missing=m=>{if(!m.dnf)return false;const players=[...(m.players||[]),...(m.opponentPlayers||[])];return !players.length||players.every(p=>['shots','goals','assists','passesMade','passAttempts','interceptions','tacklesMade'].every(k=>!num(p[k]))&&(!num(p.rating)||num(p.rating)===6))};
 let data;try{const response=await fetch('./data/dashboard.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
 // Club-authorized, manually submitted OurProClub observations. Never overwrite EA archive.
