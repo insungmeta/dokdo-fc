@@ -3,7 +3,7 @@
   "clubId": 331042,
   "checkedAt": "2026-12-01T23:10:58.526090+00:00",
   "lastSuccess": "2026-11-28T04:32:53.237101+00:00",
-  "revision": "82f4e92ae24546cc",
+  "revision": "63beee30b34238b3",
   "sources": {
     "club": {
       "lastAttempt": "2026-12-01T23:10:58.526090+00:00",
@@ -60,5 +60,11 @@
       "error": "EA answered with HTTP 403 for https://proclubs.ea.com/api/fc/clubs/matches?platform=common-gen5&clubIds=331042&matchType=playoffMatch&maxResultCount=10"
     }
   },
-  "partial": true
+  "partial": true,
+  "manualMemberObservation": {
+    "asOf": "2026-12-07T02:25:13.115Z",
+    "source": "EA Clubs (unofficial manual observation)",
+    "changedMembers": 12,
+    "scope": "gamesPlayed, goals, assists only"
+  }
 }
