@@ -39,7 +39,7 @@ class LegalNoticeTests(unittest.TestCase):
     def test_no_false_live_source_approval(self):
         html = self.read("index.html")
         self.assertIn("rights-hold", html)
-        self.assertIn("EA 데이터 이용 허가는 확인되지 않았으며 공식 문의 중입니다.", html)
+        self.assertIn("EA 데이터 이용 허가 미확인 · EA 직접 자동 수집 중단", html)
         self.assertNotIn("FC27 · DESIGN CONCEPT V6", html)
         manifest = json.loads(self.read("site.webmanifest"))
         self.assertEqual(manifest["short_name"], "DOKDO FC")
@@ -52,6 +52,14 @@ class LegalNoticeTests(unittest.TestCase):
         self.assertIn("vars.DFC_PAUSE_COLLECTION != 'true'", workflow)
         self.assertIn("This does not resolve the high risk or establish permission", self.read("COMPLIANCE_REVIEW.md"))
         self.assertIn("license", self.read("README.md").lower())
+
+    def test_rights_request_and_independent_analysis(self):
+        for name in ("legal.html", "privacy.html"):
+            html = self.read(name)
+            self.assertIn("처리정지", html)
+            self.assertIn("비공개", html)
+            self.assertIn("403" if name == "legal.html" else "과거 커밋", html)
+        self.assertIn("출처 표기와 비상업 운영 역시 이용 허락을 대체하지 않습니다", self.read("legal.html"))
 
     def test_privacy_notice_discloses_retention_and_external_services(self):
         html = self.read("privacy.html")

@@ -41,3 +41,10 @@ Review date: 2026-11-12 (KST). This is an engineering risk review, not a legal o
 - Ask club members about their public gamer tags; provide a private support email and process deletion/opt-out cases.
 - Verify ownership of DFC SVG illustrations and any user-contributed text/images.
 - Audit Google Play policy and create a signed Android App Bundle only after rights, support contact and data declarations are complete.
+
+## 2026-12-07 — current operating controls (supersedes previous cadence)
+
+- Direct automated EA collection suspended after HTTP 403; do not rotate hosts to circumvent restrictions. 15-minute scheduler alone is not a licensed data supply. No new publishing from a disputed source until reviewed. Historical EA-derived records still require a separate retention/publication rights review.
+- Independent analytics: no radar/hexagon chart imitation, external artwork, code, text or copied interface. Use own typography, horizontal metric tracks, observed values, explicit sample sizes and missing data. Do not launch expanded player profiling until publication basis and privacy risks are reviewed, especially former members and opponents.
+- Rights requests: use public issues only to ask for a private route (no personal evidence). Confirm private operator contact before declaring a complete process. Log affected URL/record, minimal private verification, access basis, statutory deadline, action, and response; hold affected new publication; promptly assess public files and Git history, backups, caches and re-import suppression. Document outcomes privately. A disclaimer is not a license or immunity. Current public data may already have been cloned. No blanket deletion guarantee.
+- Confirm source rights, asset licenses, lawful basis for identifiable players, retention, privacy contact and request handling before release; review after changes. This is a risk-control checklist, not a claim that all legal requirements are satisfied.
