@@ -1,0 +1,70 @@
+name: Stage verified current club statistics
+on:
+  push:
+    branches: [manual/club-totals-20261207]
+    paths: ['.github/workflows/manual-club-totals-20261207.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify club totals and preserve previous records
+        run: |
+          python - <<'PY'
+          import json, copy, hashlib
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from collect import rating_trend
+          p=json.loads("{\"overall\":{\"checkedAt\":\"2026-12-07T02:45:03.504Z\",\"clubId\":331042,\"platform\":\"common-gen5\",\"httpStatus\":200,\"valid\":true,\"attempts\":1,\"contentType\":\"application/json\",\"rootKeys\":[\"0\"],\"found\":true,\"values\":{\"gamesPlayed\":529,\"wins\":197,\"ties\":108,\"losses\":224,\"goals\":698,\"goalsAgainst\":786,\"skillRating\":1482,\"promotions\":16,\"relegations\":13,\"bestDivision\":3}},\"league\":{\"checkedAt\":\"2026-12-07T02:43:40.996Z\",\"clubId\":331042,\"platform\":\"common-gen5\",\"httpStatus\":200,\"valid\":true,\"attempts\":1,\"contentType\":\"application/json\",\"rootKeys\":[\"0\",\"1\"],\"found\":true,\"currentDivisionRaw\":5,\"fields\":{\"currentDivision\":\"5\",\"bestDivision\":\"4\",\"clubId\":\"331042\",\"clubName\":\"DOKDO FC\",\"gamesPlayed\":\"62\"}}}")
+          dp=Path('data/dashboard.json'); hp=Path('data/history.json'); sp=Path('data/status.json')
+          d=json.loads(dp.read_text()); h=json.loads(hp.read_text()); s=json.loads(sp.read_text())
+          old=copy.deepcopy(d); oldh=copy.deepcopy(h); olds=copy.deepcopy(s)
+          assert d['clubId']==h['clubId']==s['clubId']==331042
+          assert d['platform']==h['platform']=='common-gen5'
+          assert d['sync']['revision']==s['revision']=='3e059479cdc5abd5'
+          assert len(d['matches'])==273 and len(h['changes'])==184
+          o=p['overall']; l=p['league']
+          for x in (o,l):
+              assert x['clubId']==331042 and x['platform']=='common-gen5' and x['valid'] and x['httpStatus']==200
+              assert datetime.fromisoformat(x['checkedAt'].replace('Z','+00:00'))<=datetime.now(timezone.utc)
+          v=o['values']; cumulative={'gamesPlayed','wins','ties','losses','goals','goalsAgainst','promotions','relegations'}
+          assert all(type(n) is int and n>=0 for n in v.values())
+          assert all(v[k]>=d['overall'][k] for k in cumulative)
+          assert v['gamesPlayed']==v['wins']+v['ties']+v['losses']
+          assert set(v)==cumulative|{'skillRating','bestDivision'}
+          d['overall'].update(v)
+          assert str(l['fields']['clubId'])=='331042' and l['currentDivisionRaw']==int(l['fields']['currentDivision'])==5
+          d['league']['currentDivision']=5
+          d['league']['bestDivision']=int(l['fields']['bestDivision'])
+          # The season WDL was not obtained. Do not combine an observed gamesPlayed with stale WDL.
+          prov=d.setdefault('aggregateProvenance',{})
+          for key,obs,fields in [('overall',o,list(v)),('rating',o,['skillRating']),('division',l,['currentDivision','bestDivision'])]:
+              prior=prov.get(key)
+              if prior: assert datetime.fromisoformat(prior['asOf'].replace('Z','+00:00'))<=datetime.fromisoformat(obs['checkedAt'].replace('Z','+00:00'))
+              prov[key]={'source':'EA Clubs (unofficial manual observation)','asOf':obs['checkedAt'],'observedAt':obs['checkedAt'],'acquisition':'one-time observation','fields':fields}
+          d['manualClubObservation']={'asOf':o['checkedAt'],'divisionAsOf':l['checkedAt'],'source':'EA Clubs (unofficial manual observation)','seasonGamesObserved':int(l['fields']['gamesPlayed']),'seasonWdlUpdated':False,'scope':'overall totals, rating, current and season best division'}
+          h['changes'].append({'at':o['checkedAt'],'kind':'provider-data-change','source':'EA Clubs (unofficial manual observation)','overall':copy.deepcopy(d['overall']),'league':copy.deepcopy(d['league']),'aggregateProvenance':copy.deepcopy(prov),'ratingAsOf':o['checkedAt']})
+          d['ratingTrend']=rating_trend(d['overall'],h,o['checkedAt'])
+          rev=hashlib.sha256(json.dumps({k:d.get(k) for k in ['club','overall','league','leagueAllTime','members','matches']},sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()[:16]
+          d['sync']['revision']=rev;s['revision']=rev;s['manualClubObservation']=d['manualClubObservation']
+          for k in ['matches','members','career','club','leagueAllTime']:assert d[k]==old[k]
+          assert h['changes'][:-1]==oldh['changes']
+          assert {k:v for k,v in d['sync'].items() if k!='revision'}=={k:v for k,v in old['sync'].items() if k!='revision'}
+          assert {k:v for k,v in s.items() if k not in ('revision','manualClubObservation')}=={k:v for k,v in olds.items() if k not in ('revision','manualClubObservation')}
+          for f,obj in [(dp,d),(hp,h),(sp,s)]:f.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('CLUB_UPDATE',json.dumps({'revision':rev,'overall':d['overall'],'division':d['league']['currentDivision'],'matches':len(d['matches']),'history':len(h['changes']),'members':len(d['members']),'seasonWdlUpdated':False}))
+          PY
+          python tools/audit_archive.py --strict > "$RUNNER_TEMP/audit.json"
+          python -c "import json,os; a=json.load(open(os.environ['RUNNER_TEMP']+'/audit.json')); print('INTEGRITY_ISSUES',a['integrityIssues'])"
+      - name: Commit staged data only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "manual/club-totals-20261207"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json data/history.json data/status.json
+          git commit -m "Stage verified club totals and division"
+          git push origin HEAD:refs/heads/manual/club-totals-20261207
