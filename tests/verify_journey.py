@@ -10,7 +10,13 @@ driver=webdriver.Chrome(options=opt)
 try:
     for lang,width in [('ko',390),('en',1280)]:
         driver.set_window_size(width,900)
-        driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#players')
+        driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#overview')
+        w=WebDriverWait(driver,30)
+        w.until(EC.element_to_be_clickable((By.CSS_SELECTOR,'.dj-home-link'))).click()
+        w.until(lambda d:d.current_url.endswith('#dokdoJourney'))
+        w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
+        assert driver.find_element(By.CSS_SELECTOR,'[data-squad-view="journey"]').get_attribute('aria-pressed')=='true'
+        driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#dokdoJourney')
         w=WebDriverWait(driver,30)
         w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
         p=Select(driver.find_element(By.ID,'djPlayer'))

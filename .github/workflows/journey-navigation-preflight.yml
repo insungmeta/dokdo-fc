@@ -1,0 +1,29 @@
+name: Record Lab navigation verification
+on:
+  push:
+    branches: ['fix/journey-discovery-20261207']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - run: |
+          python -m http.server 8914 --bind 127.0.0.1 >/tmp/dfc-http.log 2>&1 &
+          python tests/verify_journey.py
+      - name: Verify existing public deployment (no EA requests)
+        run: |
+          python - <<'PY'
+          import urllib.request, time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,marker in [('index.html','id="dokdoJourney"'),('journey-v1.js','DOKDO FC independent record lab')]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  s=r.read().decode()
+                  print('PUBLIC_PAGE',path,r.status,marker in s)
+                  assert marker in s
+          PY

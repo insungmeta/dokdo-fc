@@ -11,6 +11,11 @@ const lead=document.createElement('div');lead.className='home-leaders';lead.inne
 const banner=document.createElement('div');banner.className='dfc-photo-banner';
 banner.innerHTML='<div class="dfc-banner-title"><span>OFFICIAL CLUB DASHBOARD</span><strong>DOKDO FC</strong><small>PRO CLUBS <i></i> TEAM / RECORD / ANALYSIS</small></div>';
 home.insertBefore(banner,hero);
+const journeyLink=document.createElement('a');
+journeyLink.className='dj-home-link';journeyLink.href='#dokdoJourney';journeyLink.setAttribute('translate','no');
+const journeyEnglish=new URLSearchParams(location.search).get('lang')==='en';
+journeyLink.innerHTML='<span><small>DOKDO RECORD LAB</small><strong>'+(journeyEnglish?'My progress & achievements':'나의 성장 기록실')+'</strong><span>'+(journeyEnglish?'Progress · milestones · player comparison':'성장 기록 · 업적 · 선수 비교')+'</span></span><b aria-hidden="true">↗</b>';
+banner.after(journeyLink);
 const snapshots=$('#ea-manual-home');if(snapshots)home.insertBefore(snapshots,hero);
 const board=document.createElement('div');board.className='dfc-match-board';
 const summary=document.createElement('div');summary.className='dfc-summary-grid';
@@ -157,7 +162,9 @@ if(squadHeading&&squadStars&&squadStats&&squadNotes){
  '<div class="roster-status" role="group" aria-label="출전 기록 필터"><button type="button" data-roster-status="all" aria-pressed="true" class="is-selected">전체</button><button type="button" data-roster-status="played" aria-pressed="false">출전 기록 있음</button><button type="button" data-roster-status="unplayed" aria-pressed="false">출전 기록 0</button></div>'+
  '<div id="rosterList" class="roster-list" aria-live="polite"></div><div class="roster-bottom"><span id="rosterVisible">기록을 불러오는 중</span><button id="rosterShowAll" type="button" hidden>나머지 선수 모두 보기</button></div>'+
  '<p class="roster-footnote">출전·득점·도움·평점·MVP는 수집된 EA 선수 기록입니다. 출전 기록 0은 비활동 또는 탈퇴를 의미하지 않습니다. <a href="./legacy.html#players">전체 통계 표 ↗</a></p>';
- squadHeading.after(switcher,ranking,roster);
+ const journey=$('#dokdoJourney'),journeyView=document.createElement('div');journeyView.id='squadJourneyView';journeyView.hidden=true;
+ if(journey){journeyView.append(journey);const btn=document.createElement('button');btn.type='button';btn.dataset.squadView='journey';btn.setAttribute('aria-pressed','false');btn.setAttribute('translate','no');btn.textContent=journeyEnglish?'Record Lab':'성장 기록실';switcher.append(btn)}
+ squadHeading.after(switcher,ranking,roster,journeyView);
  const rosterSearch=roster.querySelector('#rosterSearch');
  const rosterPosition=roster.querySelector('#rosterPosition');
  const rosterList=roster.querySelector('#rosterList');
@@ -187,14 +194,13 @@ if(squadHeading&&squadStars&&squadStats&&squadNotes){
   renderRoster();
  };
  const setSquadView=view=>{
-  const isRoster=view==='roster';
-  ranking.hidden=isRoster;roster.hidden=!isRoster;
+  ranking.hidden=view!=='ranking';roster.hidden=view!=='roster';journeyView.hidden=view!=='journey';
   switcher.querySelectorAll('[data-squad-view]').forEach(button=>{
    const yes=button.dataset.squadView===view;button.classList.toggle('is-selected',yes);button.setAttribute('aria-pressed',String(yes));
   });
  };
  selectSquad=setSquadView;
- switcher.addEventListener('click',e=>{const b=e.target.closest('[data-squad-view]');if(b)setSquadView(b.dataset.squadView)});
+ switcher.addEventListener('click',e=>{const b=e.target.closest('[data-squad-view]');if(b){setSquadView(b.dataset.squadView);if(b.dataset.squadView==='journey'){try{history.replaceState(null,'',location.pathname+location.search+'#dokdoJourney')}catch(_){}}else if(location.hash==='#dokdoJourney'){try{history.replaceState(null,'',location.pathname+location.search+'#players')}catch(_){}}}});
  rosterSearch.addEventListener('input',()=>{rosterExpanded=false;renderRoster()});
  rosterPosition.addEventListener('change',()=>{rosterExpanded=false;renderRoster()});
  roster.querySelector('.roster-status').addEventListener('click',e=>{const b=e.target.closest('[data-roster-status]');if(!b)return;rosterStatus=b.dataset.rosterStatus;rosterExpanded=false;roster.querySelectorAll('[data-roster-status]').forEach(x=>{const selected=x===b;x.classList.toggle('is-selected',selected);x.setAttribute('aria-pressed',String(selected))});renderRoster()});
@@ -202,7 +208,7 @@ if(squadHeading&&squadStars&&squadStats&&squadNotes){
  rosterList.addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS'||!e.target.open)return;rosterList.querySelectorAll('details[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
 }
 
-const paths={home,players,matches,rivals,more,tactics},alias={overview:'home',players:'players',matches:'matches',rivalry:'rivals',more:'more',tactics:'tactics',tacticalLab:'tactics','app-home':'home','app-rivals':'rivals'},snapshotTargets={'ea-manual-player':'players','ea-manual-results':'matches'};
+const paths={home,players,matches,rivals,more,tactics},alias={overview:'home',players:'players',matches:'matches',rivalry:'rivals',more:'more',tactics:'tactics',tacticalLab:'tactics','app-home':'home','app-rivals':'rivals'},snapshotTargets={'ea-manual-player':'players','ea-manual-results':'matches','dokdoJourney':'players'};
 let current='';
 function show(id,opt={}){
 id=paths[id]?id:'home';
@@ -220,8 +226,8 @@ bottom.addEventListener('click',e=>{const b=e.target.closest('[data-screen]');if
 function openSnapshot(fragment){
  const id=snapshotTargets[fragment],target=id&&document.getElementById(fragment);
  if(!target)return false;
- show(id,{hash:false});if(id==='players')selectSquad('ranking');
- requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ show(id,{hash:false});if(id==='players')selectSquad(fragment==='dokdoJourney'?'journey':'ranking');
+ if(fragment==='dokdoJourney')window.scrollTo({top:0,behavior:'instant'});else requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
  return true;
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const fragment=a.getAttribute('href').slice(1);if(openSnapshot(fragment)){e.preventDefault();try{history.pushState(null,'',location.pathname+location.search+'#'+fragment)}catch(_){}return}const key=alias[fragment];if(!key)return;e.preventDefault();show(key,{scroll:true,expandMore:key==='more'})},true);
