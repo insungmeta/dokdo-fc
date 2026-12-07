@@ -1,0 +1,23 @@
+name: Validate recommended collection cadence offline
+on:
+  push:
+    branches: [configuration/recommended-cadence-20261207]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run collector tests without contacting EA
+        run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests -p 'test_collector.py' -v
+          python tools/audit_archive.py --strict > /dev/null
+          python -c "from collect import SOURCE_INTERVAL_MINUTES; print('VERIFIED_CADENCE', SOURCE_INTERVAL_MINUTES)"

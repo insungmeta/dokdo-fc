@@ -22,11 +22,11 @@ MATCH_TYPES = ("leagueMatch", "friendlyMatch", "playoffMatch")
 MATCH_WINDOW = 10
 API_TIMEOUT_SECONDS = 30
 MIN_CALL_GAP_SECONDS = 5
-# Match FCClub.gg's published lightweight/full-refresh cadence.
-# Leaderboard and career schedules are conservatively grouped with full refreshes.
-SOURCE_INTERVAL_MINUTES = {"club": 30, "overall": 30, "members": 360, "career": 360,
+# Recommended cadence for one club; only active on authorized, healthy access.
+# Career and leaderboard refreshes remain conservative.
+SOURCE_INTERVAL_MINUTES = {"club": 30, "overall": 30, "members": 30, "career": 360,
                            "league": 360, "leagueAllTime": 360,
-                           **{kind: 360 for kind in MATCH_TYPES}}
+                           **{kind: 15 for kind in MATCH_TYPES}}
 OUT = Path(__file__).resolve().parent / "data" / "dashboard.json"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
