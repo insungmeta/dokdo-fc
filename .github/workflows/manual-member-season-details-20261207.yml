@@ -1,0 +1,84 @@
+name: Stage verified member details and season totals
+on:
+  push:
+    branches: [manual/member-season-details-20261207]
+    paths: ['.github/workflows/manual-member-season-details-20261207.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and append only validated changes
+        run: |
+          python - <<'PY'
+          import json,copy,hashlib
+          from pathlib import Path
+          p=json.loads("{\"clubId\":331042,\"platform\":\"common-gen5\",\"baseline\":\"8117107185167a50\",\"observedAt\":\"2026-12-07T02:55:27.190Z\",\"memberChanges\":[{\"name\":\"HiroAK47\",\"baseline\":{\"winRate\":22,\"passesMade\":105,\"passSuccessRate\":84,\"tacklesMade\":13,\"tackleSuccessRate\":29,\"cleanSheetsDef\":1},\"values\":{\"winRate\":21,\"passesMade\":156,\"passSuccessRate\":81,\"tacklesMade\":16,\"tackleSuccessRate\":27,\"cleanSheetsDef\":2}},{\"name\":\"RiRiXiD\",\"baseline\":{\"winRate\":38,\"manOfTheMatch\":30,\"shotSuccessRate\":16,\"passesMade\":2997,\"passSuccessRate\":80,\"tacklesMade\":332,\"tackleSuccessRate\":52,\"cleanSheetsDef\":96,\"cleanSheetsGK\":0,\"redCards\":0},\"values\":{\"winRate\":39,\"manOfTheMatch\":31,\"shotSuccessRate\":11,\"passesMade\":4147,\"passSuccessRate\":79,\"tacklesMade\":478,\"tackleSuccessRate\":56,\"cleanSheetsDef\":127,\"cleanSheetsGK\":1,\"redCards\":2}},{\"name\":\"EDEN0420_pc\",\"baseline\":{\"winRate\":40,\"averageRating\":7.4,\"manOfTheMatch\":23,\"shotSuccessRate\":34,\"passesMade\":2276,\"tacklesMade\":133,\"tackleSuccessRate\":43,\"cleanSheetsDef\":7,\"ratingAve\":7.4},\"values\":{\"winRate\":39,\"averageRating\":7.3,\"manOfTheMatch\":28,\"shotSuccessRate\":29,\"passesMade\":3593,\"tacklesMade\":209,\"tackleSuccessRate\":42,\"cleanSheetsDef\":8,\"ratingAve\":7.3}},{\"name\":\"sasas-kop\",\"baseline\":{\"winRate\":100,\"shotSuccessRate\":33,\"passesMade\":20,\"passSuccessRate\":68,\"tacklesMade\":2,\"tackleSuccessRate\":18},\"values\":{\"winRate\":40,\"shotSuccessRate\":25,\"passesMade\":77,\"passSuccessRate\":65,\"tacklesMade\":24,\"tackleSuccessRate\":27}},{\"name\":\"k_playaz\",\"baseline\":{\"winRate\":32,\"passesMade\":830,\"passSuccessRate\":78,\"tacklesMade\":46,\"tackleSuccessRate\":13},\"values\":{\"winRate\":30,\"passesMade\":893,\"passSuccessRate\":77,\"tacklesMade\":52,\"tackleSuccessRate\":14}},{\"name\":\"jjang222\",\"baseline\":{\"winRate\":41,\"manOfTheMatch\":40,\"passesMade\":3321,\"tacklesMade\":372,\"tackleSuccessRate\":40,\"cleanSheetsDef\":13,\"redCards\":2},\"values\":{\"winRate\":40,\"manOfTheMatch\":46,\"passesMade\":4435,\"tacklesMade\":479,\"tackleSuccessRate\":38,\"cleanSheetsDef\":21,\"redCards\":3}},{\"name\":\"g-dragon406\",\"baseline\":{\"winRate\":25,\"passesMade\":46,\"passSuccessRate\":79,\"tacklesMade\":2,\"tackleSuccessRate\":25},\"values\":{\"winRate\":14,\"passesMade\":63,\"passSuccessRate\":78,\"tacklesMade\":3,\"tackleSuccessRate\":27}},{\"name\":\"Dokdo4866\",\"baseline\":{\"winRate\":38,\"manOfTheMatch\":60,\"passesMade\":3132,\"tacklesMade\":296,\"cleanSheetsDef\":99},\"values\":{\"winRate\":37,\"manOfTheMatch\":65,\"passesMade\":4087,\"tacklesMade\":370,\"cleanSheetsDef\":128}},{\"name\":\"JebalGazua\",\"baseline\":{\"winRate\":0,\"shotSuccessRate\":0,\"passesMade\":0,\"passSuccessRate\":0,\"tacklesMade\":0,\"tackleSuccessRate\":0},\"values\":{\"winRate\":66,\"shotSuccessRate\":54,\"passesMade\":61,\"passSuccessRate\":64,\"tacklesMade\":8,\"tackleSuccessRate\":20}},{\"name\":\"LOTTO_KOR\",\"baseline\":{\"winRate\":37,\"manOfTheMatch\":4,\"shotSuccessRate\":15,\"passesMade\":1106,\"tacklesMade\":101,\"tackleSuccessRate\":31,\"cleanSheetsDef\":0},\"values\":{\"winRate\":36,\"manOfTheMatch\":5,\"shotSuccessRate\":14,\"passesMade\":1801,\"tacklesMade\":174,\"tackleSuccessRate\":30,\"cleanSheetsDef\":1}},{\"name\":\"ehztl23\",\"baseline\":{\"winRate\":30,\"averageRating\":6.6,\"manOfTheMatch\":0,\"shotSuccessRate\":0,\"passesMade\":275,\"passSuccessRate\":84,\"tacklesMade\":20,\"tackleSuccessRate\":57,\"ratingAve\":6.6},\"values\":{\"winRate\":33,\"averageRating\":6.7,\"manOfTheMatch\":1,\"shotSuccessRate\":28,\"passesMade\":385,\"passSuccessRate\":83,\"tacklesMade\":26,\"tackleSuccessRate\":50,\"ratingAve\":6.7}},{\"name\":\"molilinn\",\"baseline\":{\"winRate\":42,\"passesMade\":250,\"tacklesMade\":17,\"tackleSuccessRate\":35,\"redCards\":0},\"values\":{\"winRate\":44,\"passesMade\":375,\"tacklesMade\":29,\"tackleSuccessRate\":38,\"redCards\":1}},{\"name\":\"NobleCell9822\",\"baseline\":{\"winRate\":36,\"shotSuccessRate\":23,\"passesMade\":2207,\"tacklesMade\":266,\"tackleSuccessRate\":51},\"values\":{\"winRate\":35,\"shotSuccessRate\":24,\"passesMade\":2637,\"tacklesMade\":317,\"tackleSuccessRate\":49}},{\"name\":\"dududada3472\",\"baseline\":{\"manOfTheMatch\":23,\"passesMade\":3377,\"tacklesMade\":217,\"tackleSuccessRate\":27},\"values\":{\"manOfTheMatch\":26,\"passesMade\":4306,\"tacklesMade\":277,\"tackleSuccessRate\":26}},{\"name\":\"DAMIVERPOOL\",\"baseline\":{\"winRate\":45,\"averageRating\":6.7,\"manOfTheMatch\":2,\"passesMade\":127,\"passSuccessRate\":85,\"tacklesMade\":5,\"tackleSuccessRate\":45,\"cleanSheetsDef\":4,\"cleanSheetsGK\":0,\"redCards\":0,\"ratingAve\":6.7},\"values\":{\"winRate\":43,\"averageRating\":6.8,\"manOfTheMatch\":3,\"passesMade\":328,\"passSuccessRate\":83,\"tacklesMade\":21,\"tackleSuccessRate\":43,\"cleanSheetsDef\":9,\"cleanSheetsGK\":1,\"redCards\":1,\"ratingAve\":6.8}},{\"name\":\"yj8984\",\"baseline\":{\"manOfTheMatch\":20,\"passesMade\":4056,\"tacklesMade\":256,\"tackleSuccessRate\":16,\"cleanSheetsDef\":5,\"redCards\":0},\"values\":{\"manOfTheMatch\":21,\"passesMade\":5184,\"tacklesMade\":347,\"tackleSuccessRate\":17,\"cleanSheetsDef\":8,\"redCards\":1}},{\"name\":\"KRSeunghoon\",\"baseline\":{\"winRate\":58,\"averageRating\":6.2,\"passesMade\":48,\"passSuccessRate\":80,\"cleanSheetsGK\":6,\"ratingAve\":6.2},\"values\":{\"winRate\":54,\"averageRating\":6.1,\"passesMade\":78,\"passSuccessRate\":75,\"cleanSheetsGK\":9,\"ratingAve\":6.1}}],\"league\":{\"values\":{\"gamesPlayed\":62,\"wins\":23,\"ties\":10,\"losses\":29,\"goals\":100,\"goalsAgainst\":103,\"currentDivision\":5,\"bestDivision\":4,\"points\":46},\"valid\":true},\"sources\":{\"members\":{\"httpStatus\":200,\"asOf\":\"2026-12-07T02:55:27.993Z\"},\"league\":{\"httpStatus\":200,\"asOf\":\"2026-12-07T02:55:34.065Z\"}},\"automatic\":false,\"memberKeys\":[\"name\",\"gamesPlayed\",\"winRate\",\"goals\",\"assists\",\"cleanSheetsDef\",\"cleanSheetsGK\",\"shotSuccessRate\",\"passesMade\",\"passSuccessRate\",\"ratingAve\",\"tacklesMade\",\"tackleSuccessRate\",\"proName\",\"proPos\",\"proStyle\",\"proHeight\",\"proNationality\",\"proOverall\",\"proOverallStr\",\"manOfTheMatch\",\"redCards\",\"prevGoals\",\"prevGoals1\",\"prevGoals2\",\"prevGoals3\",\"prevGoals4\",\"prevGoals5\",\"prevGoals6\",\"prevGoals7\",\"prevGoals8\",\"prevGoals9\",\"prevGoals10\",\"favoritePosition\"],\"memberRows\":40,\"memberUnmatched\":1,\"conflicts\":[],\"memberValid\":true,\"fieldCoverage\":[\"gamesPlayed\",\"goals\",\"assists\",\"winRate\",\"averageRating\",\"manOfTheMatch\",\"shotSuccessRate\",\"passesMade\",\"passSuccessRate\",\"tacklesMade\",\"tackleSuccessRate\",\"cleanSheetsDef\",\"cleanSheetsGK\",\"redCards\"],\"leagueKeys\":[\"clubId\",\"wins\",\"losses\",\"ties\",\"gamesPlayed\",\"gamesPlayedPlayoff\",\"goals\",\"goalsAgainst\",\"cleanSheets\",\"points\",\"reputationtier\",\"promotions\",\"relegations\",\"bestDivision\",\"clubInfo\",\"platform\",\"clubName\",\"currentDivision\"]}")
+          dp=Path('data/dashboard.json'); hp=Path('data/history.json'); sp=Path('data/status.json')
+          d=json.loads(dp.read_text()); h=json.loads(hp.read_text()); s=json.loads(sp.read_text())
+          old=copy.deepcopy(d); oldh=copy.deepcopy(h); olds=copy.deepcopy(s)
+          assert d['clubId']==h['clubId']==s['clubId']==p['clubId']==331042
+          assert d['platform']==h['platform']==p['platform']=='common-gen5'
+          assert d['sync']['revision']==s['revision']==p['baseline']=='8117107185167a50'
+          assert p['memberValid'] and p['league']['valid'] and not p['conflicts']
+          assert all(x['httpStatus']==200 for x in p['sources'].values())
+          totals={'gamesPlayed','goals','assists','manOfTheMatch','passesMade','tacklesMade','cleanSheetsDef','cleanSheetsGK','redCards'}
+          rates={'winRate','shotSuccessRate','passSuccessRate','tackleSuccessRate'}
+          allowed=totals|rates|{'averageRating','ratingAve','overall'}
+          updated=[]; seen=set()
+          for c in p['memberChanges']:
+              name=c['name']
+              assert name not in seen
+              seen.add(name)
+              found=[m for m in d['members'] if m['name']==name]
+              assert len(found)==1
+              m=found[0]
+              assert c['values'].keys()==c['baseline'].keys() and set(c['values'])<=allowed
+              for k,v in c['values'].items():
+                  assert m.get(k)==c['baseline'][k]
+                  assert type(v) in (int,float) and v>=0
+                  if k in totals: assert type(v) is int and (m.get(k) is None or v>=m[k])
+                  if k in rates: assert v<=100
+                  if k in ('averageRating','ratingAve'): assert v<=10
+              m.update(c['values'])
+              assert m.get('averageRating')==m.get('ratingAve')
+              updated.append(copy.deepcopy(m))
+          v=p['league']['values']
+          assert v['gamesPlayed']==v['wins']+v['ties']+v['losses']
+          assert v['currentDivision']==5
+          assert set(v)=={'gamesPlayed','wins','ties','losses','goals','goalsAgainst','currentDivision','bestDivision','points'}
+          assert all(type(x) is int and x>=0 for x in v.values())
+          d['league'].update(v)
+          prov=d.setdefault('aggregateProvenance',{})
+          prov['seasonLeague']={'source':'EA Clubs (unofficial manual observation)','asOf':p['sources']['league']['asOf'],'fields':list(v)}
+          for c in p['memberChanges']:
+              prov['memberDetails:'+c['name'].casefold()]={'source':'EA Clubs (unofficial manual observation)','asOf':p['sources']['members']['asOf'],'fields':list(c['values'])}
+          d['manualMemberDetailObservation']={'asOf':p['sources']['members']['asOf'],'changedMembers':len(updated),'matchedMembers':p['memberRows']-p['memberUnmatched'],'observedMembers':p['memberRows'],'unmatchedMembers':p['memberUnmatched'],'scope':p['fieldCoverage']}
+          d['manualClubObservation']['seasonWdlUpdated']=True
+          d['manualClubObservation']['seasonAsOf']=p['sources']['league']['asOf']
+          s['manualClubObservation']=copy.deepcopy(d['manualClubObservation'])
+          s['manualMemberDetailObservation']=d['manualMemberDetailObservation']
+          h['changes'].append({'at':p['sources']['league']['asOf'],'kind':'provider-data-change','source':'EA Clubs (unofficial manual observation)','members':updated,'league':copy.deepcopy(d['league']),'aggregateProvenance':copy.deepcopy(prov)})
+          rev=hashlib.sha256(json.dumps({k:d.get(k) for k in ['club','overall','league','leagueAllTime','members','matches']},sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()[:16]
+          d['sync']['revision']=rev;s['revision']=rev
+          for k in ['matches','overall','career','club','leagueAllTime']:assert d.get(k)==old.get(k)
+          assert h['changes'][:-1]==oldh['changes']
+          assert [m['name'] for m in d['members']]==[m['name'] for m in old['members']]
+          assert {k:v for k,v in d['sync'].items() if k!='revision'}=={k:v for k,v in old['sync'].items() if k!='revision'}
+          for f,obj in [(dp,d),(hp,h),(sp,s)]:f.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('DETAIL_UPDATE',json.dumps({'revision':rev,'membersChanged':len(updated),'league':v,'matches':len(d['matches']),'history':len(h['changes'])}))
+          PY
+          python tools/audit_archive.py --strict > "$RUNNER_TEMP/audit.json"
+          python -c "import json,os; a=json.load(open(os.environ['RUNNER_TEMP']+'/audit.json')); print('INTEGRITY_ISSUES',a['integrityIssues'])"
+      - name: Commit verified staging data
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "manual/member-season-details-20261207"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json data/history.json data/status.json
+          git commit -m "Stage validated individual details and season league totals"
+          git push origin HEAD:refs/heads/manual/member-season-details-20261207
