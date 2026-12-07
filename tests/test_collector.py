@@ -74,13 +74,14 @@ class CollectorTests(unittest.TestCase):
 
     def test_prepared_source_intervals(self):
         at = datetime(2026, 12, 2, 1, 0, tzinfo=timezone.utc)
-        light = {"club", "overall"}
-        self.assertEqual(set(SOURCE_INTERVAL_MINUTES.values()), {30, 360})
+        light = {"club", "overall", "members"}
+        matches = {"leagueMatch", "friendlyMatch", "playoffMatch"}
+        self.assertEqual(set(SOURCE_INTERVAL_MINUTES.values()), {15, 30, 360})
         for source, interval in SOURCE_INTERVAL_MINUTES.items():
-            self.assertEqual(interval, 30 if source in light else 360)
+            self.assertEqual(interval, 15 if source in matches else 30 if source in light else 360)
         sources = {k: {"lastAttempt": at.isoformat()} for k in SOURCE_INTERVAL_MINUTES}
-        for minutes, expected in [(15, set()), (29, set()), (30, light),
-                                  (60, light), (359, light),
+        for minutes, expected in [(14, set()), (15, matches), (29, matches), (30, light | matches),
+                                  (60, light | matches), (359, light | matches),
                                   (360, set(SOURCE_INTERVAL_MINUTES))]:
             self.assertEqual({k for k in sources if source_due(k, sources, at + timedelta(minutes=minutes))}, expected)
 
@@ -93,7 +94,7 @@ class CollectorTests(unittest.TestCase):
                              now_at=at + timedelta(minutes=15))
             for key, interval in SOURCE_INTERVAL_MINUTES.items():
                 self.assertEqual(second["sync"]["sources"][key]["lastAttempt"],
-                    first["sync"]["sources"][key]["lastAttempt"])
+                    (at + timedelta(minutes=15)).isoformat() if interval == 15 else first["sync"]["sources"][key]["lastAttempt"])
             self.assertEqual(first["matches"], second["matches"])
 
     def test_403_stops_remaining_calls_and_requires_explicit_resume(self):
