@@ -1,0 +1,20 @@
+name: Verify published unified MY CAREER card
+on:
+  push:
+    branches: ['diagnostic/career-card-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['mobile-app-v8.js?v=20261207-career-card','journey-v1.css?v=20261207-career-card']),('mobile-app-v8.js',['careerCard.append(journeyLink,journeyPick)','banner.after(careerCard)']),('journey-v1.css',['.dj-home-card>.dj-home-link','.dj-home-card>.dj-home-picker'])]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  body=r.read().decode('utf-8')
+                  assert r.status==200 and all(m in body for m in markers),path
+                  print('LIVE_CAREER_CARD_OK',path,r.status)
+          PY
