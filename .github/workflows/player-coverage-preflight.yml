@@ -1,0 +1,65 @@
+name: Audit complete player match coverage
+on:
+  push:
+    branches: ['diagnostic/full-player-coverage-20261207']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check current archive, saved history and every historical dashboard version
+        run: |
+          python - <<'PY'
+          import json, subprocess, collections
+          from pathlib import Path
+          d=json.loads(Path('data/dashboard.json').read_text())
+          h=json.loads(Path('data/history.json').read_text())
+          member=next(p for p in d['members'] if p.get('name')=='dududada3472')
+          def key(m):
+              return str(m.get('matchId') or '')
+          def name(p):
+              return str(p.get('name') or p.get('playerName') or '').casefold()
+          def pid(p):
+              return str(p.get('playerId') or '')
+          def valid_id(p):
+              return pid(p).isdigit() and int(pid(p))>0
+          current={key(m):m for m in d['matches'] if key(m)}
+          ids={pid(p) for m in current.values() for p in (m.get('players') or []) if name(p)=='dududada3472' and valid_id(p)}
+          print('IDENTITY_COUNT',len(ids))
+          assert len(ids)==1, 'Uncertain player identity'
+          def matches(m):
+              return any(pid(p) in ids for p in (m.get('players') or []))
+          allkeys=set(current)
+          recovered={}
+          recovered_missing_player={}
+          observed=set(k for k,m in current.items() if matches(m))
+          def inspect(ms,source):
+              for m in ms:
+                  k=key(m)
+                  if not k:continue
+                  allkeys.add(k)
+                  if k not in current:
+                      recovered.setdefault(k,{'source':source,'matchType':m.get('matchType'),'hasRoster':bool(m.get('players')),'playerPresent':matches(m)})
+                  if matches(m) and k not in observed:
+                      recovered_missing_player.setdefault(k,{'source':source,'newMatch':k not in current,'hasTimestamp':bool(m.get('timestamp'))})
+          inspect([m for c in h.get('changes',[]) for m in c.get('matches',[])],'history')
+          snapshots=[{'at':c.get('at'),'gamesPlayed':p.get('gamesPlayed'),'goals':p.get('goals')} for c in h.get('changes',[]) for p in c.get('members',[]) if name(p)=='dududada3472' and p.get('gamesPlayed') is not None]
+          print('CURRENT_PLAYER',json.dumps({k:member.get(k) for k in ('gamesPlayed','goals','assists','passSuccessRate')}))
+          print('CURRENT_DETAILS',json.dumps(dict(collections.Counter(m.get('matchType') for m in current.values() if matches(m)))))
+          print('SNAPSHOTS',len(snapshots),json.dumps(snapshots[:1]+snapshots[-1:]))
+          commits=subprocess.check_output(['git','log','--format=%H','--','data/dashboard.json'],text=True).splitlines()
+          print('VERSIONS',len(commits))
+          for sha in commits:
+              try: old=json.loads(subprocess.check_output(['git','show',sha+':data/dashboard.json'],stderr=subprocess.DEVNULL))
+              except (ValueError,subprocess.CalledProcessError):continue
+              inspect(old.get('matches',[]),sha)
+          print('MISSING_MATCH_IDS',len(recovered),json.dumps(recovered))
+          print('RECOVERABLE_PLAYER_MATCHES',len(recovered_missing_player),json.dumps(recovered_missing_player))
+          print('TOTAL_KNOWN_MATCH_IDS',len(allkeys))
+          PY
