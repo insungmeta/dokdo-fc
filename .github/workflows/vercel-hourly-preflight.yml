@@ -1,0 +1,42 @@
+name: Vercel hourly bridge preflight
+on:
+  push:
+    branches: [integration/vercel-hourly-preflight]
+    paths: ['.github/workflows/vercel-hourly-preflight.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions: {}
+concurrency:
+  group: dfc-vercel-hourly-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    # Scheduled invocations stay off until both providers' usage terms are confirmed.
+    if: ${{ github.event_name != 'schedule' || vars.DFC_VERCEL_HOURLY_APPROVED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify read-only Vercel fixture processing once
+        env:
+          DFC_PREVIEW_URL: https://dokdo-fc-connection-test-9dmq4p93l-insungmeta-6534.vercel.app/api/hourly
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          trap 'rm -f "$body"' EXIT
+          code="$(curl --silent --show-error --connect-timeout 8 --max-time 15 --output "$body" --write-out '%{http_code}' "$DFC_PREVIEW_URL")"
+          echo "Vercel HTTP $code"
+          test "$code" = 200
+          python - "$body" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          with open(sys.argv[1]) as f:
+              d = json.load(f)
+          assert d["clubId"] == 331042
+          assert d["mode"] == "fixture-only" and d["intervalMinutes"] == 60
+          assert d["eaRequests"] == d["archiveWrites"] == 0 and d["liveCollection"] is False
+          assert d["fixture"] == {"submitted": 3, "newUnique": 1, "duplicates": 2}
+          stamp = datetime.fromisoformat(d["checkedAt"].replace("Z", "+00:00"))
+          assert abs((datetime.now(timezone.utc)-stamp).total_seconds()) < 300
+          print("Bridge verified: fixture-only; duplicate checks passed; no live EA requests or archive writes.")
+          PY
