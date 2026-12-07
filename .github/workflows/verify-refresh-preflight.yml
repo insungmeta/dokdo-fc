@@ -1,0 +1,27 @@
+name: Verify complete refresh preflight offline
+on:
+  push:
+    branches: [fix/refresh-preflight-20261207]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all production preflight suites without EA calls
+        run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests -p 'test_collector.py' -v
+          python -m unittest discover -s tests -p 'test_dashboard_ui.py' -v
+          python -m unittest discover -s tests -p 'test_i18n.py' -v
+          python -m unittest discover -s tests -p 'test_push.py' -v
+          python -m unittest discover -s tests -p 'test_discord.py' -v
+          node tests/verify_own_roster.mjs
+          python tools/audit_archive.py --strict > /dev/null

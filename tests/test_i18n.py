@@ -69,7 +69,7 @@ class I18nTests(unittest.TestCase):
         self.assertNotIn("proclubs.ea.com/api/", script)
         workflow = (ROOT / ".github/workflows/update-and-publish.yml").read_text(encoding="utf-8")
         self.assertIn("13 0 * * *", workflow)
-        self.assertIn("7,37 * * * *", workflow)
+        self.assertIn("7,22,37,52 * * * *", workflow)
         self.assertIn("DFC_EA_AUTHORIZED", workflow)
         self.assertIn("HTTP 403", workflow)
         self.assertIn("authorized_resume", workflow)
