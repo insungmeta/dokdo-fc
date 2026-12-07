@@ -1,0 +1,24 @@
+name: Verify published MY CAREER labels
+on:
+  push:
+    branches: ['diagnostic/my-career-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python - <<'PY'
+          import time, urllib.request
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['journey-v1.js?v=20261207-my-career','mobile-app-v8.js?v=20261207-my-career']),('mobile-app-v8.js',['<strong>MY CAREER</strong>',"btn.textContent='MY CAREER'"]),('journey-v1.js',['<h3>MY CAREER</h3>','DOKDO FC / MY CAREER'])]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  body=r.read().decode('utf-8')
+                  assert r.status==200 and all(m in body for m in markers),path
+                  assert '나의 성장 기록실' not in body,path
+                  print('LIVE_MY_CAREER_OK',path,r.status)
+          PY
