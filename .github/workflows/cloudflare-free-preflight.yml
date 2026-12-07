@@ -1,0 +1,15 @@
+name: Check Cloudflare free preflight offline
+on:
+  push:
+    branches: [integration/cloudflare-free-preflight]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check integration/cloudflare-free/worker.mjs && node integration/cloudflare-free/test.mjs
