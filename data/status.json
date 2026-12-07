@@ -3,7 +3,7 @@
   "clubId": 331042,
   "checkedAt": "2026-12-01T23:10:58.526090+00:00",
   "lastSuccess": "2026-11-28T04:32:53.237101+00:00",
-  "revision": "63beee30b34238b3",
+  "revision": "3e059479cdc5abd5",
   "sources": {
     "club": {
       "lastAttempt": "2026-12-01T23:10:58.526090+00:00",
@@ -66,5 +66,11 @@
     "source": "EA Clubs (unofficial manual observation)",
     "changedMembers": 12,
     "scope": "gamesPlayed, goals, assists only"
+  },
+  "manualMatchObservation": {
+    "asOf": "2026-12-07T02:32:26.082Z",
+    "source": "EA Clubs (unofficial manual observation)",
+    "added": 10,
+    "scope": "latest league matches; missing fields not inferred"
   }
 }
