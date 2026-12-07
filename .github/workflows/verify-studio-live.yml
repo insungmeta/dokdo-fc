@@ -1,0 +1,38 @@
+name: Verify live studio design
+on:
+  push:
+    branches: ['diagnostic/studio-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check actual deployed assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['premium-v1.css?v=20261207-studio','editorial-v1.css?v=20261207-studio']),('premium-v1.css',['--dfc-studio:2','--dfc-typeface','.dfc-banner-mark']),('editorial-v1.css',['var(--dfc-typeface, sans-serif)']),('mobile-app-v8.js',['dfc-banner-mark','ownRosterTitle']),('live-dashboard-v7.js',["d.toLocaleString(EN()?'en-GB':'ko-KR'",'Player snapshot'])]:
+              for attempt in range(8):
+                  try:
+                      with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                          body=r.read().decode('utf-8')
+                          ok=r.status==200 and all(m in body for m in markers)
+                  except Exception:ok=False
+                  if ok:break
+                  time.sleep(5)
+              assert ok,path
+              print('PUBLIC_STUDIO_OK',path)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Verify live typography and all screen layout
+        run: |
+          set -e
+          sed 's@http://127.0.0.1:8914/index.html?lang=@https://insungmeta.github.io/dokdo-fc/?v=20261207-studio\&lang=@g' tests/verify_infographics.py >/tmp/verify_studio_live.py
+          python /tmp/verify_studio_live.py
+          DFC_TEST_URL=https://insungmeta.github.io/dokdo-fc/ python tests/verify_bilingual_layout.py
