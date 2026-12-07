@@ -3,7 +3,7 @@
   "clubId": 331042,
   "checkedAt": "2026-12-01T23:10:58.526090+00:00",
   "lastSuccess": "2026-11-28T04:32:53.237101+00:00",
-  "revision": "8117107185167a50",
+  "revision": "4a861b76a4db940d",
   "sources": {
     "club": {
       "lastAttempt": "2026-12-01T23:10:58.526090+00:00",
@@ -78,7 +78,31 @@
     "divisionAsOf": "2026-12-07T02:43:40.996Z",
     "source": "EA Clubs (unofficial manual observation)",
     "seasonGamesObserved": 62,
-    "seasonWdlUpdated": false,
-    "scope": "overall totals, rating, current and season best division"
+    "seasonWdlUpdated": true,
+    "scope": "overall totals, rating, current and season best division",
+    "seasonAsOf": "2026-12-07T02:55:34.065Z"
+  },
+  "manualMemberDetailObservation": {
+    "asOf": "2026-12-07T02:55:27.993Z",
+    "changedMembers": 17,
+    "matchedMembers": 39,
+    "observedMembers": 40,
+    "unmatchedMembers": 1,
+    "scope": [
+      "gamesPlayed",
+      "goals",
+      "assists",
+      "winRate",
+      "averageRating",
+      "manOfTheMatch",
+      "shotSuccessRate",
+      "passesMade",
+      "passSuccessRate",
+      "tacklesMade",
+      "tackleSuccessRate",
+      "cleanSheetsDef",
+      "cleanSheetsGK",
+      "redCards"
+    ]
   }
 }
