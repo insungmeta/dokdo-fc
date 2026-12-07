@@ -1,0 +1,47 @@
+name: Audit all missing match records and recoverable archive sources
+on:
+  push:
+    branches: [diagnostic/archive-backfill-20261207]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check all saved match versions for recoverable details
+        run: |
+          python - <<'PY'
+          import json,collections,subprocess
+          from pathlib import Path
+          from tools.audit_archive import audit,key,stamp
+          d=json.loads(Path('data/dashboard.json').read_text());h=json.loads(Path('data/history.json').read_text());s=json.loads(Path('data/status.json').read_text())
+          a=audit(d,h,s)
+          print('GAP_SUMMARY',json.dumps({k:a[k] for k in ['matchCount','overallGamesPlayed','byType','detailGaps','integrityIssues']},ensure_ascii=False))
+          gaps={key(m):m for m in d['matches'] if not stamp(m.get('timestamp')) or not m.get('players') or not m.get('opponentPlayers')}
+          print('GAP_ROWS',json.dumps([{k:m.get(k) for k in ('matchId','matchType','opponentName','opponentId','goals','goalsAgainst','verifiedOn','sourceOrder','source','detailProvenance')} for m in gaps.values()],ensure_ascii=False))
+          recoverable={}
+          for c in h['changes']:
+              for m in c.get('matches',[]):
+                  if key(m) in gaps and (stamp(m.get('timestamp')) or m.get('players') or m.get('opponentPlayers')):
+                      recoverable.setdefault(str(key(m)),[]).append({'at':c.get('at'),'timestamp':m.get('timestamp'),'ours':len(m.get('players') or []),'theirs':len(m.get('opponentPlayers') or [])})
+          print('HISTORY_RECOVERABLE',json.dumps(recoverable))
+          versions=subprocess.check_output(['git','log','--format=%H','--','data/dashboard.json'],text=True).splitlines()
+          print('ARCHIVE_VERSIONS',len(versions))
+          recovered={}
+          for sha in versions:
+              if not gaps:break
+              raw=subprocess.check_output(['git','show',sha+':data/dashboard.json'])
+              try:old=json.loads(raw)
+              except ValueError:continue
+              for m in old.get('matches',[]):
+                  k=key(m)
+                  if k not in gaps:continue
+                  if stamp(m.get('timestamp')) or m.get('players') or m.get('opponentPlayers'):
+                      recovered.setdefault(str(k),{'commit':sha,'timestamp':m.get('timestamp'),'ours':len(m.get('players') or []),'theirs':len(m.get('opponentPlayers') or [])})
+          print('GIT_RECOVERABLE',json.dumps(recovered))
+          PY
