@@ -1,0 +1,35 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+opt=webdriver.ChromeOptions()
+opt.add_argument('--headless=new')
+opt.add_argument('--no-sandbox')
+opt.add_argument('--disable-dev-shm-usage')
+driver=webdriver.Chrome(options=opt)
+try:
+    for lang,width in [('ko',390),('en',1280)]:
+        driver.set_window_size(width,900)
+        base='http://127.0.0.1:8914/index.html?lang='+lang
+        driver.get(base+'#overview')
+        w=WebDriverWait(driver,40)
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcVisualFlow .iv-flow')))
+        assert len(driver.find_elements(By.CSS_SELECTOR,'#dfcVisualFlow .iv-match-col'))==10
+        assert driver.execute_script("const e=document.querySelector('#dfcVisualFlow');return e.scrollWidth<=e.clientWidth+2")
+        w.until(lambda d:not d.find_element(By.ID,'djHomePlayer').get_attribute('disabled'))
+        Select(driver.find_element(By.ID,'djHomePlayer')).select_by_value('dududada3472')
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#djPersonal .iv-rates')))
+        assert '439' in driver.find_element(By.ID,'djPersonal').text
+        assert '76%' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-rates').text
+        driver.get(base+'#matches')
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#matchList [data-game]')))
+        driver.execute_script("document.querySelector('#matchList [data-game]').click()")
+        w.until(EC.visibility_of_element_located((By.ID,'matchReviewPanel')))
+        assert len(driver.find_elements(By.CSS_SELECTOR,'#compareRows .iv-pair'))==5
+        driver.get(base+'#rivalry')
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#h2hLine .iv-segments')))
+        driver.get(base+'#more')
+        w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#teamPeriodBody .iv-pairs')))
+        print('VISUAL_BROWSER_OK',lang,width)
+finally:
+    driver.quit()

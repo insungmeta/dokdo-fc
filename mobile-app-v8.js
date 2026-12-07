@@ -20,7 +20,7 @@ const snapshots=$('#ea-manual-home');if(snapshots)home.insertBefore(snapshots,he
 const board=document.createElement('div');board.className='dfc-match-board';
 const summary=document.createElement('div');summary.className='dfc-summary-grid';
 const lower=document.createElement('div');lower.className='dfc-lower-grid';
-board.append(summary,lower);home.insertBefore(board,hero);
+const visualFlow=document.createElement('div');visualFlow.id='dfcVisualFlow';board.append(summary,visualFlow,lower);home.insertBefore(board,hero);
 const primary=hero.querySelector('.division-primary'),rating=metrics.querySelector('.metric-rating'),form=hero.querySelector('.division-form'),trend=hero.querySelector('.division-trend'),recent=hero.querySelector('.hero-right');
 const wrap=(cls,title,node)=>{const card=document.createElement('section');card.className='dfc-board-card '+cls;if(title){const heading=document.createElement('div');heading.className='dfc-card-title';heading.textContent=title;card.append(heading)}if(node)card.append(node);return card};
 summary.append(wrap('dfc-summary-division','DIVISION',primary),wrap('dfc-summary-rating','클럽 레이팅',rating),wrap('dfc-summary-form','최근 10경기 폼',form));
@@ -235,6 +235,7 @@ window.addEventListener('hashchange',()=>{const fragment=location.hash.slice(1);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function update(data){
 if(!data||!Array.isArray(data.members))return;
+if(window.DokdoVisual)visualFlow.innerHTML=window.DokdoVisual.goalFlow(window.DokdoVisual.matches(data));
 const users=data.members.filter(m=>m&&m.name),types=[['goals','goals','득점왕','골'],['assists','assists','도움왕','도움'],['mvp','manOfTheMatch','MVP','회']];
 $('#homeLeaderGrid').innerHTML=types.map(([tab,key,label,unit])=>{const p=[...users].sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0))[0];return '<button type="button" class="home-leader" data-lead="'+tab+'"><span class="hl-label">'+label+'</span><strong>'+(p?(Number(p[key])||0):'—')+'<small>'+unit+'</small></strong><span class="hl-name">'+esc(p?.name||'기록 없음')+'</span></button>'}).join('');
 updateRoster(users);
