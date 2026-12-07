@@ -16,4 +16,4 @@ export async function diagnose(request, env, upstream=fetch) {
   return reply({clubId:331042,httpStatus:r.status,json:type.includes("application/json"),attempts:1,collectionEnabled:false,blocked:r.status===403||r.status===429});
  }catch(e){return reply({clubId:331042,httpStatus:null,error:"connection failed",attempts:1,collectionEnabled:false},502)}
 }
-export default {fetch:diagnose};
+export default {fetch(request, env) { return diagnose(request, env); }};
