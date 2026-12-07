@@ -13,10 +13,13 @@ try:
         driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#overview')
         w=WebDriverWait(driver,30)
         w.until(lambda d:not d.find_element(By.ID,'djHomePlayer').get_attribute('disabled'))
+        assert driver.find_element(By.CSS_SELECTOR,'.dj-home-link strong').text=='MY CAREER'
         Select(driver.find_element(By.ID,'djHomePlayer')).select_by_index(1)
         w.until(lambda d:d.current_url.endswith('#dokdoJourney'))
         w.until(EC.visibility_of_element_located((By.ID,'dokdoJourney')))
         assert driver.find_element(By.CSS_SELECTOR,'[data-squad-view="journey"]').get_attribute('aria-pressed')=='true'
+        assert driver.find_element(By.CSS_SELECTOR,'[data-squad-view="journey"]').text=='MY CAREER'
+        assert driver.find_element(By.CSS_SELECTOR,'#dokdoJourney h3').text=='MY CAREER'
         assert Select(driver.find_element(By.ID,'djPlayer')).first_selected_option.get_attribute('value')
         driver.get('http://127.0.0.1:8914/index.html?lang='+lang+'#dokdoJourney')
         w=WebDriverWait(driver,30)

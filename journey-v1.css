@@ -6,3 +6,5 @@
 .dj-fold>summary{scroll-margin-block:100px}.dj-lab{scroll-margin-top:100px;padding-bottom:18px}
 
 .dj-home-picker{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 16px;border:1px solid #507e68;border-radius:10px;background:#19382e}.dj-home-picker label{font-weight:700;color:#e5f4eb;font-size:14px;white-space:nowrap}.dj-home-picker select{flex:1;min-width:0;background:#122c24;color:#f1f7f4;border:1px solid #557c69;border-radius:7px;padding:10px;font:inherit;font-size:16px}.dj-home-link{margin-top:8px}
+
+.dj-home-link strong{font-size:22px;letter-spacing:1px;font-weight:800}.dj-lab .panel-head h3{letter-spacing:1px;font-weight:800}
