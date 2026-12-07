@@ -1,0 +1,17 @@
+name: EA one-time status diagnostic
+on:
+  push:
+    branches:
+      - diagnostic/ea-status-20261207
+    paths:
+      - '.github/workflows/ea-status-diagnostic-20261207.yml'
+permissions: {}
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check EA HTTP status once without retaining data
+        run: |
+          date -u '+checked_at=%Y-%m-%dT%H:%M:%SZ'
+          curl --silent --show-error --connect-timeout 8 --max-time 15 --output /dev/null --write-out 'EA_HTTP_STATUS=%{http_code}\nEA_CONTENT_TYPE=%{content_type}\n' 'https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042'
