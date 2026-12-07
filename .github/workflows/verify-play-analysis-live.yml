@@ -1,0 +1,57 @@
+name: Verify published Play Analysis and visual dashboard
+on:
+  push:
+    branches: ['diagnostic/play-analysis-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify current public assets
+        run: |
+          python - <<'PY'
+          import time,urllib.request
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['infographics-v1.js?v=20261207-play-analysis','infographics-v1.css?v=20261207-play-analysis']),('infographics-v1.js',['function partition','function advancedPanel','function zoneCounts']),('infographics-v1.css',['.iv-pitch','.iv-pass-stack']),('live-dashboard-v7.js',['dfcAdvancedTeam','V.advancedPanel']),('journey-v1.js',['V.advancedPanel(rr'])]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  body=r.read().decode('utf-8')
+                  assert r.status==200 and all(m in body for m in markers),path
+                  print('PUBLIC_PLAY_ANALYSIS_OK',path,r.status)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Verify actual public browser with stored data
+        run: |
+          python - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait,Select
+          from selenium.webdriver.support import expected_conditions as EC
+          opts=webdriver.ChromeOptions()
+          opts.add_argument('--headless=new')
+          opts.add_argument('--no-sandbox')
+          opts.add_argument('--disable-dev-shm-usage')
+          driver=webdriver.Chrome(options=opts)
+          try:
+              driver.set_window_size(390,900)
+              w=WebDriverWait(driver,45)
+              base='https://insungmeta.github.io/dokdo-fc/?v=20261207-play-analysis'
+              driver.get(base+'#overview')
+              w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcVisualFlow .iv-flow')))
+              w.until(lambda d:not d.find_element(By.ID,'djHomePlayer').get_attribute('disabled'))
+              Select(driver.find_element(By.ID,'djHomePlayer')).select_by_value('dududada3472')
+              w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#djPersonal .iv-rates')))
+              assert '439' in driver.find_element(By.ID,'djPersonal').text
+              assert driver.find_elements(By.CSS_SELECTOR,'#djPersonal .iv-advanced')
+              driver.execute_script("document.querySelector('#djPersonal .iv-advanced').open=true")
+              w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#djPersonal .iv-pitch')))
+              assert '164' in driver.find_element(By.CSS_SELECTOR,'#djPersonal .iv-advanced').text
+              driver.get(base+'#more')
+              w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcAdvancedTeam .iv-advanced summary')))
+              print('PUBLIC_PLAY_ANALYSIS_BROWSER_OK')
+          finally:
+              driver.quit()
+          PY
