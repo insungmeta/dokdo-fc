@@ -1,0 +1,90 @@
+name: Apply one-time reviewed member snapshot on staging branch
+on:
+  push:
+    branches: [manual/member-snapshot-20261207]
+    paths: ['.github/workflows/manual-member-snapshot-20261207.yml']
+permissions:
+  contents: write
+concurrency:
+  group: dfc-manual-member-snapshot-20261207
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact archived baseline and append verified changes
+        run: |
+          python - <<'PY'
+          import json, hashlib, copy, re
+          from pathlib import Path
+          from datetime import datetime, timezone
+          p=json.loads("{\"schemaVersion\":1,\"clubId\":331042,\"platform\":\"common-gen5\",\"source\":\"EA Clubs public endpoint (unofficial; one-time observation)\",\"sourceUrl\":\"https://proclubs.ea.com/api/fc/members/stats?platform=common-gen5&clubId=331042\",\"observedAt\":\"2026-12-07T02:25:13.115Z\",\"baselineCommit\":\"8ee580b2d30b7a10c15ce57dfa3ead7f5373f953\",\"baselineSha256\":\"535c0dd808c6e3e63222bd87ad71cf719b0413f548f7a02922903704aa3b3d83\",\"httpStatus\":200,\"changes\":[{\"name\":\"RiRiXiD\",\"baseline\":{\"gamesPlayed\":388,\"goals\":2,\"assists\":5},\"values\":{\"gamesPlayed\":425,\"goals\":2,\"assists\":6}},{\"name\":\"EDEN0420_pc\",\"baseline\":{\"gamesPlayed\":143,\"goals\":17,\"assists\":17},\"values\":{\"gamesPlayed\":184,\"goals\":20,\"assists\":24}},{\"name\":\"k_playaz\",\"baseline\":{\"gamesPlayed\":72,\"goals\":14,\"assists\":17},\"values\":{\"gamesPlayed\":75,\"goals\":15,\"assists\":17}},{\"name\":\"jjang222\",\"baseline\":{\"gamesPlayed\":280,\"goals\":12,\"assists\":22},\"values\":{\"gamesPlayed\":317,\"goals\":14,\"assists\":30}},{\"name\":\"Dokdo4866\",\"baseline\":{\"gamesPlayed\":366,\"goals\":14,\"assists\":16},\"values\":{\"gamesPlayed\":400,\"goals\":18,\"assists\":19}},{\"name\":\"LOTTO_KOR\",\"baseline\":{\"gamesPlayed\":127,\"goals\":9,\"assists\":26},\"values\":{\"gamesPlayed\":149,\"goals\":10,\"assists\":30}},{\"name\":\"ehztl23\",\"baseline\":{\"gamesPlayed\":26,\"goals\":0,\"assists\":0},\"values\":{\"gamesPlayed\":36,\"goals\":2,\"assists\":1}},{\"name\":\"NobleCell9822\",\"baseline\":{\"gamesPlayed\":290,\"goals\":87,\"assists\":44},\"values\":{\"gamesPlayed\":299,\"goals\":90,\"assists\":46}},{\"name\":\"dududada3472\",\"baseline\":{\"gamesPlayed\":398,\"goals\":214,\"assists\":64},\"values\":{\"gamesPlayed\":439,\"goals\":244,\"assists\":73}},{\"name\":\"DAMIVERPOOL\",\"baseline\":{\"gamesPlayed\":23,\"goals\":0,\"assists\":0},\"values\":{\"gamesPlayed\":32,\"goals\":0,\"assists\":0}},{\"name\":\"yj8984\",\"baseline\":{\"gamesPlayed\":391,\"goals\":62,\"assists\":129},\"values\":{\"gamesPlayed\":428,\"goals\":70,\"assists\":145}},{\"name\":\"KRSeunghoon\",\"baseline\":{\"gamesPlayed\":16,\"goals\":0,\"assists\":0},\"values\":{\"gamesPlayed\":22,\"goals\":0,\"assists\":0}}],\"valid\":true,\"automation\":false,\"rowCount\":40,\"unmatched\":1,\"decreased\":0,\"unchanged\":27}")
+          dp=Path('data/dashboard.json'); hp=Path('data/history.json'); sp=Path('data/status.json')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(dp.read_bytes())==p['baselineSha256']
+          d=json.loads(dp.read_text()); h=json.loads(hp.read_text()); s=json.loads(sp.read_text())
+          old=copy.deepcopy(d); oldh=copy.deepcopy(h); olds=copy.deepcopy(s)
+          assert d['clubId']==h['clubId']==s['clubId']==p['clubId']==331042
+          assert d['platform']==h['platform']==p['platform']=='common-gen5'
+          assert p['httpStatus']==200 and p['valid'] is True and p['automation'] is False
+          assert len(p['changes'])==12 and p['decreased']==0
+          assert datetime.fromisoformat(p['observedAt'].replace('Z','+00:00'))<=datetime.now(timezone.utc)
+          fields={'gamesPlayed','goals','assists'}
+          updated=[]; used=set()
+          prov=d.setdefault('aggregateProvenance',{})
+          for c in p['changes']:
+              k=c['name'].strip().casefold()
+              assert k not in used
+              used.add(k)
+              found=[m for m in d['members'] if m.get('name','').strip().casefold()==k]
+              assert len(found)==1
+              m=found[0]
+              assert set(c['baseline'])==set(c['values'])==fields
+              assert all(type(c['values'][f]) is int and type(c['baseline'][f]) is int and m[f]==c['baseline'][f] and c['values'][f]>=m[f] for f in fields)
+              assert any(c['values'][f]>m[f] for f in fields)
+              key='memberTotals:'+k
+              prior=prov.get(key)
+              if prior: assert datetime.fromisoformat(prior['asOf'].replace('Z','+00:00'))<=datetime.fromisoformat(p['observedAt'].replace('Z','+00:00'))
+              m.update(c['values'])
+              prov[key]={'source':'EA Clubs (unofficial manual observation)','sourceUrl':p['sourceUrl'],'asOf':p['observedAt'],'observedAt':p['observedAt'],'acquisition':'one-time observation; automatic collection unchanged'}
+              updated.append(copy.deepcopy(m))
+          assert len(d['members'])==len(old['members'])
+          assert all(x['name']==y['name'] for x,y in zip(d['members'],old['members']))
+          for x,y in zip(d['members'],old['members']):
+              assert {k:v for k,v in x.items() if k not in fields}=={k:v for k,v in y.items() if k not in fields}
+          for key in ['matches','career','club','overall','league','leagueAllTime','ratingTrend']: assert d.get(key)==old.get(key)
+          d['manualMemberObservation']={'asOf':p['observedAt'],'source':'EA Clubs (unofficial manual observation)','changedMembers':len(updated),'scope':'gamesPlayed, goals, assists only'}
+          rev=sha(json.dumps({k:d.get(k) for k in ['club','overall','league','leagueAllTime','members','matches']},sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())[:16]
+          d['sync']['revision']=rev
+          s['revision']=rev
+          s['manualMemberObservation']=d['manualMemberObservation']
+          assert {k:v for k,v in d['sync'].items() if k!='revision'}=={k:v for k,v in old['sync'].items() if k!='revision'}
+          assert {k:v for k,v in s.items() if k not in ('revision','manualMemberObservation')}=={k:v for k,v in olds.items() if k not in ('revision','manualMemberObservation')}
+          h['changes'].append({'at':p['observedAt'],'kind':'provider-data-change','source':'EA Clubs (unofficial manual observation)','members':updated,'aggregateProvenance':prov})
+          assert h['changes'][:-1]==oldh['changes']
+          for f,obj in [(dp,d),(hp,h),(sp,s)]:
+              f.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          ui=Path('live-dashboard-v7.js')
+          a=ui.read_text(encoding='utf-8')
+          target="E(fullDate(data.sync?.lastSuccess))+'</span>'"
+          replacement="E(fullDate(data.sync?.lastSuccess))+'</span>'+(data.manualMemberObservation?.asOf?'<span class=\"chip\"><b>선수 수동 갱신</b> '+E(fullDate(data.manualMemberObservation.asOf))+'</span>':'')"
+          assert a.count(target)==1
+          ui.write_text(a.replace(target,replacement),encoding='utf-8')
+          print('VERIFIED_MANUAL_SNAPSHOT: changed=12; matches='+str(len(d['matches']))+'; history_before='+str(len(oldh['changes']))+'; history_after='+str(len(h['changes']))+'; revision='+rev)
+          print('Automatic collector states and all historical records preserved.')
+          print('dududada3472:', next({k:m[k] for k in fields} for m in updated if m['name']=='dududada3472'))
+          PY
+          node --check live-dashboard-v7.js
+          python -m json.tool data/dashboard.json >/dev/null
+          python -m json.tool data/history.json >/dev/null
+      - name: Commit verified candidate only to staging branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "manual/member-snapshot-20261207"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard.json data/history.json data/status.json live-dashboard-v7.js
+          git commit -m "Stage verified one-time EA member totals"
+          git push origin HEAD:refs/heads/manual/member-snapshot-20261207
