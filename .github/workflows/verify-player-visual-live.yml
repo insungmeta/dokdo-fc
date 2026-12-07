@@ -1,0 +1,35 @@
+name: Verify public ranking and MY CAREER infographic
+on:
+  push:
+    branches: ['diagnostic/player-visual-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          paths=[('index.html',['infographics-v1.js?v=20261207-player-visual','journey-v1.js?v=20261207-player-visual']),('infographics-v1.js',['function careerHero','function rankRail','function careerTrend','function milestoneDial']),('infographics-v1.css',['.iv-ranking-row','.iv-career-hero','.iv-milestone']),('live-dashboard-v7.js',['V.rankRail','iv-ranking-row']),('journey-v1.js',['V.careerHero','V.careerTrend','V.milestoneDial']),('mobile-app-v8.js',["if(id==='players')selectSquad('ranking')"])]
+          for path,markers in paths:
+              for attempt in range(6):
+                  with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                      body=r.read().decode('utf-8')
+                      ok=r.status==200 and all(m in body for m in markers)
+                  if ok:break
+                  time.sleep(5)
+              assert ok,path
+              print('LIVE_PLAYER_ASSET_OK',path)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Test actual public mobile and desktop views
+        run: |
+          sed 's@http://127.0.0.1:8914/index.html?lang=@https://insungmeta.github.io/dokdo-fc/?v=20261207-player-visual\&lang=@g' tests/verify_infographics.py >/tmp/verify_player_live.py
+          python /tmp/verify_player_live.py
