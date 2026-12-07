@@ -1,0 +1,23 @@
+name: Audit player event coverage
+on:
+  push:
+    branches: ['diagnostic/event-coverage-20261207']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node <<'JS'
+          const fs=require('fs'),a=require('./journey-v1.js'),V=require('./infographics-v1.js');
+          const d=JSON.parse(fs.readFileSync('data/dashboard.json','utf8'));
+          const p=a.choices(d).find(p=>p.name==='dududada3472'),rows=a.rows(p,a.archive(d));
+          const keys=['throughPasses','secondAssists','dribblesCompleted','aerialDuelsWonDefending','aerialDuelsWonAttacking','shotsOnTargetInsideBox','shotsOnTargetOutsideBox','interceptions'];
+          const valid=x=>V.n(x)!==null&&Number.isSafeInteger(V.n(x));
+          console.log('COVERAGE',JSON.stringify({cumulative:p.gamesPlayed,archive:rows.length,fields:keys.map(k=>({key:k,...V.eventSummary(rows,k),zero:rows.filter(x=>valid(x.p[k])&&Number(x.p[k])===0).length,positive:rows.filter(x=>valid(x.p[k])&&Number(x.p[k])>0).length})),patterns:rows.reduce((acc,x)=>{const k=keys.map(k=>valid(x.p[k])?'1':'0').join('');acc[k]=(acc[k]||0)+1;return acc},{}),missing:rows.filter(x=>keys.some(k=>!valid(x.p[k]))).map(x=>({date:x.m.timestamp,missing:keys.filter(k=>!valid(x.p[k]))})),direction:V.partition(rows,'direction').ok,length:V.partition(rows,'length').ok,zones:V.zoneCounts(rows).ok}));
+          JS
