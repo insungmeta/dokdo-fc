@@ -15,6 +15,8 @@ try:
         w=WebDriverWait(driver,40)
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#dfcVisualFlow .iv-flow')))
         assert len(driver.find_elements(By.CSS_SELECTOR,'#dfcVisualFlow .iv-match-col'))==10
+        assert driver.find_element(By.CSS_SELECTOR,'.iv-unified-form #dfcVisualFlow .iv-form-summary').is_displayed()
+        assert not driver.find_element(By.CSS_SELECTOR,'.iv-unified-form .division-form').is_displayed()
         assert driver.execute_script("const e=document.querySelector('#dfcVisualFlow');return e.scrollWidth<=e.clientWidth+2")
         w.until(lambda d:not d.find_element(By.ID,'djHomePlayer').get_attribute('disabled'))
         Select(driver.find_element(By.ID,'djHomePlayer')).select_by_value('dududada3472')
@@ -28,6 +30,11 @@ try:
         driver.execute_script("document.querySelector('#matchList [data-game]').click()")
         w.until(EC.visibility_of_element_located((By.ID,'matchReviewPanel')))
         assert len(driver.find_elements(By.CSS_SELECTOR,'#compareRows .iv-pair'))==5
+        assert len(driver.find_elements(By.CSS_SELECTOR,'#matchOverview .iv-review-rate'))==3
+        assert driver.execute_script("const a=document.querySelector('#matchAnalysis'),b=document.querySelector('#matchPlayerSection');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&a.getBoundingClientRect().bottom<=b.getBoundingClientRect().top+2")
+        assert not driver.find_elements(By.CSS_SELECTOR,'#axMatch .ax-player')
+        assert driver.execute_script("const e=document.querySelector('#matchAnalysis');return e.scrollWidth<=e.clientWidth+2")
+        assert driver.find_element(By.ID,'ownRosterPanel').is_displayed()
         driver.get(base+'#rivalry')
         w.until(EC.visibility_of_element_located((By.CSS_SELECTOR,'#h2hLine .iv-segments')))
         driver.get(base+'#more')
