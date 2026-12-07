@@ -1,0 +1,30 @@
+name: Verify public match analysis and unified form
+on:
+  push:
+    branches: ['diagnostic/match-flow-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check public assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['id="matchAnalysis"','id="matchPlayerSection"','infographics-v1.js?v=20261207-match-flow']),('infographics-v1.js',['function reviewOverview','iv-form-summary']),('infographics-v1.css',['.iv-review-rate','.iv-unified-form']),('live-dashboard-v7.js',['V.reviewOverview','matchPlayersHeading']),('mobile-app-v8.js',['formCard.append(visualFlow)','iv-unified-form'])]:
+              with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                  body=r.read().decode('utf-8')
+                  assert r.status==200 and all(m in body for m in markers),path
+                  print('LIVE_ASSET_OK',path,r.status)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Verify real deployed browser (mobile and desktop)
+        run: |
+          sed 's@http://127.0.0.1:8914/index.html?lang=@https://insungmeta.github.io/dokdo-fc/?v=20261207-match-flow\&lang=@g' tests/verify_infographics.py >/tmp/verify_live_match_flow.py
+          python /tmp/verify_live_match_flow.py
