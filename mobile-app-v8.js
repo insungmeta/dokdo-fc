@@ -216,6 +216,7 @@ Object.entries(paths).forEach(([key,el])=>{const on=key===id;el.classList.toggle
 bottom.querySelectorAll('[data-screen]').forEach(b=>{const on=b.dataset.screen===id;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});
 const fragment={home:'overview',players:'players',matches:'matches',rivals:'rivalry',more:'more',tactics:'tactics'}[id];
 document.querySelectorAll('.header .nav a[href^="#"]').forEach(a=>{const on=a.getAttribute('href')==='#'+fragment;a.classList.toggle('selected',on);a.setAttribute('aria-current',on?'page':'false')});
+if(id==='players')selectSquad('ranking');
 if(id==='rivals')rivalry.open=true;
 if(id==='more'&&moreDetails)moreDetails.open=true;
 if(current!==id||opt.scroll)window.scrollTo({top:0,behavior:'instant'});
