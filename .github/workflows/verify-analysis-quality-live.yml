@@ -1,0 +1,35 @@
+name: Verify published analysis quality
+on:
+  push:
+    branches: ['diagnostic/analysis-quality-live-20261207']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          paths=[('index.html',['infographics-v1.js?v=20261207-analysis-quality','journey-v1.js?v=20261207-analysis-quality']),('infographics-v1.js',['function eventGroups','function latestSessions','function recentComparison']),('infographics-v1.css',['.iv-event-coverage','.iv-session-score','.iv-trend-compare']),('live-dashboard-v7.js',['V.latestSessions']),('journey-v1.js',['V.recentComparison(rr)','false,null,true'])]
+          for path,markers in paths:
+              for attempt in range(8):
+                  with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                      body=r.read().decode('utf-8')
+                      ok=r.status==200 and all(m in body for m in markers)
+                  if ok:break
+                  time.sleep(5)
+              assert ok,path
+              print('LIVE_QUALITY_ASSET_OK',path)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Verify real deployed mobile and desktop
+        run: |
+          sed 's@http://127.0.0.1:8914/index.html?lang=@https://insungmeta.github.io/dokdo-fc/?v=20261207-analysis-quality\&lang=@g' tests/verify_infographics.py >/tmp/verify_quality_live.py
+          python /tmp/verify_quality_live.py
