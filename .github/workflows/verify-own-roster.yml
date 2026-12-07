@@ -1,0 +1,17 @@
+name: Verify own-team scoreless match review
+on:
+  push:
+    branches: [feature/match-own-roster-20261207]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check live-dashboard-v7.js && node tests/verify_own_roster.mjs
+      - run: python -m unittest discover -s tests -p 'test_dashboard_ui.py' -v
+      - run: python tools/audit_archive.py --strict > /dev/null

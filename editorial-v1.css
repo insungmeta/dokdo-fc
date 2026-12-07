@@ -867,3 +867,23 @@ body{background:var(--dfc-ui-bg)}
 #matchReviewPanel .opponent-player-stats b{font-size:17px;color:#f4f8ff;font-variant-numeric:tabular-nums}
 #matchReviewPanel .opponent-roster-note,#matchReviewPanel .opponent-roster-empty{padding:0 12px 12px;margin:0;color:#9eb8cc;font-size:11px;line-height:1.4}
 @media(max-width:390px){#matchReviewPanel .opponent-player-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Own-team match performance: visible even in scoreless matches. */
+#matchReviewPanel .own-match-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 10px}
+#matchReviewPanel .own-match-leaders:empty{display:none}
+#matchReviewPanel .own-match-leader{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;background:#102e43;border:1px solid #36536a;border-radius:8px;padding:8px}
+#matchReviewPanel .own-match-leader small{grid-column:1/-1;font-size:10px;color:#a7bfd1;overflow-wrap:anywhere}
+#matchReviewPanel .own-match-leader strong{font-size:12px;min-width:0;overflow-wrap:anywhere}
+#matchReviewPanel .own-match-leader b,#matchReviewPanel .own-match-rating{color:#baff00;font-size:16px;font-variant-numeric:tabular-nums}
+#matchReviewPanel .own-match-player{min-width:0;border:1px solid #294963;border-radius:8px;background:#0d2b47;padding:9px}
+#matchReviewPanel .own-match-player-head{display:flex;gap:8px;align-items:center;min-width:0;margin-bottom:8px}
+#matchReviewPanel .own-match-player-head strong{min-width:0;flex:1;font-size:13px;overflow-wrap:anywhere}
+#matchReviewPanel .own-match-role{font-size:10px;flex:0 0 30px;text-align:center;background:#193d5b;color:#baff00;border-radius:6px;padding:5px 0;font-weight:900}
+#matchReviewPanel .own-match-mvp{font-size:10px;color:#e9d68b;white-space:nowrap}
+#matchReviewPanel .own-match-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#matchReviewPanel .own-match-grid>span{display:flex;min-width:0;flex-direction:column;gap:3px;background:#071c30;border-radius:5px;padding:6px 5px}
+#matchReviewPanel .own-match-grid small{font-size:10px;line-height:1.3;color:#a7bfd1;overflow-wrap:anywhere}
+#matchReviewPanel .own-match-grid b{font-size:13px;color:#f4f8ff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#matchReviewPanel .own-match-extra summary{font-size:11px;color:#aac0d2;padding:8px 0 2px;cursor:pointer}
+#matchReviewPanel .own-match-extra[open] summary{margin-bottom:5px}
+@media(max-width:420px){#matchReviewPanel .own-match-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

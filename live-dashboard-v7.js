@@ -174,6 +174,40 @@ function matchContributors(m){
  '<div class="match-contribution-row"><span class="match-contribution-label"><span aria-hidden="true">🎯</span> 도움</span><div class="match-contributor-values">'+assists+'</div></div>'+note;
 }
 
+function ownRoster(m){
+ const panel=$('ownRosterPanel'),list=$('ownRosterList'),count=$('ownRosterCount'),note=$('ownRosterNote'),leaders=$('ownRosterLeaders');
+ if(!panel||!list||!count||!note||!leaders)return;
+ panel.open=true;
+ const en=EN(),tr=(ko,english)=>en?english:ko;
+ const players=(m.raw.players||[]).filter(human);
+ const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0;
+ const val=(p,k)=>valid(p[k])?String(Number(p[k])):'—';
+ const rating=p=>valid(p.rating)&&Number(p.rating)>0&&Number(p.rating)<=10?Number(p.rating):null;
+ const pair=(p,a,b)=>valid(p[a])&&valid(p[b])?val(p,a)+' / '+val(p,b):valid(p[a])?val(p,a):'—';
+ const role=p=>({forward:'FW',midfielder:'MF',defender:'DF',goalkeeper:'GK'})[String(p.position||'').toLowerCase()]||'—';
+ count.textContent=en?players.length+' players':players.length+'명';
+ note.textContent=tr('수집된 사람 선수 기록만 표시합니다. — 는 미수집 항목입니다.','Collected human-player records only. — means unavailable.');
+ leaders.innerHTML='';
+ if(missing(m.raw)||!players.length){list.innerHTML='<p class="opponent-roster-empty">'+tr('이 경기의 우리 팀 선수 기록은 미집계되었습니다.','No collected DOKDO FC player records for this match.')+'</p>';return}
+ const sorted=players.slice().sort((a,b)=>(rating(b)??-1)-(rating(a)??-1)||name(a).localeCompare(name(b)));
+ const rated=sorted.filter(p=>rating(p)!==null);
+ const highlight=(label,ps,display)=>ps.length?'<div class="own-match-leader"><small>'+label+'</small><strong translate="no">'+E(ps.map(name).join(' · '))+'</strong><b>'+E(display)+'</b></div>':'';
+ const maxGroup=(k)=>{const eligible=players.filter(p=>valid(p[k])&&Number(p[k])>0);if(!eligible.length)return [];const mx=Math.max(...eligible.map(p=>Number(p[k])));return eligible.filter(p=>Number(p[k])===mx)};
+ const best=rated.length?rated.filter(p=>rating(p)===rating(rated[0])):[];
+ const mvp=players.filter(p=>valid(p.manOfTheMatch)&&Number(p.manOfTheMatch)>0);
+ let highlights=highlight(tr('우리 팀 최고 평점','Team top rating'),best,best.length?rating(best[0]).toFixed(1):'')+highlight('EA MVP',mvp,'★');
+ for(const [k,ko,english] of [['passesMade','패스왕','Most completed passes'],['tacklesMade','태클왕','Most tackles won'],['shots','슈팅왕','Most shots'],['saves','선방왕','Most saves']]){
+  const ps=maxGroup(k);if(ps.length)highlights+=highlight(tr(ko,english),ps,val(ps[0],k));
+ }
+ leaders.innerHTML=highlights;
+ const metric=(label,value)=>'<span><small>'+label+'</small><b>'+E(value)+'</b></span>';
+ list.innerHTML=sorted.map(p=>{
+  const basic=metric(tr('득점·도움','Goals / assists'),val(p,'goals')+' / '+val(p,'assists'))+metric(tr('패스 성공 / 시도','Passes / attempts'),pair(p,'passesMade','passAttempts'))+metric(tr('태클 성공 / 시도','Tackles / attempts'),pair(p,'tacklesMade','tackleAttempts'))+metric(tr('슈팅','Shots'),val(p,'shots'));
+  const extra=metric(tr('선방','Saves'),val(p,'saves'))+metric(tr('클린시트','Clean sheet'),val(p,'cleanSheet'))+metric(tr('인터셉트','Interceptions'),val(p,'interceptions'))+metric(tr('유효슈팅','Shots on target'),val(p,'shotsOnTarget'))+metric(tr('경고','Yellow cards'),val(p,'yellowCards'))+metric(tr('퇴장','Red cards'),val(p,'redCards'));
+  return '<article class="own-match-player"><div class="own-match-player-head"><span class="own-match-role">'+role(p)+'</span><strong translate="no">'+E(name(p))+'</strong>'+(mvp.includes(p)?'<span class="own-match-mvp">MVP</span>':'')+'<b class="own-match-rating">'+(rating(p)===null?'—':rating(p).toFixed(1))+'</b></div><div class="own-match-grid">'+basic+'</div><details class="own-match-extra"><summary>'+tr('세부 기록','More stats')+'</summary><div class="own-match-grid">'+extra+'</div></details></article>';
+ }).join('');
+}
+
 function opponentRoster(m){
  const panel=$('opponentRosterPanel'),list=$('opponentRosterList'),count=$('opponentRosterCount'),note=$('opponentRosterNote');
  if(!panel||!list)return;panel.open=false;
@@ -189,7 +223,7 @@ function opponentRoster(m){
   return '<details class="opponent-player"><summary><span class="opponent-avatar" aria-hidden="true">'+E(name(p).slice(0,1).toUpperCase())+'</span><span class="opponent-identity"><strong>'+E(name(p))+'</strong><small>'+E(role(p))+'</small></span><span class="opponent-player-goals">⚽ '+stat(p,'goals')+'</span><span class="opponent-chevron" aria-hidden="true">⌄</span></summary><div class="opponent-player-stats">'+fields.map(([icon,label,key])=>'<span><small>'+icon+' '+label+'</small><b>'+stat(p,key)+'</b></span>').join('')+'</div></details>';
  }).join('');
 }
-function game(i){const m=games[i];if(!m)return;axMatch(m);opponentRoster(m);$('gameDate').textContent=m.time;$('gameTeamDisplay').innerHTML=dfc('detail-crest')+'<span class="team-name-pair">DOKDO FC <span>VS</span> '+E(m.opp)+'</span>'+crest(m.id,m.opp,'small');$('scoreUs').textContent=m.score[0];$('scoreThem').textContent=m.score[1];$('matchContributors').innerHTML=matchContributors(m);updateH2H(m.raw);
+function game(i){const m=games[i];if(!m)return;axMatch(m);ownRoster(m);opponentRoster(m);$('gameDate').textContent=m.time;$('gameTeamDisplay').innerHTML=dfc('detail-crest')+'<span class="team-name-pair">DOKDO FC <span>VS</span> '+E(m.opp)+'</span>'+crest(m.id,m.opp,'small');$('scoreUs').textContent=m.score[0];$('scoreThem').textContent=m.score[1];$('matchContributors').innerHTML=matchContributors(m);updateH2H(m.raw);
 if(m.dnf){$('compareRows').innerHTML='<div class="coverage">이 경기의 선수별 세부 기록이 미집계되었습니다.</div>';$('coverage').textContent='세부 통계가 제공되지 않아 0으로 표시하지 않습니다.';$('ourPass').textContent='—';$('theirPass').textContent='—';return}
 $('compareRows').innerHTML=[['슈팅','shots'],['유효슈팅','onTarget'],['태클 성공','tackles'],['인터셉트','interceptions']].map(([label,k])=>{const a=m[k][0],b=m[k][1],mx=Math.max(a,b,1);return '<div class="dual"><strong>'+a+'</strong><div class="lane"><i style="width:'+Math.round(a/mx*100)+'%"></i></div><span class="label">'+label+'</span><div class="lane r"><i style="width:'+Math.round(b/mx*100)+'%"></i></div><strong>'+b+'</strong></div>'}).join('');
 $('coverage').innerHTML=EN()?('Collected human-player stats · DOKDO FC <b>'+m.counts[0]+'</b> players / Opponent <b>'+m.counts[1]+'</b> players. AI and unavailable opponent stats are excluded.'):('수집된 사람 선수 기록 · DOKDO FC <b>'+m.counts[0]+'</b>명 / 상대 <b>'+m.counts[1]+'</b>명. AI 및 누락된 상대팀 기록은 제외합니다.');$('ourPass').textContent=m.attempts[0]?Math.round(m.passes[0]/m.attempts[0]*100)+'%':'—';$('theirPass').textContent=m.attempts[1]?Math.round(m.passes[1]/m.attempts[1]*100)+'%':'—'}
