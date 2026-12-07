@@ -6,7 +6,7 @@ const pid=p=>val(p?.playerId)>0?String(p.playerId):null;
 const playerName=p=>String(p?.name||p?.playerName||'').trim();
 const real=p=>pid(p)&&playerName(p)&&!/^(AI|CPU|COM|BOT|VIRTUAL PRO AI)$/i.test(playerName(p))&&playerName(p)!==pid(p);
 const stamp=v=>typeof v==='number'||typeof v==='string'&&/^\d+$/.test(v)?Number(v)>1e12?Number(v):Number(v)*1000:typeof v==='string'?Date.parse(v):NaN;
-const result=m=>m.goals>m.goalsAgainst?'W':m.goals<m.goalsAgainst?'L':'D';
+const result=m=>Number(m.goals)>Number(m.goalsAgainst)?'W':Number(m.goals)<Number(m.goalsAgainst)?'L':'D';
 function select(data,kind='all',limit=20){
  const seen=new Set();
  return (data.matches||[]).filter(m=>m.matchId&&['leagueMatch','playoffMatch','friendlyMatch'].includes(m.matchType)&&(kind==='all'||m.matchType===kind)&&Number.isFinite(stamp(m.timestamp))&&stamp(m.timestamp)>0&&val(m.goals)!==null&&val(m.goalsAgainst)!==null&&m.dnf!==true&&m.dnf!==1&&m.dnf!=='1'&&m.dnf!=='true').sort((a,b)=>stamp(b.timestamp)-stamp(a.timestamp)).filter(m=>{const k=String(m.matchId);if(seen.has(k))return false;seen.add(k);return true}).slice(0,limit);
