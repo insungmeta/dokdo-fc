@@ -20,11 +20,16 @@ jobs:
       - name: Verify read-only Vercel fixture processing once
         env:
           DFC_PREVIEW_URL: https://dokdo-fc-connection-test-9dmq4p93l-insungmeta-6534.vercel.app/api/hourly
+          DFC_VERCEL_AUTH: ${{ secrets.DFC_VERCEL_PREVIEW_AUTH }}
         run: |
           set -euo pipefail
+          if [[ -z "$DFC_VERCEL_AUTH" ]]; then
+            echo '::notice::Vercel automation credential not configured; no request made.'
+            exit 0
+          fi
           body="$(mktemp)"
           trap 'rm -f "$body"' EXIT
-          code="$(curl --silent --show-error --connect-timeout 8 --max-time 15 --output "$body" --write-out '%{http_code}' "$DFC_PREVIEW_URL")"
+          code="$(curl --silent --show-error --connect-timeout 8 --max-time 15 --output "$body" --write-out '%{http_code}' --header "x-vercel-protection-bypass: $DFC_VERCEL_AUTH" "$DFC_PREVIEW_URL")"
           echo "Vercel HTTP $code"
           test "$code" = 200
           python - "$body" <<'PY'
