@@ -1,0 +1,57 @@
+name: Audit country fields and verify premium public site
+on:
+  push:
+    branches: ['diagnostic/flag-coverage-premium-live-20261207']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit existing player country fields
+        run: |
+          python - <<'PY'
+          import json,collections,re
+          from pathlib import Path
+          d=json.loads(Path('data/dashboard.json').read_text())
+          h=json.loads(Path('data/history.json').read_text())
+          def scan(rows):
+              counts=collections.Counter()
+              def walk(obj,p=''):
+                  if isinstance(obj,dict):
+                      for k,v in obj.items():
+                          path=p+'.'+k if p else k
+                          if re.search(r'nationality|country|nation|region',k,re.I): counts[path]+=1
+                          walk(v,path)
+                  elif isinstance(obj,list):
+                      for v in obj:walk(v,p+'[]')
+              for row in rows:walk(row)
+              return dict(counts)
+          print('COUNTRY_AUDIT',json.dumps({'members':scan(d.get('members',[])),'career':scan(d.get('career',[])),'archive':scan([p for m in d.get('matches',[]) for p in m.get('players',[])]),'history':scan([p for c in h.get('changes',[]) for p in c.get('members',[])])}))
+          PY
+      - name: Check actual public premium assets
+        run: |
+          python - <<'PY'
+          import urllib.request,time
+          base='https://insungmeta.github.io/dokdo-fc/'
+          for path,markers in [('index.html',['premium-v1.css?v=20261207-premium','journey-v1.js?v=20261207-premium']),('premium-v1.css',['--dfc-premium:1','.iv-milestone','.app-bottom-nav']),('journey-v1.js',['function honors','next=previous+step','NEXT MILESTONE']),('infographics-v1.js',['data-milestone-current'])]:
+              for i in range(5):
+                  with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                      ok=r.status==200 and all(m in r.read().decode('utf-8') for m in markers) if False else False
+                  with urllib.request.urlopen(base+path+'?verify='+str(time.time()),timeout=20) as r:
+                      body=r.read().decode('utf-8')
+                      ok=r.status==200 and all(m in body for m in markers)
+                  if ok:break
+                  time.sleep(4)
+              assert ok,path
+              print('PUBLIC_PREMIUM_OK',path)
+          PY
+      - run: pip install --quiet 'selenium>=4.26,<5'
+      - name: Test public browser mobile and desktop
+        run: |
+          sed 's@http://127.0.0.1:8914/index.html?lang=@https://insungmeta.github.io/dokdo-fc/?v=20261207-premium\&lang=@g' tests/verify_infographics.py >/tmp/verify_premium_live.py
+          python /tmp/verify_premium_live.py
