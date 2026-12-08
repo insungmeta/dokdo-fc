@@ -455,7 +455,7 @@ function showCheckFeedback(message,state){
 }
 function renderHealth(status){
  const blocked=Boolean(status?.collectionPaused)||Object.values(status?.sources||{}).some(v=>/\b403\b/.test(String(v?.error||'')));
- const last=status?.lastSuccess||data.sync?.lastSuccess;
+ const last=data.sync?.lastSuccess;
  const stamp=last?date(last):'—';
  const rights=document.querySelector('.rights-hold span');
  if(rights)rights.innerHTML='<b>'+ax('비공식 팀 기록','Unofficial club records')+'</b> · '+ax('EA 데이터 이용 허가 미확인','EA data permission unconfirmed')+' · '+(blocked?ax('EA 직접 자동 수집 중단','Direct EA collection suspended'):ax('자동 수집 상태 별도 확인 필요','Collection status requires verification'));
