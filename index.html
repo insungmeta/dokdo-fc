@@ -410,6 +410,18 @@ html:lang(ko) #ea-manual-home .ea-en,html:lang(en) #ea-manual-home .ea-ko{displa
 .hero-recent-card .ea-en,#ea-rival-snapshot .ea-en,.h2h-foot .ea-en{display:none}
 html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-ko{display:none}
 html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display:inline}
+
+/* Official scoreboard: match the archive's three result colors, with explicit labels. */
+.ea-match-panel{padding:14px;margin:12px 0}.ea-match-panel>summary{cursor:pointer;font-weight:800}
+.ea-result-overview{margin:9px 0 3px;color:var(--ink);font-weight:750}
+.ea-score-order{margin:0 0 8px;color:var(--soft);font-size:.84rem}
+.ea-match-results{list-style:none;margin:0;padding:0}
+.ea-match-row{display:grid;grid-template-columns:3.8rem minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ea-match-opponent{overflow-wrap:anywhere;font-weight:700}.ea-match-score{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1.06rem}
+.ea-result-badge{font-size:.76rem;font-weight:850;white-space:nowrap;text-align:center;padding:4px;border-radius:6px}
+.ea-result-badge.win{color:#c9f566;background:#263822}.ea-result-badge.draw{color:#ffd880;background:#463822}.ea-result-badge.loss{color:#ffa2aa;background:#482c37}
+.ea-match-panel .note{margin:10px 0 0}
+@media(max-width:380px){.ea-match-panel{padding:11px}.ea-match-row{grid-template-columns:3.35rem minmax(0,1fr) auto;gap:7px}}
 </style>
 <link rel="stylesheet" href="./mobile-app-v8.css?v=20261112-quick-view-v2" media="all">
 <link rel="stylesheet" href="./tactical-lab-v1.css?v=20261112-quick-view-v2">
@@ -647,7 +659,7 @@ if (archiveLinks[location.hash]) history.replaceState(null,'',archiveLinks[locat
 </script>
 <script src="./infographics-v1.js?v=20261207-premium" defer></script>
 <script src="./journey-v1.js?v=20261207-premium" defer></script>
-<script src="./live-dashboard-v7.js?v=20261209-ea-members" defer></script>
+<script src="./live-dashboard-v7.js?v=20261209-ea-wdl" defer></script>
 <script src="./mobile-app-v8.js?v=20261207-studio" defer></script>
 <!-- DOKDO FC language switch: retains the same live EA data for both languages. -->
 <script src="./i18n-terms.js?v=20261112-quick-view-v2" defer></script>

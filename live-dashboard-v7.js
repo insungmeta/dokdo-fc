@@ -341,8 +341,18 @@ if(eaOfficial){
  const sourceLink='<a href="'+EA_SOURCE+'" target="_blank" rel="noopener noreferrer">'+ax('EA 공식 경기 화면','Official EA match history')+'</a>';
  const note=document.querySelector('.division-form>small');
  if(note)note.innerHTML=ax('과거 → 최신 · ','Oldest → newest · ')+sourceLink+' · '+E(date(eaOfficial.observedAt));
- const host=$('matchList'),box=document.createElement('details'); box.className='panel';box.open=true;box.style.cssText='padding:14px;margin:12px 0';
- box.innerHTML='<summary style="cursor:pointer;font-weight:700">'+ax('EA 공식 화면 기준 최근 리그 10경기','Last 10 league results on EA')+'</summary><p class="note">'+sourceLink+' · '+E(fullDate(eaOfficial.observedAt))+' '+ax('확인. 정확한 경기 시각과 ID가 확인되지 않아 아래 기존 아카이브와 별도로 표시합니다.','checked. Exact match times and IDs are unverified; these results are separate from the archive below.')+'</p><ol style="padding-left:1.6em;margin:8px 0">'+eaOfficial.matches.map(m=>'<li style="padding:4px 0">'+E(m.opponent)+' <strong>'+m.goals+' : '+m.goalsAgainst+'</strong></li>').join('')+'</ol>';
+ const host=$('matchList'),box=document.createElement('details');
+ box.className='panel ea-match-panel';box.open=true;box.id='ea-recent-matches';
+ const scoreResult=m=>m.goals>m.goalsAgainst?'win':m.goals<m.goalsAgainst?'loss':'draw';
+ const labels=()=>({win:ax('승리','Win'),draw:ax('무승부','Draw'),loss:ax('패배','Loss')});
+ function renderEARecent(){
+  const names=labels(),summary=['win','draw','loss'].map(k=>eaOfficial.matches.filter(m=>scoreResult(m)===k).length+' '+names[k]).join(' · ');
+  const rows=eaOfficial.matches.map(m=>{const result=scoreResult(m);return '<li class="ea-match-row"><span class="ea-result-badge '+result+'">'+names[result]+'</span><span class="ea-match-opponent">'+E(m.opponent)+'</span><strong class="ea-match-score" aria-label="'+E('DOKDO FC '+m.goals+' : '+m.goalsAgainst+' '+m.opponent)+'">'+m.goals+' : '+m.goalsAgainst+'</strong></li>'}).join('');
+  box.innerHTML='<summary>'+ax('EA 공식 화면 기준 최근 리그 10경기','Last 10 league results on EA')+'</summary><p class="ea-result-overview">'+E(summary)+'</p><p class="ea-score-order">'+ax('점수 순서: 독도FC : 상대팀','Score order: DOKDO FC : opponent')+'</p><ol class="ea-match-results">'+rows+'</ol><p class="note">'+sourceLink+' · '+E(fullDate(eaOfficial.observedAt))+' '+ax('확인. 경기 시각과 ID가 확인되지 않아 아래 보관 기록과 별도로 표시합니다.','checked. Exact match times and IDs are unverified; these results are separate from the archive below.')+'</p>';
+ }
+ renderEARecent();
+ new MutationObserver(renderEARecent).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
  host.before(box);
 }
 if(useOPCForm){
