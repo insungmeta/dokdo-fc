@@ -3,7 +3,7 @@
   "clubId": 331042,
   "checkedAt": "2026-12-01T23:10:58.526090+00:00",
   "lastSuccess": "2026-11-28T04:32:53.237101+00:00",
-  "revision": "503d848b867727c7",
+  "revision": "1844dd0eb1e02960",
   "sources": {
     "club": {
       "lastAttempt": "2026-12-01T23:10:58.526090+00:00",
@@ -75,12 +75,13 @@
   },
   "manualClubObservation": {
     "asOf": "2026-12-07T02:45:03.504Z",
-    "divisionAsOf": "2026-12-07T02:43:40.996Z",
+    "divisionAsOf": "2026-12-08T09:19:00Z",
     "source": "EA Clubs (unofficial manual observation)",
     "seasonGamesObserved": 62,
     "seasonWdlUpdated": true,
     "scope": "overall totals, rating, current and season best division",
-    "seasonAsOf": "2026-12-07T02:55:34.065Z"
+    "seasonAsOf": "2026-12-07T02:55:34.065Z",
+    "divisionSource": "Pro Clubs Tracker (user-provided screenshot)"
   },
   "manualMemberDetailObservation": {
     "asOf": "2026-12-07T02:55:27.993Z",
@@ -112,5 +113,17 @@
     "placeholderNamesCorrected": 27,
     "verifiedNames": 102,
     "scope": "names, passes, tackles, red cards, MVP, clean sheets"
+  },
+  "manualDivisionObservation": {
+    "asOf": "2026-12-08T09:19:00Z",
+    "source": "Pro Clubs Tracker (user-provided screenshot)",
+    "acquisition": "manual screenshot supplied by club owner; timestamp is receipt time",
+    "fields": [
+      "currentDivision",
+      "bestDivision"
+    ],
+    "currentDivision": 3,
+    "displayDivision": 2,
+    "bestDivisionInferredFromCurrent": true
   }
 }

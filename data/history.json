@@ -358827,6 +358827,41 @@
           ]
         }
       ]
+    },
+    {
+      "at": "2026-12-08T09:19:00Z",
+      "kind": "provider-data-change",
+      "source": "Pro Clubs Tracker (user-provided screenshot)",
+      "league": {
+        "clubId": 331042,
+        "clubName": "DOKDO FC",
+        "currentDivision": 3,
+        "bestDivision": 3,
+        "gamesPlayed": 62,
+        "wins": 23,
+        "ties": 10,
+        "losses": 29,
+        "goals": 100,
+        "goalsAgainst": 103,
+        "cleanSheets": 124,
+        "points": 46,
+        "promotions": 12,
+        "relegations": 9,
+        "reputationTier": 2,
+        "crestUrl": "https://eafc24.content.easports.com/fifa/fltOnlineAssets/24B23FDE-7835-41C2-87A2-F453DFDB2E82/2024/fcweb/crests/256x256/l243.png"
+      },
+      "divisionObservation": {
+        "asOf": "2026-12-08T09:19:00Z",
+        "source": "Pro Clubs Tracker (user-provided screenshot)",
+        "acquisition": "manual screenshot supplied by club owner; timestamp is receipt time",
+        "fields": [
+          "currentDivision",
+          "bestDivision"
+        ],
+        "currentDivision": 3,
+        "displayDivision": 2,
+        "bestDivisionInferredFromCurrent": true
+      }
     }
   ]
 }
