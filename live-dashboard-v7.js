@@ -42,7 +42,24 @@ try {
  const latest=Math.max(0,...[data.sync?.lastSuccess,data.manualMatchObservation?.asOf,data.aggregateProvenance?.overall?.asOf,fcclubSnapshot?.observedAt,opcObservation?.observedAt].map(t=>Date.parse(t)||0));
  if(x.clubId===331042&&x.platform==='common-gen5'&&x.source==='EA SPORTS FC Clubs'&&Number.isFinite(at)&&at>=latest&&at<=Date.now()&&[x.overall?.wins,x.overall?.ties,x.overall?.losses,x.overall?.skillRating].every(whole)&&Array.isArray(x.matches)&&x.matches.length===10&&x.matches.every(m=>typeof m.opponent==='string'&&m.opponent.trim()&&whole(m.goals)&&whole(m.goalsAgainst)))eaOfficial=x;
 }catch(error){console.warn('Optional EA scoreboard observation unavailable',error)}
-const members=data.members.filter(m=>m&&m.name),matches=[...data.matches].filter(m=>m.matchId).sort((a,b)=>String(b.timestamp||b.verifiedOn||'').localeCompare(String(a.timestamp||a.verifiedOn||'')) || (a.sourceOrder??0)-(b.sourceOrder??0));
+// Only replace fields that the official club Members table exposes. Keep archived profiles intact.
+const EA_MEMBERS='https://www.ea.com/games/ea-sports-fc/clubs/members?clubId=331042&platform=common-gen5';
+const memberFields=['overall','gamesPlayed','goals','passesMade','passSuccessRate','tacklesMade','tackleSuccessRate','cleanSheets','winRate','assists'];
+let eaMembers=null;
+try {
+ const x=await fetchArchiveJSON('./data/ea-official-members.json?v='+Date.now(),3500);
+ const at=Date.parse(x.observedAt),pct=new Set(['overall','passSuccessRate','tackleSuccessRate','winRate']);
+ const newerThan=Math.max(0,...[data.sync?.lastSuccess,data.manualMemberObservation?.asOf,data.manualMemberDetailObservation?.asOf].map(v=>Date.parse(v)||0));
+ if(x.clubId===331042&&x.platform==='common-gen5'&&x.sourceUrl===EA_MEMBERS&&at>=newerThan&&at<=Date.now()&&Array.isArray(x.members)&&x.members.length>0&&x.members.length<=100&&x.members.every(m=>typeof m.name==='string'&&m.name.trim()&&['goalkeeper','defender','midfielder','forward'].includes(m.position)&&memberFields.every(k=>Number.isInteger(m[k])&&m[k]>=0&&(!pct.has(k)||m[k]<=100)))&&new Set(x.members.map(m=>m.name.toLowerCase())).size===x.members.length)eaMembers=x;
+}catch(error){console.warn('Optional EA member snapshot unavailable',error)}
+const savedMembers=data.members.filter(m=>m&&m.name), memberKey=n=>String(n).toLowerCase();
+const officialMembers=new Map((eaMembers?.members||[]).map(m=>[memberKey(m.name),m]));
+const mergeOfficial=(p,m)=>{const {cleanSheets,...verified}=m; return {...p,...verified,name:p.name||m.name,...(m.position==='goalkeeper'?{cleanSheetsGK:cleanSheets}:{})}};
+const savedNames=new Set(savedMembers.map(p=>memberKey(p.name)));
+const members=[...savedMembers.map(p=>officialMembers.has(memberKey(p.name))?mergeOfficial(p,officialMembers.get(memberKey(p.name))):p),...Array.from(officialMembers.values()).filter(m=>!savedNames.has(memberKey(m.name))).map(m=>mergeOfficial({},m))];
+data.members=members;
+const currentMembers=eaMembers?members.filter(p=>officialMembers.has(memberKey(p.name))):members;
+const matches=[...data.matches].filter(m=>m.matchId).sort((a,b)=>String(b.timestamp||b.verifiedOn||'').localeCompare(String(a.timestamp||a.verifiedOn||'')) || (a.sourceOrder??0)-(b.sourceOrder??0));
 const leagues=matches.filter(m=>m.matchType==='leagueMatch');
 const SUM=(arr,key)=>arr.reduce((s,p)=>s+num(p[key]),0);
 const profiles={};
@@ -53,11 +70,11 @@ for(const m of matches){if(missing(m))continue;const seen=new Set();for(const p 
 for(const v of byId.values())profiles[v.name]={tag:'보관 경기 선수',...(profiles[v.name]||{}),...v};
 const archived=[...byId.values()];
 const specs={
-goals:['시즌 득점','EA 시즌 선수 누적','골','⚽ GOLDEN BOOT','EA 시즌 누적 득점'],
-assists:['시즌 도움','EA 시즌 선수 누적','도움','🎯 PLAYMAKER','EA 시즌 누적 도움'],
+goals:['시즌 득점',eaMembers?'EA 공식 현재 팀원':'EA 시즌 선수 누적','골','⚽ GOLDEN BOOT','EA 시즌 누적 득점'],
+assists:['시즌 도움',eaMembers?'EA 공식 현재 팀원':'EA 시즌 선수 누적','도움','🎯 PLAYMAKER','EA 시즌 누적 도움'],
 rating:['시즌 평균 평점','EA 시즌 선수 누적 · 최소 5경기','점','⭐ PLAYER RATING','시즌 최소 5경기 출전한 선수만 표시 · EA 시즌 평균 평점'],
 mvp:['시즌 MVP','EA 시즌 선수 누적','회','🏅 MOST VALUABLE PLAYER','EA 시즌 MVP 선정 횟수'],
-appearances:['시즌 출전','EA 시즌 선수 누적','경기','📅 APPEARANCES','EA 시즌 출전 경기 횟수'],
+appearances:['시즌 출전',eaMembers?'EA 공식 현재 팀원':'EA 시즌 선수 누적','경기','📅 APPEARANCES','EA 시즌 출전 경기 횟수'],
 tackles:['DF 태클 성공','보관된 DF 경기','회','🦶 DEFENSE TACKLES','실제 DF로 출전한 경기의 태클만 집계'],
 interceptions:['DF 인터셉트','보관된 DF 경기','회','🧱 DEFENSE INTERCEPTIONS','실제 DF로 출전한 경기의 인터셉트만 집계'],
 aerial:['DF 수비 공중볼','보관된 DF 경기','승','🪂 DEFENSE AERIAL','실제 DF로 출전한 경기의 수비 공중볼 승리'],
@@ -70,7 +87,7 @@ const goalkeeperMembers=[...members.filter(hasGkRecord),...archived.filter(p=>p.
 const boards={};
 for(const [key,f] of Object.entries(field)){
 const [label,period,unit,badge,note]=specs[key];
-let arr=key==='goalkeepers'?goalkeeperMembers:['tackles','interceptions','aerial','cards'].includes(key)?archived.filter(x=>key==='cards'?x.cardMatches:x.dfMatches):members;
+let arr=key==='goalkeepers'?goalkeeperMembers:['tackles','interceptions','aerial','cards'].includes(key)?archived.filter(x=>key==='cards'?x.cardMatches:x.dfMatches):['goals','assists','appearances'].includes(key)?currentMembers:members;
 arr=arr.map(x=>profiles[x.name]||x).filter(x=>key!=='cards'||num(x.red)+num(x.yellow)>0).filter(x=>key!=='rating'||num(x.appearances)>=5);
 arr.sort((a,b)=>num(b[f])-num(a[f])||(key==='cards'?num(b.yellow)-num(a.yellow):0)||num(b.appearances)-num(a.appearances)||String(a.name).localeCompare(String(b.name)));
 boards[key]={label,period,unit,badge,note,rows:arr.slice(0,10).map(x=>key==='cards'?[x.name,num(x.red),'🟨 '+num(x.yellow)+' · 🟥 '+num(x.red)]:[x.name,num(x[f])])}}
@@ -110,6 +127,17 @@ const G=m=>{const ps=(m.players||[]).filter(human),op=(m.opponentPlayers||[]).fi
 const games=matches.map(G);
 /* Independent archived-match analysis. Never query another statistics site or EA here. */
 const ax=(ko,en)=>EN()?en:ko;
+if(eaMembers){
+ const box=document.createElement('details');box.className='panel';box.style.cssText='padding:14px;margin:12px 0';box.open=false;box.id='ea-current-members';
+ const headers=()=>EN()?['Player','Position','OVR','Played','Goals','Passes','Pass %','Tackles','Tackle %','Clean sheets','Win %','Assists']:['선수','포지션','종합 능력치','출전','득점','패스 성공','패스 성공률','태클 성공','태클 성공률','클린시트','승률','도움'];
+ function renderEAMembers(){
+ const open=box.open;const labels=headers(),percent=new Set(['passSuccessRate','tackleSuccessRate','winRate']);
+ box.innerHTML='<summary style="cursor:pointer;font-weight:700">'+ax('EA 공식 선수 누적 · 현재 팀원 ','Official EA player totals · current members ')+eaMembers.members.length+ax('명','')+'</summary><p class="note"><a href="'+EA_MEMBERS+'" target="_blank" rel="noopener noreferrer">'+ax('EA 공식 선수 명단','Official EA members')+'</a> · '+E(fullDate(eaMembers.observedAt))+' '+ax('확인. 평균 경기 평점·MVP 등 이 표에 없는 항목과 과거 선수 기록은 기존 보관 자료를 유지합니다.','checked. Unsupported totals, including average match rating and MVPs, and historical profiles retain saved values.')+'</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="'+E(ax('선수 누적 통계 표','Player totals table'))+'"><table style="width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px"><thead><tr>'+labels.map(h=>'<th scope="col" style="text-align:left;padding:6px">'+E(h)+'</th>').join('')+'</tr></thead><tbody>'+[...eaMembers.members].sort((a,b)=>b.gamesPlayed-a.gamesPlayed||a.name.localeCompare(b.name)).map(m=>'<tr><th scope="row" style="text-align:left;padding:6px">'+E(m.name)+'</th><td style="padding:6px">'+E(EN()?m.position:pos(m))+'</td>'+memberFields.map(k=>'<td style="padding:6px">'+m[k].toLocaleString()+(percent.has(k)?'%':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';box.open=open;
+ }
+ document.querySelector('#players .section-title')?.after(box);renderEAMembers();
+ new MutationObserver(renderEAMembers).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
+
 const V=window.DokdoVisual;
 const axNum=v=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?null:Number(v);
 const axSum=(rows,key)=>{const values=rows.map(p=>axNum(p[key]));return values.length&&values.every(v=>v!==null)?values.reduce((s,v)=>s+v,0):null};
