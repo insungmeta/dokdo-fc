@@ -1,0 +1,87 @@
+name: Publish reviewed December 8 division correction
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-division-20261208.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dokdo-fc-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply user-provided PCT screenshot observation
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from copy import deepcopy
+          from tools.sync_archive_revision import synchronize
+          folder=Path('data')
+          dp,sp,hp=(folder / (n+'.json') for n in ('dashboard','status','history'))
+          d,s,h=(json.loads(p.read_text()) for p in (dp,sp,hp))
+          assert d['clubId']==s['clubId']==h['clubId']==331042
+          lg=d['league']
+          assert lg['currentDivision']==5 and lg['bestDivision']==4, 'Unexpected newer division data; stop'
+          obs={'asOf':'2026-12-08T09:19:00Z','source':'Pro Clubs Tracker (user-provided screenshot)','acquisition':'manual screenshot supplied by club owner; timestamp is receipt time','fields':['currentDivision','bestDivision'],'currentDivision':3,'displayDivision':2,'bestDivisionInferredFromCurrent':True}
+          old=deepcopy(lg)
+          lg['currentDivision']=3
+          lg['bestDivision']=min(lg['bestDivision'],3)
+          d.setdefault('aggregateProvenance',{})['division']=obs
+          d.setdefault('manualClubObservation',{})['divisionAsOf']=obs['asOf']
+          d['manualClubObservation']['divisionSource']=obs['source']
+          s.setdefault('manualClubObservation',{})['divisionAsOf']=obs['asOf']
+          s['manualClubObservation']['divisionSource']=obs['source']
+          s['manualDivisionObservation']=obs
+          h['changes'].append({'at':obs['asOf'],'kind':'provider-data-change','source':obs['source'],'league':lg,'divisionObservation':obs})
+          assert {k:v for k,v in old.items() if k not in ('currentDivision','bestDivision')} == {k:v for k,v in lg.items() if k not in ('currentDivision','bestDivision')}
+          for p,obj in ((dp,d),(sp,s),(hp,h)):
+              p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          synchronize(folder)
+          js=Path('live-dashboard-v7.js')
+          src=js.read_text()
+          needle='EA 수집 기준</span>'
+          assert src.count(needle)==1
+          src=src.replace(needle,"'+E(data.aggregateProvenance?.division?.source?.startsWith('Pro Clubs Tracker')?ax('PCT 수동 확인','PCT manual snapshot'):ax('EA 수집 기준','EA collected'))+'</span>")
+          js.write_text(src)
+          index=Path('index.html')
+          src=index.read_text()
+          src=src.replace('live-dashboard-v7.js?v=20261208-recovery1','live-dashboard-v7.js?v=20261208-division2')
+          index.write_text(src)
+          print('Verified current division: 2; seasonal best at least 2; other aggregates untouched.')
+          PY
+          node --check live-dashboard-v7.js
+      - name: Commit correction and prevent concurrent overwrite
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git add data/dashboard.json data/status.json data/history.json live-dashboard-v7.js index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Correct current division to Division 2 from reviewed PCT screenshot"
+          git push origin HEAD:main
+          mkdir "$RUNNER_TEMP/division-site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/division-site"
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/division-site
+      - name: Allow Pages artifact metadata propagation
+        run: sleep 20
+      - uses: actions/deploy-pages@v4
+        id: deployment
