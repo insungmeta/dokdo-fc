@@ -1,0 +1,64 @@
+{
+  "clubId": 331042,
+  "platform": "common-gen5",
+  "source": "EA SPORTS FC Clubs",
+  "observedAt": "2026-12-08T23:38:00Z",
+  "overall": {
+    "wins": 212,
+    "ties": 111,
+    "losses": 232,
+    "skillRating": 1593
+  },
+  "matches": [
+    {
+      "opponent": "VAMOS JAPAN",
+      "goals": 4,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "VAMOS JAPAN",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Ogaworld",
+      "goals": 2,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "mottainai",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "FC ThreeDesires",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "MEGA ANJO",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "FC YMN Madrid",
+      "goals": 3,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "FC YMN Madrid",
+      "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Club Unidos",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "SARRISTA FC",
+      "goals": 0,
+      "goalsAgainst": 2
+    }
+  ]
+}
