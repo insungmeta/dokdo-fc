@@ -1,0 +1,24 @@
+{
+  "clubId": 331042,
+  "source": "FCClub.gg",
+  "sourceUrl": "https://fcclub.gg/en/clubs/331042",
+  "observedAt": "2026-12-08T09:29:00Z",
+  "acquisition": "user-provided screenshot; receipt time, not provider refresh time",
+  "displayDivision": 3,
+  "bestDisplayDivision": 3,
+  "games": 540,
+  "skillRating": 1572,
+  "pointsPerGame": 1.34,
+  "goalDifference": -82,
+  "winStreak": 0,
+  "unbeatenRun": 0,
+  "cleanSheetsDisplayed": 0,
+  "form": [
+    "l",
+    "w",
+    "l",
+    "w",
+    "w"
+  ],
+  "formOrder": "as displayed; chronology unverified"
+}

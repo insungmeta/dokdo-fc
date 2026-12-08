@@ -13,6 +13,17 @@ const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.
 const missing=m=>{if(!m.dnf)return false;const players=[...(m.players||[]),...(m.opponentPlayers||[])];return !players.length||players.every(p=>['shots','goals','assists','passesMade','passAttempts','interceptions','tacklesMade'].every(k=>!num(p[k]))&&(!num(p.rating)||num(p.rating)===6))};
 async function fetchArchiveJSON(url,timeout=20000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}
 let data;try{data=await fetchArchiveJSON('./data/dashboard.json?v='+Date.now());if(Number(data.clubId)!==331042||!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
+// Manual FCClub.gg screenshot: independent snapshot; never overwrite the EA archive.
+let fcclubSnapshot=null;
+try {
+ const x=await fetchArchiveJSON('./data/fcclub-observation.json?v='+Date.now(),3500);
+ const at=Date.parse(x.observedAt),latest=Math.max(0,...[data.sync?.lastSuccess,data.manualClubObservation?.divisionAsOf,data.manualDivisionObservation?.asOf].map(t=>Date.parse(t)||0));
+ if(x.clubId===331042&&x.source==='FCClub.gg'&&Number.isFinite(at)&&at>=latest&&at<=Date.now()&&Number.isInteger(x.displayDivision)&&x.displayDivision>=1&&x.displayDivision<=5&&Number.isInteger(x.bestDisplayDivision)&&x.bestDisplayDivision>=1&&x.bestDisplayDivision<=5&&Number.isInteger(x.games)&&x.games>0&&Number.isFinite(x.skillRating)){
+  fcclubSnapshot=x;
+  data.league={...(data.league||{}),currentDivision:x.displayDivision+1,bestDivision:x.bestDisplayDivision+1};
+  data.fcclubObservation=x;
+ }
+}catch(error){console.warn('Optional FCClub.gg observation unavailable',error)}
 // Club-authorized, manually submitted OurProClub observations. Never overwrite EA archive.
 let opcObservation=null;
 try{
@@ -389,9 +400,19 @@ const ratingSummary=(raw,trend)=>{
 const division=n=>Number.isInteger(Number(n))&&Number(n)>=1&&Number(n)<=6?(Number(n)===1?'엘리트':(Number(n)-1)+'부'):'확인 중',league=data.league||{},overall=data.overall||{};
 const dv=division(league.currentDivision);document.querySelector('.division-digit').innerHTML=E(dv.replace('부',''))+(dv.endsWith('부')?'<span>부</span>':'');document.querySelector('.division-showcase').setAttribute('aria-label','현재 '+dv+' 리그');
 document.querySelector('.division-subline').innerHTML='<span class="best-division"><b>시즌 최고</b> '+E(division(league.bestDivision))+' 리그</span><span class="season-wdl"><b>리그 전적</b><span>승 <strong>'+num(league.wins)+'</strong></span><i>·</i><span>무 <strong>'+num(league.ties)+'</strong></span><i>·</i><span>패 <strong>'+num(league.losses)+'</strong></span></span>';
-document.querySelector('.hero-chips').innerHTML='<span class="chip"><b>CLUB ID</b> '+E(overall.clubId||league.clubId||'331042')+'</span><span class="chip"><b>DIVISION</b> '+E(data.aggregateProvenance?.division?.source?.startsWith('Pro Clubs Tracker')?ax('PCT 수동 확인','PCT manual snapshot'):ax('EA 수집 기준','EA collected'))+'</span><span class="chip"><b>갱신</b> '+E(fullDate(data.sync?.lastSuccess))+'</span>'+(data.manualMemberObservation?.asOf?'<span class="chip" translate="no"><b>'+ax('선수 수동 갱신','Player snapshot')+'</b> '+E(fullDate(data.manualMemberObservation.asOf))+'</span>':'');
+document.querySelector('.hero-chips').innerHTML='<span class="chip"><b>CLUB ID</b> '+E(overall.clubId||league.clubId||'331042')+'</span><span class="chip"><b>DIVISION</b> '+E(fcclubSnapshot?ax('FCClub.gg 수동 확인','FCClub.gg manual snapshot'):data.aggregateProvenance?.division?.source?.startsWith('Pro Clubs Tracker')?ax('PCT 수동 확인','PCT manual snapshot'):ax('EA 수집 기준','EA collected'))+'</span><span class="chip"><b>갱신</b> '+E(fullDate(data.sync?.lastSuccess))+'</span>'+(data.manualMemberObservation?.asOf?'<span class="chip" translate="no"><b>'+ax('선수 수동 갱신','Player snapshot')+'</b> '+E(fullDate(data.manualMemberObservation.asOf))+'</span>':'');
 const metrics=document.querySelectorAll('.metric-strip .metric');if(metrics.length>=3){metrics[0].querySelector('b').textContent=num(overall.gamesPlayed)+'G';const wdlCells=metrics[1].querySelectorAll('.wdl-values strong');if(wdlCells.length===3){[overall.wins,overall.ties,overall.losses].forEach((n,i)=>wdlCells[i].textContent=num(n));}else{const wdlOld=metrics[1].querySelector('b');if(wdlOld)wdlOld.textContent=[overall.wins,overall.ties,overall.losses].map(num).join(' / ');}metrics[1].querySelector('small').textContent=(EN()?'Win Rate ':'승률 ')+(num(overall.gamesPlayed)?(num(overall.wins)/num(overall.gamesPlayed)*100).toFixed(1):'0')+'%';metrics[2].querySelector('b').textContent=num(overall.goals);metrics[2].querySelector('small').textContent=EN()?('Conceded '+num(overall.goalsAgainst)+' · EA Total'):('실점 '+num(overall.goalsAgainst)+' · EA 누적');if(metrics[3])metrics[3].querySelector('b').textContent=overall.skillRating==null?'—':Number(overall.skillRating).toLocaleString('ko-KR')}
-const clubRating=ratingSummary(overall.skillRating,data.ratingTrend);
+if(fcclubSnapshot&&metrics.length>=3){
+ const x=fcclubSnapshot;
+ metrics[0].querySelector('h3').textContent=ax('FCClub.gg 누적 경기','FCClub.gg total games');
+ metrics[0].querySelector('b').textContent=x.games+'G';
+ metrics[0].querySelector('small').textContent=ax('경기당 승점 ','Points/game ')+x.pointsPerGame+' · FCClub.gg';
+ metrics[1].querySelector('small').textContent=ax('기존 EA 전적 · 승률 ','Saved EA record · Win rate ')+(num(overall.gamesPlayed)?(num(overall.wins)/num(overall.gamesPlayed)*100).toFixed(1):'0')+'%';
+ metrics[2].querySelector('small').textContent=ax('기존 EA 실점 ','Saved EA conceded ')+num(overall.goalsAgainst)+' · FCClub.gg '+ax('골득실 ','GD ')+x.goalDifference;
+ document.querySelector('.season-wdl b').textContent=ax('기존 리그 전적','Saved league record');
+ const chip=document.createElement('span');chip.className='chip';chip.textContent='FCClub.gg · '+fullDate(x.observedAt);document.querySelector('.hero-chips').append(chip);
+}
+const clubRating=ratingSummary(fcclubSnapshot?fcclubSnapshot.skillRating:overall.skillRating,fcclubSnapshot?null:data.ratingTrend);
 $('clubRatingValue').textContent=clubRating.current===null?'—':clubRating.current.toLocaleString('ko-KR');
 const ratingTrendNode=$('clubRatingTrend');
 ratingTrendNode.classList.remove('is-up','is-down','is-flat','is-missing');
@@ -407,7 +428,11 @@ if(clubRating.delta===null){
  $('clubRatingReference').textContent='기준 '+date(clubRating.baselineAt)+' · '+clubRating.baseline.toLocaleString('ko-KR')+'점';
 }
 
-if(overall.worldRank && overall.rankedClubs){
+if(fcclubSnapshot){
+ $('clubRatingPeriod').textContent='FCClub.gg';
+ $('clubRatingReference').textContent=ax('수동 확인 ','Manual observation ')+fullDate(fcclubSnapshot.observedAt);
+}
+if(!fcclubSnapshot&&overall.worldRank && overall.rankedClubs){
  $('clubRatingPeriod').textContent+=(EN()?' · World rank ':' · 세계 순위 ')+overall.worldRank.toLocaleString()+' / '+overall.rankedClubs.toLocaleString();
 }
 const stars=document.querySelectorAll('.star-grid .star');['goals','assists','mvp','interceptions','goalkeepers'].forEach((k,i)=>{if(!stars[i])return;const x=boards[k].rows[0];stars[i].querySelector('.hero-number').textContent=x?x[1]:'—';stars[i].querySelector('.person').textContent=x?x[0]:'기록 없음';if(i===3)stars[i].querySelector('.detail').textContent=EN()?'Archived DF Matches · Interceptions':'보관 DF 출전 경기 · 인터셉트'});
