@@ -84,12 +84,13 @@ jobs:
           rm -f "$RUNNER_TEMP/submission.json"
           cp "$RUNNER_TEMP/provider-approved/dashboard.json" data/dashboard.json
           cp "$RUNNER_TEMP/provider-approved/history.json" data/history.json
+          python3 tools/sync_archive_revision.py
       - name: Commit only reviewed archives; reject a concurrent main change
         run: |
           set -euo pipefail
           git fetch origin main
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-          git add data/dashboard.json data/history.json
+          git add data/dashboard.json data/history.json data/status.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

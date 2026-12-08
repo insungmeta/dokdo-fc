@@ -44,6 +44,7 @@ d['manualMatchObservation']=obs
 h['changes'].append({'at':stage['observedAt'],'kind':'provider-data-change','source':stage['source'],'matches':new})
 s['manualMatchObservation']=obs
 def encode(x):return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
-db=encode(d);s['revision']=hashlib.sha256(db).hexdigest()[:16]
-for p,b in [(dp,db),(hp,encode(h)),(sp,encode(s))]:p.write_bytes(b)
+from sync_archive_revision import synchronize
+for p,b in [(dp,encode(d)),(hp,encode(h)),(sp,encode(s))]:p.write_bytes(b)
+synchronize(dp.parent)
 print(f'Verified archive: {old_count} -> {len(d["matches"])}; existing aggregates unchanged; {sum(len(m["players"])+len(m["opponentPlayers"]) for m in new)} player rows.')

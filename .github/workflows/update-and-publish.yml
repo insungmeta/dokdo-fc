@@ -99,6 +99,18 @@ jobs:
           DFC_EA_AUTHORIZED: ${{ vars.DFC_EA_AUTHORIZED }}
           AUTHORIZED_RESUME: ${{ github.event_name == 'workflow_dispatch' && inputs.authorized_resume }}
         run: python collect.py
+      - name: Synchronize published archive revisions
+        run: python tools/sync_archive_revision.py
+      - name: Report actual collection decision
+        if: always()
+        env:
+          COLLECT_DECISION: ${{ steps.ea_access.outputs.collect }}
+        run: |
+          if [ "$COLLECT_DECISION" = true ]; then
+            echo 'EA collection step was enabled; inspect its result and data/status.json for source outcomes.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'EA collection NOT executed. This run only maintains/publishes existing archives.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Check both permanent archives
         run: |
           python -m json.tool data/dashboard.json > /dev/null

@@ -11,7 +11,8 @@ const gk=p=>/^(goalkeeper|gk)$/i.test(String(p?.position||p?.favoritePosition||p
 const date=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})};
 const fullDate=t=>{const d=new Date(t);return Number.isNaN(d.getTime())?'—':d.toLocaleString(EN()?'en-GB':'ko-KR',{timeZone:'Asia/Seoul'})};
 const missing=m=>{if(!m.dnf)return false;const players=[...(m.players||[]),...(m.opponentPlayers||[])];return !players.length||players.every(p=>['shots','goals','assists','passesMade','passAttempts','interceptions','tacklesMade'].every(k=>!num(p[k]))&&(!num(p.rating)||num(p.rating)===6))};
-let data;try{const response=await fetch('./data/dashboard.json?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
+async function fetchArchiveJSON(url,timeout=20000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{const response=await fetch(url,{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json()}finally{clearTimeout(timer)}}
+let data;try{data=await fetchArchiveJSON('./data/dashboard.json?v='+Date.now());if(Number(data.clubId)!==331042||!Array.isArray(data.matches)||!Array.isArray(data.members))throw Error('데이터 형식 오류')}catch(err){console.error(err);document.querySelector('main').innerHTML='<section class="panel" style="padding:32px"><h2>팀 데이터를 불러올 수 없습니다.</h2><p>페이지를 새로고침해 주세요.</p><a href="./legacy.html">이전 홈페이지 열기 →</a></section>';return}
 // Club-authorized, manually submitted OurProClub observations. Never overwrite EA archive.
 let opcObservation=null;
 try{
@@ -454,8 +455,10 @@ function showCheckFeedback(message,state){
 }
 function renderHealth(status){
  const blocked=Boolean(status?.collectionPaused)||Object.values(status?.sources||{}).some(v=>/\b403\b/.test(String(v?.error||'')));
- const last=data.sync?.lastSuccess;
+ const last=status?.lastSuccess||data.sync?.lastSuccess;
  const stamp=last?date(last):'—';
+ const rights=document.querySelector('.rights-hold span');
+ if(rights)rights.innerHTML='<b>'+ax('비공식 팀 기록','Unofficial club records')+'</b> · '+ax('EA 데이터 이용 허가 미확인','EA data permission unconfirmed')+' · '+(blocked?ax('EA 직접 자동 수집 중단','Direct EA collection suspended'):ax('자동 수집 상태 별도 확인 필요','Collection status requires verification'));
  healthDot.className='sync-health-dot'+(blocked?' is-warn':'');
  healthText.textContent=ax('보관 기록 · EA 마지막 수집 ','Archived records · last EA collection ')+stamp;
  if(blocked)healthText.title=ax('EA 접근 제한 · 자동 수집 중단','EA access restricted · automatic collection suspended');
@@ -474,9 +477,7 @@ async function checkFreshness({manual=false}={}){
   showCheckFeedback('GitHub에 저장된 새 기록을 확인하고 있습니다.','info');
  }
  try{
-  const response=await fetch('./data/status.json?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const status=await response.json();
+  const status=await fetchArchiveJSON('./data/status.json?v='+Date.now(),8000);
   if(!status||Number(status.clubId)!==331042||!status.revision)throw Error('status invalid');
   renderHealth(status);
   if(!knownRevision){
@@ -486,12 +487,18 @@ async function checkFreshness({manual=false}={}){
   }
   if(knownRevision!==status.revision){
    const inUse=manual||(!document.hidden&&(Date.now()-lastActivity<60000||!matchReview.hidden||$('playerDetails').open));
-   if(!inUse&&!document.hidden){window.location.reload();return}
+   if(!inUse&&!document.hidden){
+     let mayReload=false;
+     try{const key='dokdo-archive-reload';if(sessionStorage.getItem(key)!==status.revision){sessionStorage.setItem(key,status.revision);mayReload=true}}catch(error){console.warn('Archive reload guard unavailable',error)}
+     if(mayReload){window.location.reload();return}
+    }
    bannerText.textContent='새로운 리그·경기·선수 기록이 저장되었습니다.';
    updateBanner.hidden=false;
    if(manual)showCheckFeedback('새 저장 기록이 있습니다. 아래의 ‘새 기록 적용’을 누르면 반영됩니다.','ok');
-  }else if(manual){
-   showCheckFeedback('새로 저장된 기록이 없습니다.','ok');
+  }else{
+   try{sessionStorage.removeItem('dokdo-archive-reload')}catch(error){}
+   updateBanner.hidden=true;
+   if(manual)showCheckFeedback('새로 저장된 기록이 없습니다.','ok');
   }
  }catch(err){
   healthText.textContent=ax('저장소 상태 확인 실패 · 화면의 마지막 수집 성공 ','Archive status unavailable · displayed last success ')+(data.sync?.lastSuccess?date(data.sync.lastSuccess):'—');
@@ -513,4 +520,10 @@ window.setInterval(()=>{if(!document.hidden)checkFreshness()},5*60*1000);
 checkFreshness();
 
 window.__dokdoData=data;document.dispatchEvent(new Event('dokdo:ready'));
-})();
+})().catch(error=>{
+ console.error('DOKDO FC rendering failed:',error);
+ const en=document.documentElement.lang==='en',message=en?'Display failed. Reload to retry.':'화면 표시 오류 · 새로고침 후 다시 시도해 주세요.';
+ for(const id of ['heroRecentMatches','divisionTrendCaption','teamPeriodBody','syncHealthText','homeLeaderGrid','rosterVisible']){const el=document.getElementById(id);if(el&&(/불러오는 중|확인 중|Loading|checking/i.test(el.textContent)))el.textContent=message}
+ const node=document.getElementById('syncHealthText');if(node){node.textContent=message;node.title=String(error)}
+ const chart=document.getElementById('divisionTrendChart');if(chart&&/불러오는 중|Loading/.test(chart.textContent)){const label=chart.querySelector('text');if(label)label.textContent=en?'Display error':'표시 오류'}
+});
