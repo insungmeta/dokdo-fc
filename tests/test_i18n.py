@@ -40,6 +40,7 @@ class I18nTests(unittest.TestCase):
         for key, expected in [
             ("클럽 홈", "Club Home"),
             ("선수 랭킹", "Player Rankings"),
+            ("EA 공식 현재 팀원", "Current EA roster"),
             ("경기 기록", "Match Records"),
             ("상대전적", "Head-to-Head"),
             ("팀 흐름", "Team Trends"),
