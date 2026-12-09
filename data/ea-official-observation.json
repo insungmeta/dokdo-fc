@@ -2,12 +2,16 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-08T23:38:00Z",
+  "observedAt": "2026-12-09T01:12:00Z",
   "overall": {
     "wins": 212,
     "ties": 111,
     "losses": 232,
-    "skillRating": 1593
+    "skillRating": 1593,
+    "goals": 747,
+    "goalsAgainst": 823,
+    "leagueGames": 540,
+    "playoffGames": 15
   },
   "matches": [
     {
@@ -60,5 +64,6 @@
       "goals": 0,
       "goalsAgainst": 2
     }
-  ]
+  ],
+  "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"
 }

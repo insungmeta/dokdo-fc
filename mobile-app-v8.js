@@ -237,7 +237,7 @@ window.addEventListener('hashchange',()=>{const fragment=location.hash.slice(1);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function update(data){
 if(!data||!Array.isArray(data.members))return;
-if(window.DokdoVisual){const ms=window.DokdoVisual.matches({...data,matches:data.matches.filter(m=>m.matchType==='leagueMatch')});visualFlow.innerHTML=window.DokdoVisual.goalFlow(ms);formCard.classList.toggle('iv-unified-form',ms.length>0)}
+if(window.DokdoVisual){const official=Array.isArray(data.eaRecentLeagueScores);const ms=official?data.eaRecentLeagueScores:window.DokdoVisual.matches({...data,matches:data.matches.filter(m=>m.matchType==='leagueMatch')});visualFlow.innerHTML=window.DokdoVisual.goalFlow(ms,{official});formCard.classList.toggle('iv-unified-form',ms.length>0)}
 const users=data.members.filter(m=>m&&m.name),types=[['goals','goals','득점왕','골'],['assists','assists','도움왕','도움'],['mvp','manOfTheMatch','MVP','회']];
 $('#homeLeaderGrid').innerHTML=types.map(([tab,key,label,unit])=>{const p=[...users].sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0))[0];return '<button type="button" class="home-leader" data-lead="'+tab+'"><span class="hl-label">'+label+'</span><strong>'+(p?(Number(p[key])||0):'—')+'<small>'+unit+'</small></strong><span class="hl-name">'+esc(p?.name||'기록 없음')+'</span></button>'}).join('');
 updateRoster(users);

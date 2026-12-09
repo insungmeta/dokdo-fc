@@ -286,6 +286,7 @@ main{padding-top:24px;padding-bottom:50px}.hero{display:grid;grid-template-colum
 /* V7.2: latest match -> useful recent results; complete archive remains directly accessible */
 .hero-recent-card{min-height:0!important;display:flex;flex-direction:column;gap:9px;padding:17px 16px!important}
 .hero-recent-card .hero-right-top{padding:0 2px 5px;gap:8px;letter-spacing:.6px}
+#ea-recent-matches[hidden]{display:none!important}.hero-recent-list .ea-match-results{margin:0}.hero-recent-list .ea-match-row{padding:8px 4px;min-height:0}.hero-recent-list .ea-score-order{margin:0 0 4px}.iv-match-col small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .hero-recent-list{display:flex;flex-direction:column;gap:3px;flex:1}
 .hero-recent-list .match-item{grid-template-columns:27px 54px minmax(0,1fr) auto;gap:6px;padding:7px 6px;border-color:#294651;background:#132b38aa}
 .hero-recent-list .match-item .wl{width:25px;height:25px;font-size:12px}
@@ -547,7 +548,7 @@ body .rating-info-trigger:hover,body .rating-info-trigger:focus-visible{color:#c
 </details>
 </section>
 <section id="more"><details class="fold-section" id="moreDetails"><summary class="fold-summary"><span>📈 팀 흐름 · 카드 기록</span><small>최근 10경기와 선수 경고·퇴장</small><em>⌄</em></summary>
-<div class="final-tiles"><div class="panel"><div class="panel-head"><div><small>TEAM TREND</small><h3>최근 10경기 흐름</h3></div><span class="minor">리그 경기 결과</span></div><div class="panel-content"><div class="formline" id="formLine"></div><div class="form-summary"><span id="formSummary">5승 · 3무 · 2패</span><strong>최근 10경기</strong></div><div class="team-record"><i class="w" id="formW"></i><i class="d" id="formD"></i><i class="l" id="formL"></i></div><p class="muted-tip">최근 기록은 보관 경기 중 최신 순서입니다. 시즌 전체 승률과 구분합니다.</p></div></div>
+<div class="final-tiles"><div class="panel"><div class="panel-head"><div><small>TEAM TREND</small><h3>최근 10경기 흐름</h3></div><span class="minor">리그 경기 결과</span></div><div class="panel-content"><div class="formline" id="formLine"></div><div class="form-summary"><span id="formSummary">5승 · 3무 · 2패</span><strong>최근 10경기</strong></div><div class="team-record"><i class="w" id="formW"></i><i class="d" id="formD"></i><i class="l" id="formL"></i></div><p class="muted-tip" id="teamOfficialFormNote">최근 기록은 보관 경기 중 최신 순서입니다. 시즌 전체 승률과 구분합니다.</p></div></div>
 <div class="panel"><div class="panel-head"><div><small>DISCIPLINE</small><h3>경고 · 퇴장 통합 기록</h3></div><span class="minor">모든 포지션 공통</span></div><div class="panel-content cards-board"><div class="card-row"><div><div class="name">Dokdo4866</div><div class="sub">보관 경기 카드 기록</div></div><div class="card-count">🟨 5　🟥 1</div></div><div class="card-row"><div><div class="name">dududada3472</div><div class="sub">보관 경기 카드 기록</div></div><div class="card-count">🟨 4　🟥 0</div></div><div class="notice-ribbon"><b>집계 기준</b> · 보관된 경기의 카드 이벤트만 반영하며, EA 전체 시즌 카드 누적과 혼합하지 않습니다.</div></div></div></div></details>
 <div class="panel team-period-compare" id="teamPeriodCompare" aria-label="최근 리그 10경기와 이전 10경기 비교">
 <div class="panel-head"><div><small>TEAM MOMENTUM / 10 VS 10</small><h3>최근 10경기 vs 이전 10경기</h3></div><span class="minor">보관된 리그 경기만 사용</span></div>
@@ -659,10 +660,10 @@ const archiveLinks = {'#public-records':'#matches','#ea-manual-results':'#matche
 if (archiveLinks[location.hash]) history.replaceState(null,'',archiveLinks[location.hash]);
 </script>
 <script src="./assets/player-country-flags.js?v=20261209-country-flags" defer></script>
-<script src="./infographics-v1.js?v=20261209-country-flags" defer></script>
+<script src="./infographics-v1.js?v=20261209-ea-flow" defer></script>
 <script src="./journey-v1.js?v=20261207-premium" defer></script>
-<script src="./live-dashboard-v7.js?v=20261209-country-flags" defer></script>
-<script src="./mobile-app-v8.js?v=20261209-country-flags" defer></script>
+<script src="./live-dashboard-v7.js?v=20261209-ea-flow" defer></script>
+<script src="./mobile-app-v8.js?v=20261209-ea-flow" defer></script>
 <!-- DOKDO FC language switch: retains the same live EA data for both languages. -->
 <script src="./i18n-terms.js?v=20261209-ea-roster" defer></script>
 <script src="./i18n-v1.js?v=20261112-quick-view-v2" defer></script>
