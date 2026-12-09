@@ -423,6 +423,7 @@ html:lang(en) :is(.hero-recent-card,#ea-rival-snapshot,.h2h-foot) .ea-en{display
 .ea-match-panel .note{margin:10px 0 0}
 @media(max-width:380px){.ea-match-panel{padding:11px}.ea-match-row{grid-template-columns:3.35rem minmax(0,1fr) auto;gap:7px}}
 </style>
+<style>.dfc-country-flag{display:inline-block;margin-inline-start:.4em;vertical-align:baseline;font:normal .95em/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:normal}</style>
 <link rel="stylesheet" href="./mobile-app-v8.css?v=20261112-quick-view-v2" media="all">
 <link rel="stylesheet" href="./tactical-lab-v1.css?v=20261112-quick-view-v2">
 <link rel="manifest" href="./site.webmanifest">
@@ -657,10 +658,11 @@ body .rating-info-trigger:hover,body .rating-info-trigger:focus-visible{color:#c
 const archiveLinks = {'#public-records':'#matches','#ea-manual-results':'#matches','#ea-manual-player':'#players'};
 if (archiveLinks[location.hash]) history.replaceState(null,'',archiveLinks[location.hash]);
 </script>
-<script src="./infographics-v1.js?v=20261207-premium" defer></script>
+<script src="./assets/player-country-flags.js?v=20261209-country-flags" defer></script>
+<script src="./infographics-v1.js?v=20261209-country-flags" defer></script>
 <script src="./journey-v1.js?v=20261207-premium" defer></script>
-<script src="./live-dashboard-v7.js?v=20261209-ea-wdl" defer></script>
-<script src="./mobile-app-v8.js?v=20261207-studio" defer></script>
+<script src="./live-dashboard-v7.js?v=20261209-country-flags" defer></script>
+<script src="./mobile-app-v8.js?v=20261209-country-flags" defer></script>
 <!-- DOKDO FC language switch: retains the same live EA data for both languages. -->
 <script src="./i18n-terms.js?v=20261209-ea-roster" defer></script>
 <script src="./i18n-v1.js?v=20261112-quick-view-v2" defer></script>
