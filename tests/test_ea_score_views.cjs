@@ -13,3 +13,5 @@ assert.match(chart,/실점 <b>9<\/b>/);
 assert.ok(chart.indexOf('SARRISTA FC')<chart.lastIndexOf('VAMOS JAPAN'));
 assert.equal(goalFlow([],{official:true}),'');
 assert.match(goalFlow([{timestamp:'2026-12-01T00:00:00Z',goals:1,goalsAgainst:0}]),/보관 리그 결과/);
+assert.match(chart,/<small>10<\/small>/);
+assert.doesNotMatch(chart,/<small>VAMOS JAPAN<\/small>/);
