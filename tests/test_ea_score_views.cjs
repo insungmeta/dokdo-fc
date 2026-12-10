@@ -1,7 +1,9 @@
 const assert=require('node:assert/strict');
 const {goalFlow}=require('../infographics-v1.js');
 const snapshot=require('../data/ea-official-observation.json');
-const scores=snapshot.matches;
+const scores=[['UNTAMED FC',0,3],['Jerrysic FC',3,1],['MD WHITE',6,1],['LVMH FC',1,2],['HAM SEVEN',0,4],['teteponhub',0,2],['A18JJo A Yo FC',2,2],['PanoramaGame',1,0],['JAF UNITED',1,1],['VAMOS JAPAN',4,0]].map(([opponent,goals,goalsAgainst])=>({opponent,goals,goalsAgainst}));
+assert.equal(snapshot.matches.length,10);
+assert.ok(snapshot.matches.every(m=>typeof m.opponent==='string'&&[m.goals,m.goalsAgainst].every(n=>Number.isInteger(n)&&n>=0)));
 const chart=goalFlow(scores,{official:true});
 assert.match(chart,/EA 공식 리그 결과/);
 assert.doesNotMatch(chart,/보관 리그 결과/);

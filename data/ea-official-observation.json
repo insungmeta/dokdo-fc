@@ -2,67 +2,63 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-10T00:38:00Z",
+  "observedAt": "2026-12-10T23:31:00Z",
   "overall": {
-    "wins": 215,
-    "ties": 113,
-    "losses": 237,
-    "skillRating": 1556,
-    "goals": 762,
-    "goalsAgainst": 842,
-    "leagueGames": 550,
-    "playoffGames": 15
+    "wins": 219,
+    "ties": 117,
+    "losses": 242,
+    "skillRating": 1573
   },
   "matches": [
     {
-      "opponent": "UNTAMED FC",
+      "opponent": "mottyai hotspa",
       "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "Jerrysic FC",
-      "goals": 3,
       "goalsAgainst": 1
     },
     {
-      "opponent": "MD WHITE",
-      "goals": 6,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "LVMH FC",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "HAM SEVEN",
-      "goals": 0,
-      "goalsAgainst": 4
-    },
-    {
-      "opponent": "teteponhub",
-      "goals": 0,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "A18JJo A Yo FC",
+      "opponent": "AThome11",
       "goals": 2,
       "goalsAgainst": 2
     },
     {
-      "opponent": "PanoramaGame",
-      "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "JAF UNITED",
-      "goals": 1,
+      "opponent": "ShumatsuNotYet",
+      "goals": 3,
       "goalsAgainst": 1
     },
     {
-      "opponent": "VAMOS JAPAN",
-      "goals": 4,
+      "opponent": "Spade",
+      "goals": 2,
       "goalsAgainst": 0
+    },
+    {
+      "opponent": "Funabashi FC",
+      "goals": 1,
+      "goalsAgainst": 4
+    },
+    {
+      "opponent": "The Yancha",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "AmazonJapan SC",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "AmazonJapan SC",
+      "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "NYANNYAN",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "MAJOR",
+      "goals": 2,
+      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"

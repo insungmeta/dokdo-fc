@@ -125,5 +125,10 @@
     "currentDivision": 3,
     "displayDivision": 2,
     "bestDivisionInferredFromCurrent": true
+  },
+  "publicTeamScoreboardObservation": {
+    "asOf": "2026-12-10T23:31:00Z",
+    "source": "EA SPORTS FC Clubs public scoreboard",
+    "scope": "Recent league scores and club wins, draws, losses and skill rating only"
   }
 }
