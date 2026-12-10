@@ -2,67 +2,67 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-09T01:12:00Z",
+  "observedAt": "2026-12-10T00:38:00Z",
   "overall": {
-    "wins": 212,
-    "ties": 111,
-    "losses": 232,
-    "skillRating": 1593,
-    "goals": 747,
-    "goalsAgainst": 823,
-    "leagueGames": 540,
+    "wins": 215,
+    "ties": 113,
+    "losses": 237,
+    "skillRating": 1556,
+    "goals": 762,
+    "goalsAgainst": 842,
+    "leagueGames": 550,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "VAMOS JAPAN",
-      "goals": 4,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "VAMOS JAPAN",
+      "opponent": "UNTAMED FC",
       "goals": 0,
-      "goalsAgainst": 0
+      "goalsAgainst": 3
     },
     {
-      "opponent": "Ogaworld",
+      "opponent": "Jerrysic FC",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "MD WHITE",
+      "goals": 6,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "LVMH FC",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "HAM SEVEN",
+      "goals": 0,
+      "goalsAgainst": 4
+    },
+    {
+      "opponent": "teteponhub",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "A18JJo A Yo FC",
       "goals": 2,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "mottainai",
-      "goals": 0,
       "goalsAgainst": 2
     },
     {
-      "opponent": "FC ThreeDesires",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "MEGA ANJO",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "FC YMN Madrid",
-      "goals": 3,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "FC YMN Madrid",
+      "opponent": "PanoramaGame",
       "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Club Unidos",
+      "opponent": "JAF UNITED",
       "goals": 1,
       "goalsAgainst": 1
     },
     {
-      "opponent": "SARRISTA FC",
-      "goals": 0,
-      "goalsAgainst": 2
+      "opponent": "VAMOS JAPAN",
+      "goals": 4,
+      "goalsAgainst": 0
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"

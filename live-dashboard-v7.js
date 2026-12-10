@@ -360,7 +360,7 @@ function renderFilteredEA(){
  const selected=eaOfficial.matches.filter(m=>(!archiveQuery||m.opponent.toLocaleLowerCase().includes(archiveQuery))&&(archiveResult==='all'||eaOutcome(m)[0]===archiveResult));
  const names=eaOutcomeLabels(),summary=['win','draw','loss'].map(k=>selected.filter(m=>eaOutcome(m)===k).length+' '+names[k]).join(' · ');
  const empty='<p class="note">'+ax('조건에 맞는 EA 공식 최근 경기가 없습니다.','No recent EA results match these filters.')+'</p>';
- box.innerHTML='<summary>'+ax('EA 공식 화면 기준 최근 리그 10경기','Last 10 league results on EA')+'</summary><p class="ea-result-overview">'+E(summary)+'</p><p class="ea-score-order">'+ax('점수 순서: 독도FC : 상대팀','Score order: DOKDO FC : opponent')+'</p>'+(selected.length?'<ol class="ea-match-results">'+selected.map(eaScoreRow).join('')+'</ol>':empty)+'<p class="note">'+sourceLink+' · '+E(fullDate(eaOfficial.observedAt))+' '+ax('확인. 경기 시각과 ID가 확인되지 않아 아래 보관 기록과 별도로 표시합니다.','checked. Exact match times and IDs are unverified; these results are separate from the archive below.')+'</p>';
+ box.innerHTML='<summary>'+ax('EA 공식 화면 기준 최근 리그 10경기','Last 10 league results on EA')+'</summary><p class="note">'+sourceLink+' · '+E(fullDate(eaOfficial.observedAt))+' '+ax('확인','checked')+'</p><p class="ea-result-overview">'+E(summary)+'</p><p class="ea-score-order">'+ax('점수 순서: 독도FC : 상대팀','Score order: DOKDO FC : opponent')+'</p>'+(selected.length?'<ol class="ea-match-results">'+selected.map(eaScoreRow).join('')+'</ol>':empty)+'<p class="note">'+ax('경기 시각과 ID가 확인되지 않아 아래 보관 기록과 별도로 표시합니다.','Exact match times and IDs are unverified; these results are separate from the archive below.')+'</p>';
 }
 if(eaOfficial){
  const note=document.querySelector('.division-form>small');
