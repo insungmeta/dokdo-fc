@@ -2,63 +2,63 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-10T23:31:00Z",
+  "observedAt": "2026-12-11T23:15:00Z",
   "overall": {
-    "wins": 219,
+    "wins": 226,
     "ties": 117,
-    "losses": 242,
-    "skillRating": 1573
+    "losses": 249,
+    "skillRating": 1545
   },
   "matches": [
     {
-      "opponent": "mottyai hotspa",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "AThome11",
-      "goals": 2,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "ShumatsuNotYet",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "Spade",
+      "opponent": "oasis123",
       "goals": 2,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Funabashi FC",
+      "opponent": "oasis123",
+      "goals": 4,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "94 RBaggio Club",
+      "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "kouenFC phoenix",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "FC SHINSEI",
       "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "18JaNu FCcc",
+      "goals": 0,
       "goalsAgainst": 4
     },
     {
-      "opponent": "The Yancha",
+      "opponent": "AC KABUTTERU",
       "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "kouenFC phoenix",
+      "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "AmazonJapan SC",
+      "opponent": "SLAM DUNK FC",
+      "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Prime EDGE",
       "goals": 0,
       "goalsAgainst": 2
-    },
-    {
-      "opponent": "AmazonJapan SC",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "NYANNYAN",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "MAJOR",
-      "goals": 2,
-      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"
