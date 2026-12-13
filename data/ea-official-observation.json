@@ -2,63 +2,63 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-11T23:15:00Z",
+  "observedAt": "2026-12-13T01:34:12Z",
   "overall": {
-    "wins": 226,
-    "ties": 117,
-    "losses": 249,
-    "skillRating": 1545
+    "wins": 234,
+    "ties": 118,
+    "losses": 253,
+    "skillRating": 1627
   },
   "matches": [
     {
-      "opponent": "oasis123",
-      "goals": 2,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "oasis123",
-      "goals": 4,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "94 RBaggio Club",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "kouenFC phoenix",
-      "goals": 0,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "FC SHINSEI",
+      "opponent": "Lv1 FC",
       "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "18JaNu FCcc",
-      "goals": 0,
+      "opponent": "MOONG FC",
+      "goals": 1,
       "goalsAgainst": 4
     },
     {
-      "opponent": "AC KABUTTERU",
+      "opponent": "KOREA FC",
       "goals": 0,
-      "goalsAgainst": 3
+      "goalsAgainst": 1
     },
     {
-      "opponent": "kouenFC phoenix",
+      "opponent": "LVMH FC",
       "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "SLAM DUNK FC",
+      "opponent": "FC Allegro",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Tokyo Verdy",
+      "goals": 4,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "bellus Tridents",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "NO FEAR",
       "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Prime EDGE",
+      "opponent": "United Kokeys",
       "goals": 0,
-      "goalsAgainst": 2
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "hisintai",
+      "goals": 3,
+      "goalsAgainst": 0
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"
