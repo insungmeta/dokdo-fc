@@ -2,63 +2,63 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-13T01:34:12Z",
+  "observedAt": "2026-12-13T23:40:50Z",
   "overall": {
-    "wins": 234,
-    "ties": 118,
-    "losses": 253,
-    "skillRating": 1627
+    "wins": 238,
+    "ties": 122,
+    "losses": 256,
+    "skillRating": 1648
   },
   "matches": [
     {
-      "opponent": "Lv1 FC",
+      "opponent": "mottainai",
       "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "MOONG FC",
-      "goals": 1,
-      "goalsAgainst": 4
-    },
-    {
-      "opponent": "KOREA FC",
-      "goals": 0,
       "goalsAgainst": 1
     },
     {
-      "opponent": "LVMH FC",
+      "opponent": "FC ROSEN",
       "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "FC Allegro",
+      "opponent": "San Siro 4312",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "FC MachidaTokyo",
       "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "Tokyo Verdy",
-      "goals": 4,
+      "opponent": "FC MachidaTokyo",
+      "goals": 1,
       "goalsAgainst": 3
     },
     {
-      "opponent": "bellus Tridents",
-      "goals": 2,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "NO FEAR",
-      "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "United Kokeys",
+      "opponent": "ENDO UNITED",
       "goals": 0,
       "goalsAgainst": 1
     },
     {
-      "opponent": "hisintai",
+      "opponent": "HODOGAYA FC",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "FC MachidaTokyo",
       "goals": 3,
-      "goalsAgainst": 0
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "Jonagoldsmile",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "shochans27",
+      "goals": 2,
+      "goalsAgainst": 2
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5"
