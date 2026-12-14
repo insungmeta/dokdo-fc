@@ -1,7 +1,7 @@
 {
   "clubId": 331042,
   "platform": "common-gen5",
-  "observedAt": "2026-12-14T01:53:30Z",
+  "observedAt": "2026-12-14T23:32:00Z",
   "sourceUrl": "https://www.ea.com/games/ea-sports-fc/clubs/members?clubId=331042&platform=common-gen5",
   "members": [
     {
@@ -36,7 +36,7 @@
       "name": "RiRiXiD",
       "position": "midfielder",
       "overall": 86,
-      "gamesPlayed": 508,
+      "gamesPlayed": 518,
       "goals": 6,
       "passesMade": 4467,
       "passSuccessRate": 80,
@@ -44,7 +44,7 @@
       "tackleSuccessRate": 57,
       "cleanSheets": 1,
       "winRate": 40,
-      "assists": 8
+      "assists": 9
     },
     {
       "name": "kuwa2929",
@@ -64,7 +64,7 @@
       "name": "EDEN0420_pc",
       "position": "forward",
       "overall": 83,
-      "gamesPlayed": 231,
+      "gamesPlayed": 239,
       "goals": 28,
       "passesMade": 4025,
       "passSuccessRate": 84,
@@ -148,7 +148,7 @@
       "name": "jjang222",
       "position": "midfielder",
       "overall": 81,
-      "gamesPlayed": 401,
+      "gamesPlayed": 411,
       "goals": 17,
       "passesMade": 4956,
       "passSuccessRate": 84,
@@ -156,7 +156,7 @@
       "tackleSuccessRate": 37,
       "cleanSheets": 0,
       "winRate": 41,
-      "assists": 35
+      "assists": 36
     },
     {
       "name": "bumjoo0830_new",
@@ -204,15 +204,15 @@
       "name": "Dokdo4866",
       "position": "midfielder",
       "overall": 87,
-      "gamesPlayed": 483,
-      "goals": 20,
+      "gamesPlayed": 493,
+      "goals": 21,
       "passesMade": 4438,
       "passSuccessRate": 75,
       "tacklesMade": 396,
       "tackleSuccessRate": 16,
       "cleanSheets": 0,
       "winRate": 38,
-      "assists": 21
+      "assists": 24
     },
     {
       "name": "JebalGazua",
@@ -323,8 +323,8 @@
       "name": "dududada3472",
       "position": "forward",
       "overall": 87,
-      "gamesPlayed": 521,
-      "goals": 303,
+      "gamesPlayed": 531,
+      "goals": 313,
       "passesMade": 4641,
       "passSuccessRate": 76,
       "tacklesMade": 297,
@@ -351,7 +351,7 @@
       "name": "yj8984",
       "position": "midfielder",
       "overall": 87,
-      "gamesPlayed": 509,
+      "gamesPlayed": 519,
       "goals": 82,
       "passesMade": 5563,
       "passSuccessRate": 68,
@@ -359,7 +359,7 @@
       "tackleSuccessRate": 17,
       "cleanSheets": 0,
       "winRate": 37,
-      "assists": 181
+      "assists": 185
     },
     {
       "name": "HeukPyo6547",
