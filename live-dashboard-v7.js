@@ -128,10 +128,36 @@ const dfc=cls=>'<svg class="mini-logo '+(cls||'')+'" role="img" aria-label="DOKD
 const groups=new Map(),seen=new Set();
 for(const m of matches){const id=String(m.matchId);if(seen.has(id))continue;seen.add(id);const key=String(m.opponentId||('name:'+String(m.opponentName).toLowerCase()));let v=groups.get(key);if(!v){v={key,name:String(m.opponentName||'상대팀'),opponentId:m.opponentId,fixtures:[]};groups.set(key,v)}v.fixtures.push(m)}
 const rivals=[...groups.values()].sort((a,b)=>b.fixtures.length-a.fixtures.length||a.name.localeCompare(b.name));
-$('rivalSelect').innerHTML=rivals.map(x=>'<option value="'+E(x.key)+'">'+E(x.name)+' ('+x.fixtures.length+'회)</option>').join('');
-function h2h(k){const g=groups.get(String(k));if(!g)return;$('rivalSelect').value=g.key;const ms=[...g.fixtures].sort((a,b)=>String(b.timestamp||b.verifiedOn||'').localeCompare(String(a.timestamp||a.verifiedOn||'')) || (a.sourceOrder??0)-(b.sourceOrder??0));const w=ms.filter(m=>num(m.goals)>num(m.goalsAgainst)).length,d=ms.filter(m=>num(m.goals)===num(m.goalsAgainst)).length,l=ms.length-w-d;
-$('h2hOpponentGroup').innerHTML=crest(g.opponentId,g.name,'small')+'<span>'+E(g.name)+'</span>';$('h2hCount').innerHTML=ms.length+'<span>번의 맞대결</span>';$('h2hCoverage').textContent=ms.length>1?'보관된 경기에서 재대결 확인':'보관된 경기 기준';$('h2hWin').textContent=w;$('h2hDraw').textContent=d;$('h2hLoss').textContent=l;$('h2hLine').innerHTML=window.DokdoVisual?.wdl(w,d,l)||'<i style="width:'+Math.round(w/ms.length*100)+'%"></i>';$('h2hFor').textContent=SUM(ms,'goals');$('h2hAgainst').textContent=SUM(ms,'goalsAgainst');
-$('h2hFixtures').innerHTML=ms.slice(0,10).map(m=>{const st=num(m.goals)>num(m.goalsAgainst)?'w':num(m.goals)<num(m.goalsAgainst)?'l':'d';return '<div class="h2h-fixture"><b class="result '+st+'">'+st.toUpperCase()+'</b><span class="fixture-logos">'+dfc()+crest(g.opponentId,g.name,'small')+'</span><span>'+E(date(m.timestamp))+(m.dnf?' · DNF':'')+'</span><strong>'+num(m.goals)+' : '+num(m.goalsAgainst)+'</strong></div>'}).join('')}
+// Keep the name-based EA score window independent from ID-based archived totals.
+const recentRivalGroups=new Map(),recentRivalsByName=new Map();
+for(const m of eaOfficial?.matches||[]){
+ const nameKey=m.opponent.trim().toLowerCase();
+ if(!recentRivalsByName.has(nameKey)){
+  const key='ea-window:'+recentRivalsByName.size;
+  recentRivalsByName.set(nameKey,key);
+  recentRivalGroups.set(key,{key,name:m.opponent,fixtures:[]});
+ }
+ recentRivalGroups.get(recentRivalsByName.get(nameKey)).fixtures.push(m);
+}
+function renderRivalOptions(){
+ const options=list=>[...list].map(x=>'<option value="'+E(x.key)+'">'+E(x.name)+' ('+x.fixtures.length+(EN()?' matches':'경기')+')</option>').join('');
+ const group=(label,list)=>options(list)?'<optgroup label="'+E(label)+'">'+options(list)+'</optgroup>':'';
+ $('rivalSelect').innerHTML=group(EN()?'EA · within latest 10 league games':'EA · 최근 리그 10경기 내',[...recentRivalGroups.values()])+group(EN()?'Archive · totals by ID':'기존 장부 · ID 기준 누적',rivals);
+}
+renderRivalOptions();
+function h2h(k){
+ const g=recentRivalGroups.get(String(k))||groups.get(String(k));if(!g)return;
+ const recent=recentRivalGroups.has(String(k));
+ $('rivalSelect').value=g.key;
+ const ms=recent?g.fixtures:[...g.fixtures].sort((a,b)=>String(b.timestamp||b.verifiedOn||'').localeCompare(String(a.timestamp||a.verifiedOn||'')) || (a.sourceOrder??0)-(b.sourceOrder??0));
+ const result=m=>num(m.goals)>num(m.goalsAgainst)?'w':num(m.goals)<num(m.goalsAgainst)?'l':'d';
+ const w=ms.filter(m=>result(m)==='w').length,d=ms.filter(m=>result(m)==='d').length,l=ms.length-w-d;
+ $('h2hOpponentGroup').innerHTML=crest(g.opponentId,g.name,'small')+'<span translate="no">'+E(g.name)+'</span>';
+ $('h2hCount').innerHTML=ms.length+'<span>'+(EN()?' meetings':'번의 맞대결')+'</span>';
+ $('h2hCoverage').textContent=recent?(EN()?'Within EA’s latest 10 league games; not a lifetime total.':'EA 최근 리그 10경기 내 · 누적 전적 아님'):(EN()?'Archived matches only':'기존 장부 누적 · 경기 ID 기준');
+ $('h2hWin').textContent=w;$('h2hDraw').textContent=d;$('h2hLoss').textContent=l;$('h2hLine').innerHTML=window.DokdoVisual?.wdl(w,d,l)||'<i style="width:'+Math.round(w/ms.length*100)+'%"></i>';$('h2hFor').textContent=SUM(ms,'goals');$('h2hAgainst').textContent=SUM(ms,'goalsAgainst');
+ $('h2hFixtures').innerHTML=ms.slice(0,10).map(m=>{const state=result(m);const caption=recent?(EN()?'EA league · score confirmed':'EA 리그 · 결과 확인'):date(m.timestamp)+(m.dnf?' · DNF':'');return '<div class="h2h-fixture"><b class="result '+state+'">'+state.toUpperCase()+'</b><span class="fixture-logos">'+dfc()+crest(g.opponentId,g.name,'small')+'</span><span>'+E(caption)+'</span><strong>'+num(m.goals)+' : '+num(m.goalsAgainst)+'</strong></div>'}).join('');
+}
 $('rivalSelect').addEventListener('change',e=>h2h(e.target.value));
 function updateH2H(m){const key=String(m.opponentId||('name:'+String(m.opponentName).toLowerCase())),g=groups.get(key);if(!g)return;const a=g.fixtures,w=a.filter(x=>num(x.goals)>num(x.goalsAgainst)).length,d=a.filter(x=>num(x.goals)===num(x.goalsAgainst)).length;$('inlineH2H').textContent='🤝 '+g.name+' 상대전적 · 보관 '+a.length+'전 '+w+'승 '+d+'무 '+(a.length-w-d)+'패';h2h(key)}
 const G=m=>{const ps=(m.players||[]).filter(human),op=(m.opponentPlayers||[]).filter(human),p=[ps,op],pair=k=>p.map(a=>SUM(a,k));return {raw:m,opp:String(m.opponentName||'상대팀'),id:m.opponentId,time:date(m.timestamp),score:[num(m.goals),num(m.goalsAgainst)],dnf:missing(m)||!ps.length,counts:p.map(x=>x.length),shots:pair('shots'),onTarget:pair('shotsOnTarget'),tackles:pair('tacklesWon'),interceptions:pair('interceptions'),passes:pair('passesCompleted'),attempts:pair('passAttempts')}};
@@ -533,13 +559,15 @@ if(!eaOfficial&&!fcclubSnapshot&&overall.worldRank && overall.rankedClubs){
 }
 const stars=document.querySelectorAll('.star-grid .star');['goals','assists','mvp','interceptions','goalkeepers'].forEach((k,i)=>{if(!stars[i])return;const x=boards[k].rows[0];stars[i].querySelector('.hero-number').textContent=x?x[1]:'—';stars[i].querySelector('.person').textContent=x?x[0]:'기록 없음';if(i===3)stars[i].querySelector('.detail').textContent=EN()?'Archived DF Matches · Interceptions':'보관 DF 출전 경기 · 인터셉트'});
 /* Match reviews are collapsed by default. */
-if(rivals.length)h2h(rivals[0].key);
+const initialRival=recentRivalGroups.keys().next().value||rivals[0]?.key;
+if(initialRival)h2h(initialRival);
+new MutationObserver(()=>{const selected=$('rivalSelect').value;renderRivalOptions();if(selected||initialRival)h2h(selected||initialRival);}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 leader('goals');
 const cards=document.querySelector('.cards-board');if(cards)cards.innerHTML=boards.cards.rows.slice(0,3).map(x=>'<div class="card-row"><div><div class="name">'+E(x[0])+'</div><div class="sub">보관된 경기 카드 기록</div></div><div class="card-count">'+E(x[2])+'</div></div>').join('')+'<div class="notice-ribbon"><b>집계 기준</b> · 보관 경기 카드만 표시 · 시즌 누적과 혼합하지 않음</div>';
 document.querySelector('.data-disclaimer').innerHTML=EN()
  ? '<strong>DOKDO FC match records</strong> '+(dv==='엘리트'?'Elite Division':dv.endsWith('부')?'Division '+E(dv.replace('부','')):'Division unverified')+' · Season player totals and archived defensive and head-to-head records. Only '+matches.length+' saved matches are used for head-to-head. Player-based passing and tackling stats may differ from full-team totals. Possession is unavailable. <button class="method-btn" type="button" id="methodBtn">Data Definitions</button> · <a href="./legacy.html#matches">Full Match Archive</a> · <a href="./legacy.html#board">Community Board</a>'
  : '<strong>독도FC 경기 기록</strong> 현재 '+E(dv)+' 리그, 선수 시즌 누적과 보관 경기 수비·상대전적을 집계합니다. 보관된 '+matches.length+'경기만 상대전적에 반영되며, 패스·태클 비교는 수집된 선수 기록이므로 팀 전체 공식 수치와 다를 수 있습니다. 볼 점유율은 원본이 없어 표시하지 않습니다. <button class="method-btn" type="button" id="methodBtn">데이터 표시 기준</button> · <a href="./legacy.html#matches">전체 경기 아카이브</a> · <a href="./legacy.html#board">게시판</a>';
-document.querySelector('.h2h-foot').textContent=EN()?'Head-to-head uses opponent and match IDs and only '+matches.length+' archived matches.':'상대전적은 상대팀 ID와 경기 ID를 기준으로 계산하며 보관된 '+matches.length+'경기만 포함합니다.';
+document.querySelector('.h2h-foot').textContent=EN()?'Archive totals use match and opponent IDs. EA recent results are shown separately and not added to archive totals.':'기존 누적은 상대팀 ID와 경기 ID 기준입니다. EA 최근 상대전적은 따로 표시하며 기존 누적에 합산하지 않습니다.';
 
 document.querySelector('.microtop .shell span:last-child').textContent='FC27 · TEAM DASHBOARD';
 document.querySelector('.live').textContent=ax('클럽 기록','Club records');
