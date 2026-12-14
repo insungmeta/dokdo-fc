@@ -42,6 +42,15 @@ try {
  const latest=Math.max(0,...[data.sync?.lastSuccess,data.manualMatchObservation?.asOf,data.aggregateProvenance?.overall?.asOf,fcclubSnapshot?.observedAt,opcObservation?.observedAt].map(t=>Date.parse(t)||0));
  if(x.clubId===331042&&x.platform==='common-gen5'&&x.source==='EA SPORTS FC Clubs'&&Number.isFinite(at)&&at>=latest&&at<=Date.now()&&[x.overall?.wins,x.overall?.ties,x.overall?.losses,x.overall?.skillRating].every(whole)&&Array.isArray(x.matches)&&x.matches.length===10&&x.matches.every(m=>typeof m.opponent==='string'&&m.opponent.trim()&&whole(m.goals)&&whole(m.goalsAgainst)))eaOfficial=x;
 }catch(error){console.warn('Optional EA scoreboard observation unavailable',error)}
+// Attach observed stats only when the official score window still matches exactly.
+const observedStatKeys=['shotsOnTarget','tacklesMade','passesMade'];
+let eaMatchDetails=[];
+if(eaOfficial)try{
+ const d=await fetchArchiveJSON('./data/ea-official-match-details.json?v='+Date.now(),3500);
+ const same=(m,x)=>m.opponent===x.opponent&&m.goals===x.goals&&m.goalsAgainst===x.goalsAgainst;
+ const valid=x=>x&&observedStatKeys.every(k=>Array.isArray(x[k])&&x[k].length===2&&x[k].every(n=>Number.isInteger(n)&&n>=0));
+ if(d.clubId===331042&&d.platform==='common-gen5'&&d.source===eaOfficial.source&&Array.isArray(d.matches)&&d.matches.length===eaOfficial.matches.length&&d.matches.every((x,i)=>valid(x)&&same(eaOfficial.matches[i],x)))eaMatchDetails=d.matches;
+}catch(error){console.warn('Optional EA match details unavailable',error)}
 // Only replace fields that the official club Members table exposes. Keep archived profiles intact.
 const EA_MEMBERS='https://www.ea.com/games/ea-sports-fc/clubs/members?clubId=331042&platform=common-gen5';
 const memberFields=['overall','gamesPlayed','goals','passesMade','passSuccessRate','tacklesMade','tackleSuccessRate','cleanSheets','winRate','assists'];
@@ -323,20 +332,26 @@ if(eaOfficial){
 if(!eaOfficial){$('heroRecentCount').textContent='최근 '+topGames.length+'경기';
 $('heroRecentMatches').innerHTML=topGames.length?topGames.map(x=>matchItem(x.m,x.i)).join(''):'<p class="hero-loading">아직 보관된 경기가 없습니다.</p>';}
 $('heroRecentMatches').addEventListener('click',e=>{const el=e.target.closest('[data-game]');if(!el)return;toggleMatchReview(num(el.dataset.game),el)});
-let archiveKind='all',archiveVisibleCount=10,archiveQuery='',archiveResult='all';
+// Score-only observations join the view, never the canonical archive or its statistics.
+const archivePageSize=20;
+const archiveRows=[...(eaOfficial?.matches||[]).map((m,i)=>({observed:m,details:eaMatchDetails[i],opponent:m.opponent,kind:'leagueMatch',result:eaOutcome(m)[0]})),
+ ...games.map((m,i)=>({m,i,opponent:m.opp,kind:m.raw.matchType,result:m.score[0]>m.score[1]?'w':m.score[0]<m.score[1]?'l':'d'}))];
+function observedMatchItem(m,details){
+ const result=eaOutcome(m),label=eaOutcomeLabels()[result];
+ const rows=details?'<dl class="archive-observed-stats">'+[['shotsOnTarget',ax('유효슈팅','Shots on target')],['passesMade',ax('패스 성공','Completed passes')],['tacklesMade',ax('태클 성공','Tackles won')]].map(([k,title])=>'<div><dt>'+title+'</dt><dd>'+details[k][0]+' : '+details[k][1]+'</dd></div>').join('')+'</dl>':'';
+ return '<details class="archive-observed"><summary class="match-item '+result+'"><span class="wl">'+E(label)+'</span><span class="match-logos">'+dfc()+'</span><span class="archive-observed-name"><span class="title" translate="no">'+E(m.opponent)+'</span><span class="date">'+(details?ax('리그 · 팀 세부 기록','League · Team stats'):ax('리그 · 결과만 확인','League · Score only'))+'</span></span><span class="score" aria-label="'+E('DOKDO FC '+m.goals+' : '+m.goalsAgainst+' '+m.opponent)+'">'+m.goals+' : '+m.goalsAgainst+'<span class="match-chevron" aria-hidden="true">⌄</span></span></summary><div class="archive-observed-detail">'+rows+ax('선수별 기록과 정확한 경기 시각은 이 목록에 반영되지 않았습니다.','Individual player records and exact kickoff time are not included here.')+' <a href="'+EA_SOURCE+'" target="_blank" rel="noopener noreferrer">'+ax('EA 공식 경기 화면 ↗','Official EA match history ↗')+'</a></div></details>';
+}
+let archiveKind='all',archiveVisibleCount=archivePageSize,archiveQuery='',archiveResult='all';
 function renderArchive(){
  closeMatchReview();
- if(eaOfficial&&$('ea-recent-matches'))renderFilteredEA();
- const indices=games.map((m,i)=>({m,i})).filter(x=>{
-  if(archiveKind!=='all'&&x.m.raw.matchType!==archiveKind)return false;
-  if(archiveQuery&&!x.m.opp.toLocaleLowerCase().includes(archiveQuery))return false;
-  const state=x.m.score[0]>x.m.score[1]?'w':x.m.score[0]<x.m.score[1]?'l':'d';
-  return archiveResult==='all'||archiveResult===state;
- });
+ const indices=archiveRows.filter(x=>(archiveKind==='all'||x.kind===archiveKind)&&(!archiveQuery||x.opponent.toLocaleLowerCase().includes(archiveQuery))&&(archiveResult==='all'||archiveResult===x.result));
  const selected=indices.slice(0,archiveVisibleCount);
- $('archiveTotal').textContent=EN()?'('+games.length+')':'('+games.length+'경기)';
- $('matchList').innerHTML=selected.length?selected.map(x=>matchItem(x.m,x.i)).join(''):'<p style="padding:16px;color:#98b5bf">이 종류로 보관된 경기는 아직 없습니다.</p>';
- $('archiveVisible').textContent=EN()?'Showing '+selected.length+' of '+indices.length+' matches':'전체 '+indices.length+'경기 중 '+selected.length+'경기 표시';
+ const note=$('archiveSourceNote');
+ note.hidden=!eaOfficial;
+ if(eaOfficial)note.textContent=ax('점수와 팀 수치는 독도FC : 상대팀 순입니다. EA 화면에서 확인한 최근 경기는 경기 ID가 없어 보관 장부나 통계에는 합산하지 않습니다.','Scores and team stats are DOKDO FC : opponent. Recent EA observations are not added to archive totals because match IDs are unavailable.');
+ $('archiveTotal').textContent=ax('('+games.length+'경기 보관)','('+games.length+' archived)');
+ $('matchList').innerHTML=selected.length?selected.map(x=>x.observed?observedMatchItem(x.observed,x.details):matchItem(x.m,x.i)).join(''):'<p style="padding:16px;color:#98b5bf">'+ax('조건에 맞는 경기가 없습니다.','No matches meet these filters.')+'</p>';
+ $('archiveVisible').textContent=ax('일치하는 기록 '+indices.length+'건 중 '+selected.length+'건 표시','Showing '+selected.length+' of '+indices.length+' entries');
  const more=$('archiveShowAll');more.hidden=selected.length>=indices.length;
  if(!more.hidden)more.textContent=EN()?'Show '+Math.min(20,indices.length-selected.length)+' more matches':'다음 '+Math.min(20,indices.length-selected.length)+'경기 더 보기';
  $('archiveFilters').querySelectorAll('[data-archive-kind]').forEach(btn=>{const on=btn.dataset.archiveKind===archiveKind;btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on))});
@@ -344,10 +359,10 @@ function renderArchive(){
 renderArchive();
 $('matchList').addEventListener('click',e=>{const el=e.target.closest('[data-game]');if(!el)return;toggleMatchReview(num(el.dataset.game),el)});
 $('profileHistory').addEventListener('click',e=>{const el=e.target.closest('[data-game]');if(!el)return;toggleMatchReview(num(el.dataset.game),el)});
-$('archiveFilters').addEventListener('click',e=>{const btn=e.target.closest('[data-archive-kind]');if(!btn)return;archiveKind=btn.dataset.archiveKind;archiveVisibleCount=10;renderArchive()});
+$('archiveFilters').addEventListener('click',e=>{const btn=e.target.closest('[data-archive-kind]');if(!btn)return;archiveKind=btn.dataset.archiveKind;archiveVisibleCount=archivePageSize;renderArchive()});
 $('archiveShowAll').addEventListener('click',()=>{archiveVisibleCount+=20;renderArchive()});
-$('archiveSearch').addEventListener('input',e=>{archiveQuery=String(e.target.value||'').trim().toLocaleLowerCase();archiveVisibleCount=10;renderArchive()});
-$('archiveResult').addEventListener('change',e=>{archiveResult=e.target.value;archiveVisibleCount=10;renderArchive()});
+$('archiveSearch').addEventListener('input',e=>{archiveQuery=String(e.target.value||'').trim().toLocaleLowerCase();archiveVisibleCount=archivePageSize;renderArchive()});
+$('archiveResult').addEventListener('change',e=>{archiveResult=e.target.value;archiveVisibleCount=archivePageSize;renderArchive()});
 document.querySelector('.hero-recent-all').addEventListener('click',()=>{archiveKind='all';archiveQuery='';archiveResult='all';$('archiveSearch').value='';$('archiveResult').value='all';archiveVisibleCount=20;renderArchive()});
 const opcCurrent=opcObservation&&!leagues.some(m=>Date.parse(m.timestamp)>Date.parse(opcObservation.observedAt)||String(m.verifiedOn||'').slice(0,10)>opcObservation.observedAt.slice(0,10));
 const useOPCForm=!eaOfficial&&opcCurrent;
@@ -355,24 +370,12 @@ const recent=leagues.slice(0,10),formMatches=eaOfficial?eaOfficial.matches:useOP
 for(const id of ['formLine','heroFormLine'])$(id).innerHTML=displayRecent.map(m=>{const x=formResult(m);return '<span class="'+x+'" title="'+E(eaOfficial?m.opponent+' · '+m.goals+':'+m.goalsAgainst:useOPCForm?m.opponent+' · OurProClub · '+m.hoursAgo+'h before observation':date(m.timestamp)+' · '+num(m.goals)+':'+num(m.goalsAgainst))+'">'+x.toUpperCase()+'</span>'}).join('');
 $('formSummary').textContent=w+'승 · '+d+'무 · '+l+'패 · 승점 '+points+'점';$('heroFormRecord').textContent=w+'승 · '+d+'무 · '+l+'패';$('heroFormPoints').textContent='승점 '+points;$('formW').style.width=(forms.length?w/forms.length*100:0)+'%';$('formD').style.width=(forms.length?d/forms.length*100:0)+'%';$('formL').style.width=(forms.length?l/forms.length*100:0)+'%';
 
-function renderFilteredEA(){
- const box=$('ea-recent-matches');if(!box)return;
- const sourceLink='<a href="'+EA_SOURCE+'" target="_blank" rel="noopener noreferrer">'+ax('EA 공식 경기 화면','Official EA match history')+'</a>';
- box.hidden=archiveKind!=='all'&&archiveKind!=='leagueMatch';
- const selected=eaOfficial.matches.filter(m=>(!archiveQuery||m.opponent.toLocaleLowerCase().includes(archiveQuery))&&(archiveResult==='all'||eaOutcome(m)[0]===archiveResult));
- const names=eaOutcomeLabels(),summary=['win','draw','loss'].map(k=>selected.filter(m=>eaOutcome(m)===k).length+' '+names[k]).join(' · ');
- const empty='<p class="note">'+ax('조건에 맞는 EA 공식 최근 경기가 없습니다.','No recent EA results match these filters.')+'</p>';
- box.innerHTML='<summary>'+ax('EA 공식 화면 기준 최근 리그 10경기','Last 10 league results on EA')+'</summary><p class="note">'+sourceLink+' · '+E(fullDate(eaOfficial.observedAt))+' '+ax('확인','checked')+'</p><p class="ea-result-overview">'+E(summary)+'</p><p class="ea-score-order">'+ax('점수 순서: 독도FC : 상대팀','Score order: DOKDO FC : opponent')+'</p>'+(selected.length?'<ol class="ea-match-results">'+selected.map(eaScoreRow).join('')+'</ol>':empty)+'<p class="note">'+ax('경기 시각과 ID가 확인되지 않아 아래 보관 기록과 별도로 표시합니다.','Exact match times and IDs are unverified; these results are separate from the archive below.')+'</p>';
-}
 if(eaOfficial){
  const note=document.querySelector('.division-form>small');
  if(note)note.innerHTML=ax('과거 → 최신 · EA 공식 경기 화면','Oldest → newest · Official EA match history')+' · '+E(date(eaOfficial.observedAt));
  const teamNote=$('teamOfficialFormNote');
  if(teamNote)teamNote.innerHTML='<a href="'+EA_SOURCE+'" target="_blank" rel="noopener noreferrer">'+ax('EA 공식 최근 리그 10경기','Last 10 league results on EA')+'</a> · '+ax('득점 ','GF ')+SUM(eaOfficial.matches,'goals')+' · '+ax('실점 ','GA ')+SUM(eaOfficial.matches,'goalsAgainst');
- const box=document.createElement('details');
- box.className='panel ea-match-panel';box.open=true;box.id='ea-recent-matches';
- $('matchList').before(box);renderFilteredEA();
- new MutationObserver(renderFilteredEA).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ new MutationObserver(renderArchive).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
 if(useOPCForm){
  const note=document.querySelector('.division-form>small');
