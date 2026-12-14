@@ -20,6 +20,9 @@ on:
       - 'data/dashboard.json'
       - 'data/history.json'
       - 'data/status.json'
+      - 'data/ea-official-observation.json'
+      - 'data/ea-official-match-details.json'
+      - 'data/ea-official-members.json'
       - '.github/workflows/publish-site.yml'
   workflow_dispatch:
 
