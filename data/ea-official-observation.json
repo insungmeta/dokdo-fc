@@ -2,62 +2,62 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-13T23:40:50Z",
+  "observedAt": "2026-12-14T23:19:00Z",
   "overall": {
-    "wins": 238,
-    "ties": 122,
-    "losses": 256,
-    "skillRating": 1648
+    "wins": 242,
+    "ties": 123,
+    "losses": 261,
+    "skillRating": 1668
   },
   "matches": [
     {
-      "opponent": "mottainai",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "FC ROSEN",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "San Siro 4312",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "FC MachidaTokyo",
+      "opponent": "Saikyo Boys",
       "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "FC MachidaTokyo",
-      "goals": 1,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "ENDO UNITED",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "HODOGAYA FC",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "FC MachidaTokyo",
-      "goals": 3,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "Jonagoldsmile",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "shochans27",
+      "opponent": "Saikyo Boys",
       "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "FC INPULSE",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "GOKURAKU FC",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Sublime Utd",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "CUTESUTONOTUDOI",
+      "goals": 3,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "FC mita",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "TENGA",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "Manchester UNTD",
+      "goals": 4,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Kosiers FC",
+      "goals": 1,
       "goalsAgainst": 2
     }
   ],
