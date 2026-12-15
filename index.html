@@ -461,6 +461,14 @@ body .rating-info-trigger:hover,body .rating-info-trigger:focus-visible{color:#c
 #ratingInfoDialog .rating-dialog-close{width:100%;min-height:44px;border:0;border-radius:9px;background:#c5ee69;color:#10151c;font-size:14px;font-weight:750;cursor:pointer}
 #ratingInfoDialog button:focus-visible{outline:2px solid #8fb7df;outline-offset:3px}
 </style>
+<style>
+.dfc-world-rank{margin-top:9px;padding-top:8px;border-top:1px solid #ffffff23;font-size:12px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+.dfc-world-rank strong{color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dfc-world-rank small{display:block;margin-top:3px;font-size:10px}
+.dfc-world-rank a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dfc-world-rank .dfc-rank-en,html:lang(en) .dfc-world-rank .dfc-rank-ko{display:none}
+html:lang(en) .dfc-world-rank .dfc-rank-en{display:inline}
+</style>
 </head>
 <body>
 <!-- Small reusable version of the team's existing crest, embedded to work offline -->
@@ -503,6 +511,11 @@ body .rating-info-trigger:hover,body .rating-info-trigger:focus-visible{color:#c
 <b id="clubRatingValue">—</b><small class="rating-caption">EA SKILL RATING · 클럽 경쟁력 지표</small>
 <div id="clubRatingTrend" class="rating-trend" aria-live="polite"><strong id="clubRatingDelta">—</strong><span id="clubRatingPeriod">변화 기록 확인 중</span></div>
 <small id="clubRatingReference" class="rating-reference"></small>
+<div class="dfc-world-rank" translate="no">
+  <span class="dfc-rank-ko">세계 순위 <strong>32,593위</strong></span>
+  <span class="dfc-rank-en" lang="en">World rank <strong>No. 32,593</strong></span>
+  <small><a href="https://fcclub.gg/en/clubs/331042">FCClub.gg</a><span class="dfc-rank-ko"> 비공식 · </span><span class="dfc-rank-en" lang="en"> unofficial · </span><time datetime="2026-12-15">2026.12.15</time></small>
+</div>
 </div></div>
 </div>
 <section id="players">
