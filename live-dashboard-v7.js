@@ -517,6 +517,7 @@ if(fcclubSnapshot&&!eaOfficial&&metrics.length>=3){
  document.querySelector('.season-wdl b').textContent=ax('기존 리그 전적','Saved league record');
  const chip=document.createElement('span');chip.className='chip';chip.textContent='FCClub.gg · '+fullDate(x.observedAt);document.querySelector('.hero-chips').append(chip);
 }
+const eaOverallObservedAt=eaOfficial&&Date.parse(eaOfficial.overallObservedAt||'')>=Date.parse(eaOfficial.observedAt)&&Date.parse(eaOfficial.overallObservedAt)<=Date.now()?eaOfficial.overallObservedAt:eaOfficial?.observedAt;
 if(eaOfficial&&metrics.length>=3){
  const {wins,ties,losses,skillRating,goals,goalsAgainst,leagueGames,playoffGames}=eaOfficial.overall, games=wins+ties+losses;
  metrics[0].querySelector('h3').textContent=ax('EA 누적 경기','EA total games');
@@ -529,7 +530,7 @@ if(eaOfficial&&metrics.length>=3){
  if([goals,goalsAgainst].every(n=>Number.isInteger(n)&&n>=0)){metrics[2].querySelector('b').textContent=goals;metrics[2].querySelector('small').textContent=ax('실점 ','Conceded ')+goalsAgainst+ax(' · EA 공식 누적',' · Official EA total');}
  else metrics[2].querySelector('small').textContent=ax('기존 EA 보관 수치 · 실점 ','Saved EA totals · conceded ')+num(overall.goalsAgainst);
  if(metrics[3])metrics[3].querySelector('b').textContent=skillRating.toLocaleString('ko-KR');
- const chip=document.createElement('span');chip.className='chip';chip.textContent=ax('EA 수동 확인 · ','EA manual check · ')+fullDate(eaOfficial.observedAt);document.querySelector('.hero-chips').append(chip);
+ const chip=document.createElement('span');chip.className='chip';chip.textContent=ax('EA 팀 누적 확인 · ','EA club totals checked · ')+fullDate(eaOverallObservedAt);document.querySelector('.hero-chips').append(chip);
 }
 const clubRating=ratingSummary(eaOfficial?eaOfficial.overall.skillRating:fcclubSnapshot?fcclubSnapshot.skillRating:overall.skillRating,eaOfficial||fcclubSnapshot?null:data.ratingTrend);
 $('clubRatingValue').textContent=clubRating.current===null?'—':clubRating.current.toLocaleString('ko-KR');
@@ -549,7 +550,7 @@ if(clubRating.delta===null){
 
 if(eaOfficial){
  $('clubRatingPeriod').textContent=ax('EA 공식 화면','Official EA');
- $('clubRatingReference').textContent=ax('수동 확인 ','Manual observation ')+fullDate(eaOfficial.observedAt);
+ $('clubRatingReference').textContent=ax('수동 확인 ','Manual observation ')+fullDate(eaOverallObservedAt);
 }else if(fcclubSnapshot){
  $('clubRatingPeriod').textContent='FCClub.gg';
  $('clubRatingReference').textContent=ax('수동 확인 ','Manual observation ')+fullDate(fcclubSnapshot.observedAt);
