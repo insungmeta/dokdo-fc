@@ -7,7 +7,11 @@
     "wins": 245,
     "ties": 123,
     "losses": 268,
-    "skillRating": 1599
+    "skillRating": 1599,
+    "goals": 860,
+    "goalsAgainst": 941,
+    "leagueGames": 621,
+    "playoffGames": 15
   },
   "matches": [
     {
