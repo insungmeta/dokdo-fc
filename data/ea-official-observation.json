@@ -2,7 +2,7 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-14T23:19:00Z",
+  "observedAt": "2026-12-16T00:46:41.998Z",
   "overall": {
     "wins": 245,
     "ties": 123,
@@ -15,56 +15,56 @@
   },
   "matches": [
     {
-      "opponent": "Saikyo Boys",
+      "opponent": "SARRISTA FC",
+      "goals": 0,
+      "goalsAgainst": 6
+    },
+    {
+      "opponent": "T W S S",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Fantasy JAPAN",
       "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "Saikyo Boys",
+      "opponent": "SEED JAPAN Plus",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Chicken Farm 2",
       "goals": 2,
       "goalsAgainst": 1
     },
     {
-      "opponent": "FC INPULSE",
+      "opponent": "SEPTEM FC",
       "goals": 0,
       "goalsAgainst": 2
     },
     {
-      "opponent": "GOKURAKU FC",
-      "goals": 3,
-      "goalsAgainst": 0
+      "opponent": "FREEEDOM",
+      "goals": 2,
+      "goalsAgainst": 1
     },
     {
-      "opponent": "Sublime Utd",
-      "goals": 1,
+      "opponent": "FC IKEBUKURO",
+      "goals": 5,
       "goalsAgainst": 2
     },
     {
-      "opponent": "CUTESUTONOTUDOI",
-      "goals": 3,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "FC mita",
+      "opponent": "Shimizu Impulse",
       "goals": 0,
-      "goalsAgainst": 0
+      "goalsAgainst": 1
     },
     {
-      "opponent": "TENGA",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "Manchester UNTD",
-      "goals": 4,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Kosiers FC",
+      "opponent": "Saikyo Boys",
       "goals": 1,
       "goalsAgainst": 2
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-15T23:27:00Z"
+  "overallObservedAt": "2026-12-16T00:46:41.998Z"
 }

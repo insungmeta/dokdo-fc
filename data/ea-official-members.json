@@ -1,7 +1,7 @@
 {
   "clubId": 331042,
   "platform": "common-gen5",
-  "observedAt": "2026-12-14T23:32:00Z",
+  "observedAt": "2026-12-16T00:46:41.998Z",
   "sourceUrl": "https://www.ea.com/games/ea-sports-fc/clubs/members?clubId=331042&platform=common-gen5",
   "members": [
     {
@@ -34,17 +34,17 @@
     },
     {
       "name": "RiRiXiD",
-      "position": "midfielder",
+      "position": "forward",
       "overall": 86,
-      "gamesPlayed": 518,
-      "goals": 6,
+      "gamesPlayed": 528,
+      "goals": 8,
       "passesMade": 4467,
       "passSuccessRate": 80,
       "tacklesMade": 520,
       "tackleSuccessRate": 57,
       "cleanSheets": 1,
       "winRate": 40,
-      "assists": 9
+      "assists": 11
     },
     {
       "name": "kuwa2929",
@@ -120,15 +120,15 @@
       "name": "k_playaz",
       "position": "forward",
       "overall": 86,
-      "gamesPlayed": 97,
-      "goals": 24,
+      "gamesPlayed": 102,
+      "goals": 25,
       "passesMade": 1005,
       "passSuccessRate": 78,
       "tacklesMade": 57,
       "tackleSuccessRate": 14,
       "cleanSheets": 0,
       "winRate": 33,
-      "assists": 24
+      "assists": 25
     },
     {
       "name": "WOONGJIN1116",
@@ -148,7 +148,7 @@
       "name": "jjang222",
       "position": "midfielder",
       "overall": 81,
-      "gamesPlayed": 411,
+      "gamesPlayed": 421,
       "goals": 17,
       "passesMade": 4956,
       "passSuccessRate": 84,
@@ -162,15 +162,15 @@
       "name": "bumjoo0830_new",
       "position": "forward",
       "overall": 75,
-      "gamesPlayed": 40,
-      "goals": 6,
+      "gamesPlayed": 46,
+      "goals": 9,
       "passesMade": 190,
       "passSuccessRate": 78,
       "tacklesMade": 21,
       "tackleSuccessRate": 27,
       "cleanSheets": 0,
       "winRate": 46,
-      "assists": 9
+      "assists": 11
     },
     {
       "name": "g-dragon406",
@@ -204,7 +204,7 @@
       "name": "Dokdo4866",
       "position": "midfielder",
       "overall": 87,
-      "gamesPlayed": 493,
+      "gamesPlayed": 503,
       "goals": 21,
       "passesMade": 4438,
       "passSuccessRate": 75,
@@ -323,15 +323,15 @@
       "name": "dududada3472",
       "position": "forward",
       "overall": 87,
-      "gamesPlayed": 531,
-      "goals": 313,
+      "gamesPlayed": 539,
+      "goals": 317,
       "passesMade": 4641,
       "passSuccessRate": 76,
       "tacklesMade": 297,
       "tackleSuccessRate": 26,
       "cleanSheets": 0,
       "winRate": 38,
-      "assists": 90
+      "assists": 92
     },
     {
       "name": "JY-NOVA",
@@ -348,10 +348,17 @@
       "assists": 1
     },
     {
+      "name": "Tarble17",
+      "position": "forward",
+      "gamesPlayed": 7,
+      "goals": 0,
+      "assists": 0
+    },
+    {
       "name": "yj8984",
-      "position": "midfielder",
+      "position": "forward",
       "overall": 87,
-      "gamesPlayed": 519,
+      "gamesPlayed": 527,
       "goals": 82,
       "passesMade": 5563,
       "passSuccessRate": 68,
@@ -359,7 +366,7 @@
       "tackleSuccessRate": 17,
       "cleanSheets": 0,
       "winRate": 37,
-      "assists": 185
+      "assists": 187
     },
     {
       "name": "HeukPyo6547",

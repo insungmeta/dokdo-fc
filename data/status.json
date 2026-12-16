@@ -127,8 +127,8 @@
     "bestDivisionInferredFromCurrent": true
   },
   "publicTeamScoreboardObservation": {
-    "asOf": "2026-12-14T23:19:00Z",
-    "source": "EA SPORTS FC Clubs public scoreboard",
-    "scope": "Recent league scores and club wins, draws, losses and skill rating only"
+    "asOf": "2026-12-16T00:46:41.998Z",
+    "source": "EA SPORTS FC Clubs public scoreboard, manual DOKDO FC check",
+    "scope": "Club totals, recent league results, selected team match statistics and registered members' appearances, goals and assists"
   }
 }

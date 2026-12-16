@@ -4,6 +4,159 @@
   "source": "EA SPORTS FC Clubs",
   "matches": [
     {
+      "opponent": "SARRISTA FC",
+      "goals": 0,
+      "goalsAgainst": 6,
+      "shotsOnTarget": [
+        1,
+        10
+      ],
+      "tacklesMade": [
+        1,
+        12
+      ],
+      "passesMade": [
+        30,
+        181
+      ]
+    },
+    {
+      "opponent": "T W S S",
+      "goals": 0,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        3,
+        3
+      ],
+      "tacklesMade": [
+        3,
+        2
+      ],
+      "passesMade": [
+        71,
+        55
+      ]
+    },
+    {
+      "opponent": "Fantasy JAPAN",
+      "goals": 1,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        1,
+        4
+      ],
+      "tacklesMade": [
+        4,
+        5
+      ],
+      "passesMade": [
+        67,
+        125
+      ]
+    },
+    {
+      "opponent": "SEED JAPAN Plus",
+      "goals": 1,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        3,
+        11
+      ],
+      "tacklesMade": [
+        6,
+        14
+      ],
+      "passesMade": [
+        36,
+        183
+      ]
+    },
+    {
+      "opponent": "Chicken Farm 2",
+      "goals": 2,
+      "goalsAgainst": 1,
+      "shotsOnTarget": [
+        6,
+        3
+      ],
+      "tacklesMade": [
+        8,
+        11
+      ],
+      "passesMade": [
+        100,
+        54
+      ]
+    },
+    {
+      "opponent": "SEPTEM FC",
+      "goals": 0,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        3,
+        11
+      ],
+      "tacklesMade": [
+        9,
+        9
+      ],
+      "passesMade": [
+        62,
+        148
+      ]
+    },
+    {
+      "opponent": "FREEEDOM",
+      "goals": 2,
+      "goalsAgainst": 1,
+      "shotsOnTarget": [
+        7,
+        3
+      ],
+      "tacklesMade": [
+        13,
+        3
+      ],
+      "passesMade": [
+        97,
+        79
+      ]
+    },
+    {
+      "opponent": "FC IKEBUKURO",
+      "goals": 5,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        9,
+        3
+      ],
+      "tacklesMade": [
+        13,
+        3
+      ],
+      "passesMade": [
+        93,
+        49
+      ]
+    },
+    {
+      "opponent": "Shimizu Impulse",
+      "goals": 0,
+      "goalsAgainst": 1,
+      "shotsOnTarget": [
+        1,
+        4
+      ],
+      "tacklesMade": [
+        3,
+        7
+      ],
+      "passesMade": [
+        42,
+        125
+      ]
+    },
+    {
       "opponent": "Saikyo Boys",
       "goals": 1,
       "goalsAgainst": 2,
@@ -18,159 +171,6 @@
       "passesMade": [
         73,
         32
-      ]
-    },
-    {
-      "opponent": "Saikyo Boys",
-      "goals": 2,
-      "goalsAgainst": 1,
-      "shotsOnTarget": [
-        4,
-        1
-      ],
-      "tacklesMade": [
-        3,
-        1
-      ],
-      "passesMade": [
-        86,
-        39
-      ]
-    },
-    {
-      "opponent": "FC INPULSE",
-      "goals": 0,
-      "goalsAgainst": 2,
-      "shotsOnTarget": [
-        3,
-        5
-      ],
-      "tacklesMade": [
-        2,
-        3
-      ],
-      "passesMade": [
-        113,
-        56
-      ]
-    },
-    {
-      "opponent": "GOKURAKU FC",
-      "goals": 3,
-      "goalsAgainst": 0,
-      "shotsOnTarget": [
-        1,
-        2
-      ],
-      "tacklesMade": [
-        3,
-        3
-      ],
-      "passesMade": [
-        35,
-        11
-      ]
-    },
-    {
-      "opponent": "Sublime Utd",
-      "goals": 1,
-      "goalsAgainst": 2,
-      "shotsOnTarget": [
-        3,
-        7
-      ],
-      "tacklesMade": [
-        4,
-        6
-      ],
-      "passesMade": [
-        75,
-        101
-      ]
-    },
-    {
-      "opponent": "CUTESUTONOTUDOI",
-      "goals": 3,
-      "goalsAgainst": 2,
-      "shotsOnTarget": [
-        8,
-        6
-      ],
-      "tacklesMade": [
-        5,
-        4
-      ],
-      "passesMade": [
-        93,
-        39
-      ]
-    },
-    {
-      "opponent": "FC mita",
-      "goals": 0,
-      "goalsAgainst": 0,
-      "shotsOnTarget": [
-        5,
-        6
-      ],
-      "tacklesMade": [
-        9,
-        9
-      ],
-      "passesMade": [
-        89,
-        57
-      ]
-    },
-    {
-      "opponent": "TENGA",
-      "goals": 0,
-      "goalsAgainst": 3,
-      "shotsOnTarget": [
-        3,
-        7
-      ],
-      "tacklesMade": [
-        11,
-        6
-      ],
-      "passesMade": [
-        97,
-        34
-      ]
-    },
-    {
-      "opponent": "Manchester UNTD",
-      "goals": 4,
-      "goalsAgainst": 2,
-      "shotsOnTarget": [
-        6,
-        4
-      ],
-      "tacklesMade": [
-        5,
-        6
-      ],
-      "passesMade": [
-        54,
-        130
-      ]
-    },
-    {
-      "opponent": "Kosiers FC",
-      "goals": 1,
-      "goalsAgainst": 2,
-      "shotsOnTarget": [
-        4,
-        3
-      ],
-      "tacklesMade": [
-        2,
-        3
-      ],
-      "passesMade": [
-        76,
-        25
       ]
     }
   ]
