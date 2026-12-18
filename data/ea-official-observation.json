@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-17T23:56:43Z",
+  "observedAt": "2026-12-18T23:14:27Z",
   "overall": {
-    "wins": 252,
-    "ties": 129,
-    "losses": 280,
-    "skillRating": 1548,
-    "goals": 893,
-    "goalsAgainst": 978,
-    "leagueGames": 646,
+    "wins": 259,
+    "ties": 130,
+    "losses": 281,
+    "skillRating": 1685,
+    "goals": 912,
+    "goalsAgainst": 985,
+    "leagueGames": 655,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "YOUR FACE",
+      "opponent": "BearLager",
       "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "OIT FC",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "spring mushroom",
-      "goals": 0,
       "goalsAgainst": 0
     },
     {
-      "opponent": "yaruker",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "AThome11",
-      "goals": 0,
+      "opponent": "BearLager",
+      "goals": 2,
       "goalsAgainst": 2
     },
     {
-      "opponent": "mottainai",
-      "goals": 2,
-      "goalsAgainst": 4
+      "opponent": "Gudey FC",
+      "goals": 3,
+      "goalsAgainst": 0
     },
     {
-      "opponent": "Gyoza FC",
+      "opponent": "Animal Spirits",
       "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "JAF UNITED",
+      "goals": 3,
       "goalsAgainst": 1
     },
     {
-      "opponent": "FC Taiwanai",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "TVMVKINFC",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "AmazonJapan SC",
+      "opponent": "THE ALTYUu",
       "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "JEF UNITED NOZU",
+      "goals": 1,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "Hansin Tigers",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Sol Lira Zephyr",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "YOUR FACE",
+      "goals": 1,
       "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-17T23:56:43Z"
+  "overallObservedAt": "2026-12-18T23:14:27Z"
 }
