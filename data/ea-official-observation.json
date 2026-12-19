@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-18T23:14:27Z",
+  "observedAt": "2026-12-19T23:35:33Z",
   "overall": {
-    "wins": 259,
-    "ties": 130,
-    "losses": 281,
-    "skillRating": 1685,
-    "goals": 912,
-    "goalsAgainst": 985,
-    "leagueGames": 655,
+    "wins": 263,
+    "ties": 132,
+    "losses": 288,
+    "skillRating": 1639,
+    "goals": 925,
+    "goalsAgainst": 1003,
+    "leagueGames": 668,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "BearLager",
+      "opponent": "Ocha Latté",
       "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "BearLager",
-      "goals": 2,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Gudey FC",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Animal Spirits",
-      "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "JAF UNITED",
-      "goals": 3,
       "goalsAgainst": 1
     },
     {
-      "opponent": "THE ALTYUu",
-      "goals": 2,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "JEF UNITED NOZU",
-      "goals": 1,
+      "opponent": "La Passione Blu",
+      "goals": 0,
       "goalsAgainst": 3
     },
     {
-      "opponent": "Hansin Tigers",
-      "goals": 3,
-      "goalsAgainst": 0
+      "opponent": "AI LOVE NAOMI",
+      "goals": 0,
+      "goalsAgainst": 2
     },
     {
-      "opponent": "Sol Lira Zephyr",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "YOUR FACE",
-      "goals": 1,
+      "opponent": "10WOW Forever",
+      "goals": 0,
       "goalsAgainst": 1
+    },
+    {
+      "opponent": "Thaimainz",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "PFL FC",
+      "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "GAMPULSE",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "SYAKAIJIN",
+      "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "HANNARI FC",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "TaKoMaTwo",
+      "goals": 2,
+      "goalsAgainst": 4
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-18T23:14:27Z"
+  "overallObservedAt": "2026-12-19T23:35:33Z"
 }
