@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-19T23:35:33Z",
+  "observedAt": "2026-12-20T23:48:20Z",
   "overall": {
-    "wins": 263,
-    "ties": 132,
-    "losses": 288,
-    "skillRating": 1639,
-    "goals": 925,
-    "goalsAgainst": 1003,
-    "leagueGames": 668,
+    "wins": 264,
+    "ties": 135,
+    "losses": 294,
+    "skillRating": 1577,
+    "goals": 931,
+    "goalsAgainst": 1021,
+    "leagueGames": 678,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "Ocha Latté",
+      "opponent": "NyoroNyoro",
       "goals": 1,
-      "goalsAgainst": 1
+      "goalsAgainst": 4
     },
     {
-      "opponent": "La Passione Blu",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "AI LOVE NAOMI",
-      "goals": 0,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "10WOW Forever",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "Thaimainz",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "PFL FC",
+      "opponent": "FC YMN Madrid",
       "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "GAMPULSE",
-      "goals": 2,
-      "goalsAgainst": 1
+      "opponent": "Funabashi FC",
+      "goals": 1,
+      "goalsAgainst": 5
     },
     {
-      "opponent": "SYAKAIJIN",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "HANNARI FC",
-      "goals": 0,
+      "opponent": "KFPL 02",
+      "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "TaKoMaTwo",
-      "goals": 2,
-      "goalsAgainst": 4
+      "opponent": "Sublime Utd",
+      "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Nezumikko Club",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Star United",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "Hyper Legend FC",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "R A D",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "El Payaso",
+      "goals": 1,
+      "goalsAgainst": 2
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-19T23:35:33Z"
+  "overallObservedAt": "2026-12-20T23:48:20Z"
 }
