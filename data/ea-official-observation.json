@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-20T23:48:20Z",
+  "observedAt": "2026-12-21T23:52:25Z",
   "overall": {
-    "wins": 264,
-    "ties": 135,
-    "losses": 294,
-    "skillRating": 1577,
-    "goals": 931,
-    "goalsAgainst": 1021,
-    "leagueGames": 678,
+    "wins": 271,
+    "ties": 139,
+    "losses": 295,
+    "skillRating": 1630,
+    "goals": 949,
+    "goalsAgainst": 1033,
+    "leagueGames": 690,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "NyoroNyoro",
-      "goals": 1,
-      "goalsAgainst": 4
-    },
-    {
-      "opponent": "FC YMN Madrid",
-      "goals": 1,
+      "opponent": "V Boyz FC",
+      "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Funabashi FC",
-      "goals": 1,
-      "goalsAgainst": 5
-    },
-    {
-      "opponent": "KFPL 02",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Sublime Utd",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "Nezumikko Club",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Star United",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "Hyper Legend FC",
+      "opponent": "Gorgeous",
       "goals": 1,
       "goalsAgainst": 1
     },
     {
-      "opponent": "R A D",
+      "opponent": "CHEBI FC",
+      "goals": 2,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "OMAN Z2",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "KOREA FC",
+      "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "MorinFC",
+      "goals": 4,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Fc Baumkuchen",
       "goals": 0,
       "goalsAgainst": 0
     },
     {
-      "opponent": "El Payaso",
+      "opponent": "RAM PAGE",
+      "goals": 0,
+      "goalsAgainst": 8
+    },
+    {
+      "opponent": "soya 27",
       "goals": 1,
-      "goalsAgainst": 2
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "CHEBI FC",
+      "goals": 1,
+      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-20T23:48:20Z"
+  "overallObservedAt": "2026-12-21T23:52:25Z"
 }
