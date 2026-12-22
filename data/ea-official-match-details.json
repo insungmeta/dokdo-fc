@@ -4,6 +4,40 @@
   "source": "EA SPORTS FC Clubs",
   "matches": [
     {
+      "opponent": "SSD UTD",
+      "goals": 1,
+      "goalsAgainst": 2,
+      "shotsOnTarget": [
+        2,
+        9
+      ],
+      "tacklesMade": [
+        9,
+        14
+      ],
+      "passesMade": [
+        46,
+        161
+      ]
+    },
+    {
+      "opponent": "Sublime Utd",
+      "goals": 0,
+      "goalsAgainst": 3,
+      "shotsOnTarget": [
+        1,
+        10
+      ],
+      "tacklesMade": [
+        2,
+        8
+      ],
+      "passesMade": [
+        60,
+        60
+      ]
+    },
+    {
       "opponent": "V Boyz FC",
       "goals": 3,
       "goalsAgainst": 0,
@@ -137,40 +171,6 @@
       "passesMade": [
         73,
         106
-      ]
-    },
-    {
-      "opponent": "soya 27",
-      "goals": 1,
-      "goalsAgainst": 0,
-      "shotsOnTarget": [
-        2,
-        6
-      ],
-      "tacklesMade": [
-        7,
-        5
-      ],
-      "passesMade": [
-        111,
-        61
-      ]
-    },
-    {
-      "opponent": "CHEBI FC",
-      "goals": 1,
-      "goalsAgainst": 1,
-      "shotsOnTarget": [
-        2,
-        9
-      ],
-      "tacklesMade": [
-        9,
-        8
-      ],
-      "passesMade": [
-        80,
-        108
       ]
     }
   ]
