@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-22T23:24:05Z",
+  "observedAt": "2026-12-23T23:05:56Z",
   "overall": {
-    "wins": 271,
-    "ties": 139,
-    "losses": 297,
-    "skillRating": 1599,
-    "goals": 950,
-    "goalsAgainst": 1038,
-    "leagueGames": 692,
+    "wins": 276,
+    "ties": 143,
+    "losses": 301,
+    "skillRating": 1619,
+    "goals": 970,
+    "goalsAgainst": 1056,
+    "leagueGames": 705,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "SSD UTD",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Sublime Utd",
+      "opponent": "FC PEGASUS 2027",
       "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "V Boyz FC",
-      "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Gorgeous",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "CHEBI FC",
+      "opponent": "RAFRA",
       "goals": 2,
       "goalsAgainst": 2
     },
     {
-      "opponent": "OMAN Z2",
-      "goals": 3,
-      "goalsAgainst": 0
+      "opponent": "SSD UTD",
+      "goals": 1,
+      "goalsAgainst": 5
     },
     {
-      "opponent": "KOREA FC",
+      "opponent": "SSD UTD",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Unidos Segundo",
       "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "MorinFC",
-      "goals": 4,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Fc Baumkuchen",
+      "opponent": "EBI no TAI",
       "goals": 0,
       "goalsAgainst": 0
     },
     {
-      "opponent": "RAM PAGE",
+      "opponent": "ONE STYLE",
+      "goals": 3,
+      "goalsAgainst": 5
+    },
+    {
+      "opponent": "TaKoMaTwo",
       "goals": 0,
-      "goalsAgainst": 8
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "LVMH FC",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "muchuFC",
+      "goals": 3,
+      "goalsAgainst": 0
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-22T23:24:05Z"
+  "overallObservedAt": "2026-12-23T23:05:56Z"
 }

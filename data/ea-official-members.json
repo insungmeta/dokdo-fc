@@ -1,7 +1,7 @@
 {
   "clubId": 331042,
   "platform": "common-gen5",
-  "observedAt": "2026-12-22T23:24:05Z",
+  "observedAt": "2026-12-23T23:05:56Z",
   "sourceUrl": "https://www.ea.com/games/ea-sports-fc/clubs/members?clubId=331042&platform=common-gen5",
   "members": [
     {
@@ -36,15 +36,15 @@
       "name": "RiRiXiD",
       "position": "midfielder",
       "overall": 88,
-      "gamesPlayed": 595,
-      "goals": 10,
-      "passesMade": 6039,
+      "gamesPlayed": 608,
+      "goals": 12,
+      "passesMade": 6192,
       "passSuccessRate": 80,
-      "tacklesMade": 697,
+      "tacklesMade": 711,
       "tackleSuccessRate": 56,
       "cleanSheets": 1,
-      "winRate": 40,
-      "assists": 14
+      "winRate": 39,
+      "assists": 15
     },
     {
       "name": "kuwa2929",
@@ -62,17 +62,17 @@
     },
     {
       "name": "EDEN0420_pc",
-      "position": "defender",
-      "overall": 88,
-      "gamesPlayed": 266,
-      "goals": 31,
-      "passesMade": 5048,
+      "position": "forward",
+      "overall": 85,
+      "gamesPlayed": 270,
+      "goals": 32,
+      "passesMade": 5116,
       "passSuccessRate": 84,
-      "tacklesMade": 270,
-      "tackleSuccessRate": 40,
+      "tacklesMade": 271,
+      "tackleSuccessRate": 39,
       "cleanSheets": 0,
       "winRate": 39,
-      "assists": 33
+      "assists": 34
     },
     {
       "name": "sasas-kop",
@@ -146,28 +146,28 @@
     },
     {
       "name": "jjang222",
-      "position": "defender",
-      "overall": 76,
-      "gamesPlayed": 478,
+      "position": "midfielder",
+      "overall": 82,
+      "gamesPlayed": 487,
       "goals": 20,
-      "passesMade": 6908,
+      "passesMade": 7066,
       "passSuccessRate": 84,
-      "tacklesMade": 721,
+      "tacklesMade": 739,
       "tackleSuccessRate": 38,
       "cleanSheets": 0,
       "winRate": 41,
-      "assists": 38
+      "assists": 40
     },
     {
       "name": "bumjoo0830_new",
       "position": "forward",
       "overall": 81,
-      "gamesPlayed": 84,
+      "gamesPlayed": 90,
       "goals": 13,
-      "passesMade": 844,
+      "passesMade": 903,
       "passSuccessRate": 73,
-      "tacklesMade": 72,
-      "tackleSuccessRate": 17,
+      "tacklesMade": 79,
+      "tackleSuccessRate": 18,
       "cleanSheets": 0,
       "winRate": 45,
       "assists": 13
@@ -218,15 +218,15 @@
       "name": "Dokdo4866",
       "position": "defender",
       "overall": 87,
-      "gamesPlayed": 565,
-      "goals": 22,
-      "passesMade": 5848,
+      "gamesPlayed": 577,
+      "goals": 23,
+      "passesMade": 5972,
       "passSuccessRate": 76,
-      "tacklesMade": 519,
+      "tacklesMade": 532,
       "tackleSuccessRate": 15,
       "cleanSheets": 0,
       "winRate": 39,
-      "assists": 25
+      "assists": 26
     },
     {
       "name": "JebalGazua",
@@ -343,15 +343,15 @@
     {
       "name": "Sukmadic-_-",
       "position": "goalkeeper",
-      "overall": 90,
-      "gamesPlayed": 8,
+      "overall": 88,
+      "gamesPlayed": 21,
       "goals": 0,
-      "passesMade": 42,
-      "passSuccessRate": 97,
+      "passesMade": 84,
+      "passSuccessRate": 88,
       "tacklesMade": 0,
       "tackleSuccessRate": 0,
-      "cleanSheets": 4,
-      "winRate": 37,
+      "cleanSheets": 10,
+      "winRate": 38,
       "assists": 0
     },
     {
@@ -372,15 +372,15 @@
       "name": "dududada3472",
       "position": "forward",
       "overall": 87,
-      "gamesPlayed": 608,
-      "goals": 349,
-      "passesMade": 5863,
+      "gamesPlayed": 621,
+      "goals": 356,
+      "passesMade": 5976,
       "passSuccessRate": 76,
-      "tacklesMade": 372,
+      "tacklesMade": 381,
       "tackleSuccessRate": 26,
       "cleanSheets": 0,
       "winRate": 39,
-      "assists": 110
+      "assists": 111
     },
     {
       "name": "JY-NOVA",
@@ -399,16 +399,16 @@
     {
       "name": "yj8984",
       "position": "midfielder",
-      "overall": 83,
-      "gamesPlayed": 587,
-      "goals": 94,
-      "passesMade": 7022,
+      "overall": 88,
+      "gamesPlayed": 599,
+      "goals": 96,
+      "passesMade": 7184,
       "passSuccessRate": 69,
-      "tacklesMade": 448,
+      "tacklesMade": 453,
       "tackleSuccessRate": 18,
       "cleanSheets": 0,
       "winRate": 38,
-      "assists": 201
+      "assists": 206
     },
     {
       "name": "HeukPyo6547",
@@ -439,7 +439,7 @@
       "assists": 0
     }
   ],
-  "supplementaryObservedAt": "2026-12-10T00:39:00Z",
+  "supplementaryObservedAt": "2026-12-23T23:05:56Z",
   "verifiedFields": [
     "gamesPlayed",
     "goals",
