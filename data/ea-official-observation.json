@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-23T23:05:56Z",
+  "observedAt": "2026-12-24T23:53:16Z",
   "overall": {
-    "wins": 276,
-    "ties": 143,
-    "losses": 301,
-    "skillRating": 1619,
-    "goals": 970,
-    "goalsAgainst": 1056,
-    "leagueGames": 705,
+    "wins": 281,
+    "ties": 147,
+    "losses": 302,
+    "skillRating": 1682,
+    "goals": 987,
+    "goalsAgainst": 1067,
+    "leagueGames": 715,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "FC PEGASUS 2027",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "RAFRA",
-      "goals": 2,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "SSD UTD",
-      "goals": 1,
-      "goalsAgainst": 5
-    },
-    {
-      "opponent": "SSD UTD",
+      "opponent": "OasistarUnited",
       "goals": 3,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Unidos Segundo",
-      "goals": 1,
+      "opponent": "Cusenball",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "RAM PAGE",
+      "goals": 3,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "mottyai hotspa",
+      "goals": 2,
       "goalsAgainst": 0
     },
     {
-      "opponent": "EBI no TAI",
+      "opponent": "Promising Plot",
+      "goals": 2,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Promising Plot",
       "goals": 0,
       "goalsAgainst": 0
     },
     {
-      "opponent": "ONE STYLE",
-      "goals": 3,
-      "goalsAgainst": 5
+      "opponent": "FC NGMMIA",
+      "goals": 0,
+      "goalsAgainst": 0
     },
     {
-      "opponent": "TaKoMaTwo",
+      "opponent": "Promising Plot",
+      "goals": 2,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "SEED JAPAN 2027",
       "goals": 0,
       "goalsAgainst": 3
     },
     {
-      "opponent": "LVMH FC",
+      "opponent": "FC HAKODATEJIN",
       "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "muchuFC",
-      "goals": 3,
-      "goalsAgainst": 0
+      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-23T23:05:56Z"
+  "overallObservedAt": "2026-12-24T23:53:16Z"
 }
