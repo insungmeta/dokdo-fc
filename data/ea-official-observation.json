@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-24T23:53:16Z",
+  "observedAt": "2026-12-25T23:40:16Z",
   "overall": {
-    "wins": 281,
-    "ties": 147,
-    "losses": 302,
-    "skillRating": 1682,
-    "goals": 987,
-    "goalsAgainst": 1067,
-    "leagueGames": 715,
+    "wins": 284,
+    "ties": 149,
+    "losses": 313,
+    "skillRating": 1568,
+    "goals": 999,
+    "goalsAgainst": 1108,
+    "leagueGames": 731,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "OasistarUnited",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "Cusenball",
-      "goals": 2,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "RAM PAGE",
-      "goals": 3,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "mottyai hotspa",
-      "goals": 2,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Promising Plot",
-      "goals": 2,
+      "opponent": "Level Up Good",
+      "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "Promising Plot",
-      "goals": 0,
-      "goalsAgainst": 0
+      "opponent": "ShumatsuNotYet",
+      "goals": 1,
+      "goalsAgainst": 4
     },
     {
-      "opponent": "FC NGMMIA",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Promising Plot",
-      "goals": 2,
+      "opponent": "ShumatsuNotYet",
+      "goals": 3,
       "goalsAgainst": 2
     },
     {
-      "opponent": "SEED JAPAN 2027",
+      "opponent": "Club One",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "RE FAMILIA",
+      "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "RE FAMILIA",
+      "goals": 0,
+      "goalsAgainst": 9
+    },
+    {
+      "opponent": "KoigahamaCupid",
       "goals": 0,
       "goalsAgainst": 3
     },
     {
-      "opponent": "FC HAKODATEJIN",
-      "goals": 3,
-      "goalsAgainst": 1
+      "opponent": "C S S E",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "AC JAPAN",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Waltz SC",
+      "goals": 0,
+      "goalsAgainst": 4
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-24T23:53:16Z"
+  "overallObservedAt": "2026-12-25T23:40:16Z"
 }
