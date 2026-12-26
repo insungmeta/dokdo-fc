@@ -8,9 +8,21 @@
   "theme_color": "#080d17",
   "icons": [
     {
-      "src": "./assets/dfc-crest.svg",
+      "src": "./assets/dokdo-app.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/dokdo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/dokdo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ],
