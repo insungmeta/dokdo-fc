@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-25T23:40:16Z",
+  "observedAt": "2026-12-26T23:48:33Z",
   "overall": {
-    "wins": 284,
-    "ties": 149,
-    "losses": 313,
-    "skillRating": 1568,
-    "goals": 999,
-    "goalsAgainst": 1108,
-    "leagueGames": 731,
+    "wins": 293,
+    "ties": 151,
+    "losses": 321,
+    "skillRating": 1593,
+    "goals": 1029,
+    "goalsAgainst": 1131,
+    "leagueGames": 750,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "Level Up Good",
+      "opponent": "Lv1 FC",
       "goals": 1,
       "goalsAgainst": 2
     },
     {
-      "opponent": "ShumatsuNotYet",
-      "goals": 1,
-      "goalsAgainst": 4
+      "opponent": "PagPag",
+      "goals": 4,
+      "goalsAgainst": 1
     },
     {
-      "opponent": "ShumatsuNotYet",
+      "opponent": "PagPag",
       "goals": 3,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Club One",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "RE FAMILIA",
-      "goals": 0,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "RE FAMILIA",
-      "goals": 0,
-      "goalsAgainst": 9
-    },
-    {
-      "opponent": "KoigahamaCupid",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "C S S E",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "AC JAPAN",
-      "goals": 0,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Waltz SC",
+      "opponent": "AS Mariko",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "AS Mariko",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Haruhin",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Hansin Tigers",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "TIIKAWA",
+      "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Del Guerreros",
       "goals": 0,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Haruhin",
+      "goals": 1,
       "goalsAgainst": 4
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-25T23:40:16Z"
+  "overallObservedAt": "2026-12-26T23:48:33Z"
 }
