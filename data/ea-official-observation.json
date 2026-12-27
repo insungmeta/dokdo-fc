@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-26T23:48:33Z",
+  "observedAt": "2026-12-27T23:19:58Z",
   "overall": {
-    "wins": 293,
-    "ties": 151,
-    "losses": 321,
-    "skillRating": 1593,
-    "goals": 1029,
-    "goalsAgainst": 1131,
-    "leagueGames": 750,
+    "wins": 299,
+    "ties": 152,
+    "losses": 326,
+    "skillRating": 1590,
+    "goals": 1045,
+    "goalsAgainst": 1150,
+    "leagueGames": 762,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "Lv1 FC",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "PagPag",
-      "goals": 4,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "PagPag",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "AS Mariko",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "AS Mariko",
+      "opponent": "AC Libertad",
       "goals": 2,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Haruhin",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Hansin Tigers",
+      "opponent": "mottyai hotspa",
       "goals": 3,
       "goalsAgainst": 0
     },
     {
-      "opponent": "TIIKAWA",
-      "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "Del Guerreros",
+      "opponent": "PFL FC",
       "goals": 0,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Haruhin",
+      "opponent": "Fc Baumkuchen",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Kosiers FC",
       "goals": 1,
-      "goalsAgainst": 4
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Chiba FC",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "FC YMN Madrid",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "MANUAL BLUES",
+      "goals": 2,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Zyuiji",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "PagPag",
+      "goals": 2,
+      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-26T23:48:33Z"
+  "overallObservedAt": "2026-12-27T23:19:58Z"
 }
