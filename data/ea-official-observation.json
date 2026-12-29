@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-28T23:07:13Z",
+  "observedAt": "2026-12-29T23:52:31Z",
   "overall": {
-    "wins": 302,
-    "ties": 154,
-    "losses": 332,
-    "skillRating": 1549,
-    "goals": 1056,
-    "goalsAgainst": 1164,
-    "leagueGames": 773,
+    "wins": 306,
+    "ties": 156,
+    "losses": 340,
+    "skillRating": 1496,
+    "goals": 1070,
+    "goalsAgainst": 1190,
+    "leagueGames": 787,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "Gorgeous",
-      "goals": 4,
+      "opponent": "CHICAGO TOHOKU",
+      "goals": 1,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "CHICAGO TOHOKU",
+      "goals": 1,
       "goalsAgainst": 0
     },
     {
-      "opponent": "Gorgeous",
+      "opponent": "KFPL 04",
       "goals": 0,
       "goalsAgainst": 2
     },
     {
-      "opponent": "FC MachidaTokyo",
-      "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "SEISEKI",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "spring mushroom",
-      "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "KOUSAKING",
+      "opponent": "18JJo A Yo FC",
       "goals": 0,
-      "goalsAgainst": 1
+      "goalsAgainst": 3
     },
     {
-      "opponent": "FC Mandrillus",
-      "goals": 1,
-      "goalsAgainst": 2
+      "opponent": "PagPag",
+      "goals": 0,
+      "goalsAgainst": 3
     },
     {
-      "opponent": "1JPN free",
+      "opponent": "Animal Spirits",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "FC SHINSEI",
       "goals": 2,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "Yatagarasu",
+      "goals": 0,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Unidos Segundo",
+      "opponent": "Neo Sandbags",
       "goals": 1,
-      "goalsAgainst": 0
+      "goalsAgainst": 6
     },
     {
-      "opponent": "zzzwww",
-      "goals": 0,
-      "goalsAgainst": 2
+      "opponent": "FC LVUP2",
+      "goals": 3,
+      "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-28T23:07:13Z"
+  "overallObservedAt": "2026-12-29T23:52:31Z"
 }
