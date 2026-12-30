@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-29T23:52:31Z",
+  "observedAt": "2026-12-30T23:50:26Z",
   "overall": {
-    "wins": 306,
-    "ties": 156,
-    "losses": 340,
-    "skillRating": 1496,
-    "goals": 1070,
-    "goalsAgainst": 1190,
-    "leagueGames": 787,
+    "wins": 312,
+    "ties": 161,
+    "losses": 342,
+    "skillRating": 1555,
+    "goals": 1092,
+    "goalsAgainst": 1204,
+    "leagueGames": 800,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "CHICAGO TOHOKU",
+      "opponent": "STANFORDBAPESTA",
       "goals": 1,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "CHICAGO TOHOKU",
-      "goals": 1,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "KFPL 04",
-      "goals": 0,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "18JJo A Yo FC",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "PagPag",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "Animal Spirits",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "FC SHINSEI",
-      "goals": 2,
-      "goalsAgainst": 2
-    },
-    {
-      "opponent": "Yatagarasu",
-      "goals": 0,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Neo Sandbags",
-      "goals": 1,
-      "goalsAgainst": 6
+      "opponent": "Utada",
+      "goals": 3,
+      "goalsAgainst": 2
     },
     {
-      "opponent": "FC LVUP2",
+      "opponent": "Arahatik JP",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "Saisu11",
+      "goals": 3,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "YAMAKAYO FC",
+      "goals": 4,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "FC KOHAKU",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "NRui FC",
+      "goals": 0,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "blueaaaaaakaibu",
+      "goals": 1,
+      "goalsAgainst": 1
+    },
+    {
+      "opponent": "BearLager",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "SAIKETARITERU",
       "goals": 3,
       "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-29T23:52:31Z"
+  "overallObservedAt": "2026-12-30T23:50:26Z"
 }
