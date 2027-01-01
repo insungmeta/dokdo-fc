@@ -2,69 +2,69 @@
   "clubId": 331042,
   "platform": "common-gen5",
   "source": "EA SPORTS FC Clubs",
-  "observedAt": "2026-12-30T23:50:26Z",
+  "observedAt": "2027-01-01T23:15:14Z",
   "overall": {
-    "wins": 312,
-    "ties": 161,
-    "losses": 342,
-    "skillRating": 1555,
-    "goals": 1092,
-    "goalsAgainst": 1204,
-    "leagueGames": 800,
+    "wins": 316,
+    "ties": 162,
+    "losses": 346,
+    "skillRating": 1565,
+    "goals": 1102,
+    "goalsAgainst": 1220,
+    "leagueGames": 809,
     "playoffGames": 15
   },
   "matches": [
     {
-      "opponent": "STANFORDBAPESTA",
+      "opponent": "BearLager",
+      "goals": 1,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "hisintai",
+      "goals": 2,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "Surfs up United",
+      "goals": 0,
+      "goalsAgainst": 3
+    },
+    {
+      "opponent": "FC PEGASUS 2027",
       "goals": 1,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Utada",
+      "opponent": "darknight27",
       "goals": 3,
       "goalsAgainst": 2
     },
     {
-      "opponent": "Arahatik JP",
+      "opponent": "DAISUKIDAYO",
+      "goals": 0,
+      "goalsAgainst": 2
+    },
+    {
+      "opponent": "NO GOOD",
       "goals": 1,
+      "goalsAgainst": 0
+    },
+    {
+      "opponent": "FUJI TV",
+      "goals": 0,
+      "goalsAgainst": 4
+    },
+    {
+      "opponent": "Charisma zoo",
+      "goals": 2,
       "goalsAgainst": 1
     },
     {
-      "opponent": "Saisu11",
-      "goals": 3,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "YAMAKAYO FC",
-      "goals": 4,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "FC KOHAKU",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "NRui FC",
-      "goals": 0,
-      "goalsAgainst": 0
-    },
-    {
-      "opponent": "blueaaaaaakaibu",
+      "opponent": "STANFORDBAPESTA",
       "goals": 1,
-      "goalsAgainst": 1
-    },
-    {
-      "opponent": "BearLager",
-      "goals": 0,
-      "goalsAgainst": 3
-    },
-    {
-      "opponent": "SAIKETARITERU",
-      "goals": 3,
       "goalsAgainst": 1
     }
   ],
   "overviewSource": "https://www.ea.com/games/ea-sports-fc/clubs/overview?clubId=331042&platform=common-gen5",
-  "overallObservedAt": "2026-12-30T23:50:26Z"
+  "overallObservedAt": "2027-01-01T23:15:14Z"
 }
